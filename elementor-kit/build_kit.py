@@ -373,7 +373,7 @@ def bleed(path, alt, h=540):
 
 # ── Layout patterns ───────────────────────────────────────────────────────────────────────────
 def sec_head(lbl, title_html, link_=None, *, light=False):
-    left = con([label(lbl, light=light), heading(title_html, "h2", "on_dark" if light else "ink")], gap_=16, w=68)
+    left = con(([label(lbl, light=light)] if lbl else []) + [heading(title_html, "h2", "on_dark" if light else "ink")], gap_=16, w=68)
     kids = [left]
     if link_:
         kids.append(con([alink(*link_)], w=32, jc="flex-end", ai="flex-end"))
@@ -598,7 +598,7 @@ def expertise_page(e):
         bleed(e["image"], e["alt"]),
         section([split([label("Our view")], [heading(e["body"], "h4", "ink", "p")], wl=30)]),
         section([sec_head("Capabilities", "What this covers."), con(caps, border=dict(t=1))]),
-        section([sec_head("Related work", "This discipline, in practice.", ("All case studies", "case-studies.html")),
+        section([sec_head(None, "Related Work", ("All case studies", "case-studies.html")),
                  grid([case_card(c) for c in rel], 2),
                  split([label("More expertise")], [con(sibs, row=True, stack=False, wrap=True, gap_=8)], wl=30)],
                 border=False),

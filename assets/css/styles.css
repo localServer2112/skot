@@ -377,14 +377,36 @@ body[data-page="programmes"] .nav-desktop [data-nav="programmes"],
 /* Full-bleed media + spectrum stripe */
 .bleed{position:relative; border-bottom:1px solid var(--line)}
 .bleed img{width:100%; height:clamp(16.25rem,42vw,35rem); object-fit:cover}
-.spectrum{display:flex; height:0.3125rem; width:100%}
-.spectrum i{flex:1; display:block}
-/* Five distinct bands. The yellow became a lifted brand teal; the oranges and reds are as they were. */
-.spectrum i:nth-child(1){background:var(--teal-light)}
-.spectrum i:nth-child(2){background:#EE9B3A}
-.spectrum i:nth-child(3){background:#E8662B}
-.spectrum i:nth-child(4){background:var(--scarlet)}
-.spectrum i:nth-child(5){background:#A8121C}
+.spectrum{display:flex; height:0.4375rem; width:100%}
+/* Unequal weights, like swatches laid side by side: red carries the run, the greys step down to nothing. */
+.spectrum i{display:block; flex:1}
+.spectrum i:nth-child(1){flex-grow:2.2}
+.spectrum i:nth-child(2){flex-grow:3.6}
+.spectrum i:nth-child(3){flex-grow:1.8}
+.spectrum i:nth-child(4){flex-grow:1.2}
+.spectrum i:nth-child(5){flex-grow:.8}
+.spectrum i:nth-child(6){flex-grow:.5}
+/* Where scroll-driven animation exists, the bands draw in left to right as the stripe scrolls into view. */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .spectrum i{transform-origin:left center; animation:specDraw linear both; animation-timeline:view()}
+    .spectrum i:nth-child(1){animation-range:cover 0% cover 15%}
+    .spectrum i:nth-child(2){animation-range:cover 2.5% cover 17.5%}
+    .spectrum i:nth-child(3){animation-range:cover 5% cover 20%}
+    .spectrum i:nth-child(4){animation-range:cover 7.5% cover 22.5%}
+    .spectrum i:nth-child(5){animation-range:cover 10% cover 25%}
+    .spectrum i:nth-child(6){animation-range:cover 12.5% cover 27.5%}
+  }
+}
+@keyframes specDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* Sampled from the supplied palette (white left out: it would vanish on the light pages). Literal so the
+   Academy pages' teal remap of --scarlet doesn't touch the red. */
+.spectrum i:nth-child(1){background:#004751}
+.spectrum i:nth-child(2){background:#FF0100}
+.spectrum i:nth-child(3){background:#28272A}
+.spectrum i:nth-child(4){background:#C6C5CC}
+.spectrum i:nth-child(5){background:#D5D6DA}
+.spectrum i:nth-child(6){background:#E8E7EC}
 
 /* ───── Expertise tabs (home) ───── */
 .xp{margin-top:clamp(2.5rem,5vw,4.5rem)}
@@ -565,7 +587,8 @@ body[data-page="programmes"] .nav-desktop [data-nav="programmes"],
 /* Seven frames set as a mirrored arch: the centre frame is upright and sits highest, and each pair
    outward tilts away from it and drops lower. Tilt is in degrees; the drop is in vw so the arch
    keeps its proportions and the lowest corners still clear the band's clip. */
-.pg-strip img{filter:grayscale(1)}
+.pg-strip img{filter:grayscale(1); transition:filter .45s var(--ease)}
+.pg-strip img:hover{filter:grayscale(0)}
 .pg-strip img:nth-child(4){transform:rotate(0) translateY(1vw)}
 .pg-strip img:nth-child(3){transform:rotate(-2.5deg) translateY(2.4vw)}
 .pg-strip img:nth-child(5){transform:rotate(2.5deg) translateY(2.4vw)}
@@ -573,6 +596,11 @@ body[data-page="programmes"] .nav-desktop [data-nav="programmes"],
 .pg-strip img:nth-child(6){transform:rotate(4deg) translateY(4.2vw)}
 .pg-strip img:nth-child(1){transform:rotate(-5.5deg) translateY(6.4vw)}
 .pg-strip img:nth-child(7){transform:rotate(5.5deg) translateY(6.4vw)}
+
+/* Programmes pages (overview, Academy, Elevate): photography is black and white, and comes
+   into colour on hover, to match the home programmes strip. */
+body[data-page="programmes"] main img{filter:grayscale(1); transition:filter .45s var(--ease)}
+body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 
 /* ───── Insights rail (home) ───── */
 .ins-rail{

@@ -544,7 +544,7 @@ def main():
             page_body("_expertise.html", NUM=e["num"], TITLE=html.escape(e["title"]),
                       LEDE=html.escape(e["lede"]), BODY=html.escape(e["body"]), IMAGE=e["image"],
                       ALT=html.escape(e["alt"]), CAPS=caps_rows(e), RELATED=case_cards(rel),
-                      **T),
+                      SIBLINGS=sibs, **T),
             pagekey="expertise", active="expertise.html"))
 
     # ── Work ────────────────────────────────────────────────────────────────
@@ -672,7 +672,7 @@ def main():
                       IMAGE=p["image"], ALT=html.escape(p["alt"]), FACTS=facts,
                       MASTERCLASS_SECTION=masterclass_section if p["slug"] == "elevate" else "",
                       ACADEMY_SECTION=academy_section if p["slug"] == "impact-academy" else "",
-                      SIBLINGS=sibs, **T),
+                      **T),
             pagekey="programmes", active="programmes.html"))
 
     # ── Contact ─────────────────────────────────────────────────────────────
@@ -699,12 +699,12 @@ def main():
         for i, p in enumerate(POSTS):
             if p.get("image"):
                 hero = ('<div class="bleed"><img src="%s" alt="%s"><div class="spectrum" '
-                        'aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>'
+                        'aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'
                         % (p["image"], html.escape(p.get("alt") or p["title"])))
             else:
                 hero = ('<div class="bleed"><div class="post-media--blank" style="height:clamp(10rem,20vw,15rem)">'
                         '<span>SKOT</span></div><div class="spectrum" aria-hidden="true">'
-                        '<i></i><i></i><i></i><i></i><i></i></div></div>')
+                        '<i></i><i></i><i></i><i></i><i></i><i></i></div></div>')
             rel = [o for o in POSTS if o["slug"] != p["slug"]][:3]
             share = "https://www.linkedin.com/sharing/share-offsite/?url=" + quote(
                 "https://skotcomms.com/" + post_href(p))
