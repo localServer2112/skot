@@ -770,7 +770,7 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 .end::before{
   content:""; position:absolute; z-index:-1; pointer-events:none; aspect-ratio:1;
   width:min(77rem,200vw); right:0; bottom:0; transform:translate(31.5%,35%);
-  background:var(--scarlet); opacity:.16;
+  background:#fff; opacity:.04;
   -webkit-mask:url(../img/halftone-disc.svg) center/contain no-repeat; mask:url(../img/halftone-disc.svg) center/contain no-repeat;
 }
 .contact-band{color:var(--on-dark); padding-block:clamp(3.5rem,7vw,6.25rem)}

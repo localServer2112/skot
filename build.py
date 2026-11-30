@@ -558,7 +558,7 @@ def main():
     built.append(render(
         "case-studies.html", "Our work and case studies — SKOT Communications",
         "Strategic discipline applied to corporate milestones, public affairs mandates and reputation-critical moments: selected mandates across technology, energy, leadership, agriculture, financial services and live experience.",
-        page_body("case-studies.html", FILTERS=filters, ALL_CASES=case_cards(),
+        page_body("case-studies.html", FILTERS=filters, ALL_CASES=case_cards(poster=True),
                   RESULT_STATS=stat_cells(
                       [("526M+", "Estimated reach"), ("105", "Media mentions"),
                        ("21.87M", "Impressions"), ("100%", "Positive sentiment")]),
@@ -585,7 +585,7 @@ def main():
                       CASE_MARK=case_mark(c), METRICS=metrics, PANEL_NAME=html.escape(c.get("panel_name", c["client"])),
                       CHALLENGE='<p class="body-copy">%s</p>' % c["challenge"], APPROACH=approach,
                       IMPACT='<p class="body-copy">%s</p>' % c["impact"],
-                      CONTRIBUTION=c["contribution"], NEXT_CASES=case_cards(nxt), **T),
+                      CONTRIBUTION=c["contribution"], NEXT_CASES=case_cards(nxt, poster=True), **T),
             active="case-studies.html"))
 
     # ── Programmes index + two dedicated pages ──────────────────────────────
