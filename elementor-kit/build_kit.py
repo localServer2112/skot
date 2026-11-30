@@ -415,16 +415,24 @@ def method_section(note=None):
     return section([head, grid([[c] for c in cards], 3, pad=(40, 32, 40, 32), bg="card")], bg="white", border=False)
 
 
-def case_card(c):
+def case_card(c, i=0):
+    """Poster-style card: a brand-colour field with the client logo on a white plate, then the copy.
+    The cell it goes in has no padding (see POSTER_PAD) so the field runs edge to edge."""
     logo = B.client_logo(c["slug"])
-    kids = [
+    field = ("scarlet", "teal", "ink")[i % 3]
+    plate = (con([image(logo[0], c["client"], h=96, fit="contain")], bg="white", pad=(24, 32, 24, 32), ai="center",
+                 jc="center") if logo else heading(c["client"], "h3", "on_dark", "h3"))
+    poster = con([plate], bg=field, jc="center", ai="center", min_h=240, pad=(32, 32, 32, 32), css="skot-poster")
+    body = con([
         label(c["discipline"]),
-        (image(logo[0], c["client"], h=96, fit="contain") if logo else heading(c["client"], "h3", "ink", "h3")),
         heading(c["title"], "h4", "ink", "h3", href=B.case_href(c)),
         text(escape(c["summary"]), "small", "ink72"),
         alink("Read the story", B.case_href(c), small=True),
-    ]
-    return kids
+    ], gap_=14, pad=(24, 28, 28, 28))
+    return [poster, body]
+
+
+POSTER_PAD = (0, 0, 0, 0)
 
 
 def counters_row(metrics, *, dark=False, role="h2", bg=None):
@@ -599,7 +607,7 @@ def expertise_page(e):
         section([split([label("Our view")], [heading(e["body"], "h4", "ink", "p")], wl=30)]),
         section([sec_head("Capabilities", "What this covers."), con(caps, border=dict(t=1))]),
         section([sec_head(None, "Related Work", ("All case studies", "case-studies.html")),
-                 grid([case_card(c) for c in rel], 2),
+                 grid([case_card(c, i) for i, c in enumerate(rel)], 2, pad=POSTER_PAD),
                  split([label("More expertise")], [con(sibs, row=True, stack=False, wrap=True, gap_=8)], wl=30)],
                 border=False),
     ]
@@ -613,7 +621,7 @@ def case_index():
                   "We partner with clients to communicate with purpose, act with clarity and build stronger "
                   "relationships with the stakeholders who shape their success.", ("See how we deliver", "#cases")),
         con([counters_row(stats)], boxed=True, border=dict(b=1), bg="canvas"),
-        section([heading("Browse the work.", "h3", "ink", "h2"), grid([case_card(c) for c in D.CASES], 3)],
+        section([heading("Browse the work.", "h3", "ink", "h2"), grid([case_card(c, i) for i, c in enumerate(D.CASES)], 3, pad=POSTER_PAD)],
                 border=False, css_id="cases"),
     ]
 
@@ -643,7 +651,7 @@ def case_page(c):
                                                border=dict(l=3, color="scarlet"), pad=(4, 0, 4, 24))]),
         ], border=False, gap_=0),
         section([sec_head("Next", "More selected work.", ("All case studies", "case-studies.html")),
-                 grid([case_card(o) for o in nxt], 2)], border=False),
+                 grid([case_card(o, i) for i, o in enumerate(nxt)], 2, pad=POSTER_PAD)], border=False),
     ]
 
 

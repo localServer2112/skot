@@ -710,7 +710,7 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 .card-panel .card-logo{position:static; inset:auto; object-fit:contain; width:auto; height:auto; max-height:clamp(3.5rem,8vw,6.5rem); max-width:60%; display:block}
 /* Poster panels (expertise "Related Work"): a brand-colour field, the client logo on a plate, and the same
    half halftone sphere as the home page's client posters. */
-.card-panel--poster{color:var(--on-dark)}
+.card-panel--poster{color:var(--on-dark); padding-top:3.25rem}
 .poster-scarlet{background:var(--scarlet)}
 .poster-teal{background:var(--teal)}
 .poster-ink{background:var(--ink)}
