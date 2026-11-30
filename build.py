@@ -151,10 +151,6 @@ def case_card(c, i):
                panel, html.escape(c["title"]), html.escape(c["summary"]), case_href(c), ARROW))
 
 
-RING_SET = ('<svg class="feat-rings" viewBox="-100 -100 200 200" aria-hidden="true">'
-            + "".join('<circle r="%d"/>' % r for r in (22, 40, 58, 76, 94)) + '</svg>')
-
-
 def home_cases():
     """Home 'Selected work': a typographic index of clients beside a stage. Hovering or focusing a
     name brings that client's poster onto the stage (logo on a plate, one line of story). The rows
@@ -167,14 +163,16 @@ def home_cases():
     for i, c in enumerate(order):
         on = " is-on" if i == 0 else ""
         rows.append('<li><a class="wl-row%s" href="%s"><span class="wl-name">%s</span>'
-                    '<span class="wl-sector">%s</span><span class="wl-arrow">%s</span></a></li>'
-                    % (on, case_href(c), nm(c), html.escape(c["sector"]), ARROW))
+                    '<span class="wl-arrow">%s</span></a></li>'
+                    % (on, case_href(c), nm(c), ARROW))
         logo = client_logo(c["slug"])
         plate = ('<span class="wl-plate"><img src="%s" alt="" width="%d" height="%d" loading="lazy" decoding="async"></span>'
                  % logo if logo else '<span class="wl-plate wl-plate--text">%s</span>' % nm(c))
-        panels.append('<a class="wl-p wl-p--%s%s" href="%s" tabindex="-1" aria-hidden="true">%s%s'
-                      '<span class="wl-story">%s</span><span class="wl-go">Read the story %s</span></a>'
-                      % (FIELD[i % len(FIELD)], on, case_href(c), RING_SET, plate, html.escape(c["title"]), ARROW))
+        panels.append('<a class="wl-p wl-p--%s%s" href="%s" tabindex="-1" aria-hidden="true">%s'
+                      '<span class="wl-copy"><span class="wl-eyebrow">%s</span><span class="wl-story">%s</span></span>'
+                      '<span class="wl-go">Read the story %s</span></a>'
+                      % (FIELD[i % len(FIELD)], on, case_href(c), plate, html.escape(c["sector"]),
+                         html.escape(c["title"]), ARROW))
     return ('<div class="wl"><ul class="wl-list">%s</ul><div class="wl-stage">%s</div></div>'
             % ("".join(rows), "".join(panels)))
 

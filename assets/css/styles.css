@@ -549,6 +549,14 @@ body[data-page="programmes"] .nav-desktop [data-nav="programmes"],
   box-shadow:inset 0 0 14rem 4rem rgba(10,124,143,.2);
   filter:blur(7rem);
 }
+/* A halftone vortex in the same teal, smaller and centred just above the photo band so its dense swirl shows and
+   the photos cut it off below. Painted through a mask so the colour is ours. */
+.pg::after{
+  content:""; position:absolute; z-index:0; left:50%; bottom:14%; width:min(50%,70rem); aspect-ratio:1;
+  transform:translate(-50%,50%); pointer-events:none;
+  background:var(--teal-light); opacity:.1;
+  -webkit-mask:url(../img/halftone-vortex.svg) center/contain no-repeat; mask:url(../img/halftone-vortex.svg) center/contain no-repeat;
+}
 .pg .btn-scarlet{background:var(--teal)}
 .pg .btn-scarlet:hover{background:#012A31}
 .pg > *{position:relative; z-index:1}
@@ -743,7 +751,16 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 .caps .cap-d{font-size:var(--fs-body); letter-spacing:var(--ls-body); line-height:var(--lh-body); color:var(--ink-56); max-width:60ch}
 
 /* ───── Contact band ───── */
-.contact-band{background:var(--ink); color:var(--on-dark); padding-block:clamp(3.5rem,7vw,6.25rem)}
+/* Contact band, stripe and footer share one ink ground and one halftone disc. The disc is anchored to the
+   bottom-right corner and pushed out past it, so only its upper-left arc shows; painted as a mask so its colour is ours. */
+.end{position:relative; overflow:hidden; isolation:isolate; background:var(--ink)}
+.end::before{
+  content:""; position:absolute; z-index:-1; pointer-events:none; aspect-ratio:1;
+  width:min(77rem,200vw); right:0; bottom:0; transform:translate(31.5%,35%);
+  background:var(--on-dark); opacity:.06;
+  -webkit-mask:url(../img/halftone-disc.svg) center/contain no-repeat; mask:url(../img/halftone-disc.svg) center/contain no-repeat;
+}
+.contact-band{color:var(--on-dark); padding-block:clamp(3.5rem,7vw,6.25rem)}
 .contact-top{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:clamp(2rem,5vw,4.5rem); align-items:start}
 .contact-head{margin-top:1rem}
 .triggers{border-top:1px solid var(--line-dark)}
@@ -757,7 +774,7 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 .contact-details dd a:hover{color:var(--scarlet)}
 
 /* ───── Footer ───── */
-.site-footer{background:var(--ink); color:var(--on-dark); padding-bottom:clamp(1.5rem,3vw,2.25rem)}
+.site-footer{color:var(--on-dark); padding-bottom:clamp(1.5rem,3vw,2.25rem)}
 .footer-grid{display:grid; grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)); gap:clamp(2rem,4vw,3rem); padding-top:clamp(2rem,4vw,3.25rem)}
 .footer-mark{height:2.875rem; width:auto}
 .footer-brand p{margin-top:1.1rem; font-size:var(--fs-xs); letter-spacing:var(--ls-xs); line-height:var(--lh-xs); color:var(--on-dark-38); max-width:34ch}
@@ -953,9 +970,10 @@ body[data-page="contact"] .contact-band{display:none}
 
 /* ───── Home: selected work. A typographic index of clients; the stage beside it shows whichever one you are on. ───── */
 .wl{display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(2rem,5vw,5.5rem); align-items:start}
+.sec-head + .wl{margin-top:clamp(2.5rem,6vw,6rem)}
 .wl-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
 .wl-list li{border-bottom:1px solid var(--line)}
-.wl-row{position:relative; display:grid; grid-template-columns:minmax(0,1fr) 8.5rem 1.25rem; align-items:center; gap:1rem;
+.wl-row{position:relative; display:grid; grid-template-columns:minmax(0,1fr) 1.25rem; align-items:center; gap:1rem;
   padding-block:clamp(.9rem,1.4vw,1.2rem); transition:opacity .35s var(--ease)}
 .wl-row::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--scarlet);
   transform:scaleX(0); transform-origin:left; transition:transform .55s var(--ease)}
@@ -963,7 +981,6 @@ body[data-page="contact"] .contact-band{display:none}
 .wl-name{font-family:var(--display); font-size:clamp(1.5rem,2.4vw,2.25rem); line-height:1.1; letter-spacing:-.015em; font-weight:500;
   text-wrap:balance; transition:transform .5s var(--ease), color .3s var(--ease)}
 .wl-row.is-on .wl-name{transform:translateX(.6rem); color:var(--scarlet)}
-.wl-sector{font-family:var(--mono); font-size:var(--fs-tag); line-height:var(--lh-tag); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-72); text-align:right}
 .wl-arrow{display:grid; place-items:center; color:var(--scarlet); opacity:0; transform:translateX(-.5rem); transition:opacity .3s var(--ease), transform .45s var(--ease)}
 .wl-arrow svg{width:1rem; height:1rem; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
 .wl-row.is-on .wl-arrow{opacity:1; transform:none}
@@ -978,24 +995,27 @@ body[data-page="contact"] .contact-band{display:none}
 .wl-p--scarlet{background:var(--scarlet)}
 .wl-p--teal{background:var(--teal)}
 .wl-p--ink{background:var(--ink)}
-.wl-plate{position:relative; flex:1; display:grid; place-items:center; min-height:0}
-.wl-plate img{width:100%; max-width:72%; max-height:100%; padding:clamp(1rem,2.2vw,1.75rem); box-sizing:content-box;
+.wl-plate{position:relative; flex:1 1 0; display:grid; place-items:center; min-height:0}
+.wl-plate img{width:100%; max-width:72%; max-height:100%; padding:clamp(1rem,2.2vw,1.75rem); box-sizing:border-box;
   background:var(--canvas); object-fit:contain; aspect-ratio:3/2}
 .wl-plate--text{font-family:var(--display); font-size:var(--fs-h2); line-height:1}
-.wl-story{position:relative; font-family:var(--display); font-size:clamp(1.3rem,2vw,1.75rem); line-height:1.15; font-weight:500; text-wrap:balance; max-width:24ch}
+.wl-copy{display:flex; flex-direction:column; gap:.6rem}
+.wl-eyebrow{position:relative; font-family:var(--mono); font-size:var(--fs-tag); line-height:var(--lh-tag); letter-spacing:.08em; text-transform:uppercase; opacity:.72}
+.wl-story{position:relative; font-family:var(--display); font-size:clamp(1.3rem,2vw,1.75rem); line-height:1.15; font-weight:500; text-wrap:pretty}
 .wl-go{position:relative; align-self:flex-start; display:inline-flex; align-items:center; gap:.5rem; font-size:var(--fs-btn); line-height:var(--lh-btn); letter-spacing:var(--ls-btn);
   padding:.7rem 1.1rem; background:var(--on-dark); color:var(--ink)}
 .wl-go svg{width:.875rem; height:.875rem; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:transform .28s var(--ease)}
 .wl-p:hover .wl-go svg{transform:translateX(.1875rem)}
-.feat-rings{position:absolute; right:-35%; top:-18%; width:105%; color:var(--on-dark); opacity:.2; pointer-events:none}
-.feat-rings circle{fill:none; stroke:currentColor; stroke-width:1; vector-effect:non-scaling-stroke}
+.wl-p::before{
+  content:""; position:absolute; z-index:0; pointer-events:none; aspect-ratio:1; height:130%; top:50%; right:0;
+  transform:translate(50%,-50%); background:var(--on-dark); opacity:.09;
+  -webkit-mask:url(../img/halftone-dots.svg) center/contain no-repeat; mask:url(../img/halftone-dots.svg) center/contain no-repeat;
+}
 
 @media (max-width:56.25em){
   .wl{grid-template-columns:1fr}
   .wl-stage{display:none}
-  .wl-row{grid-template-columns:minmax(0,1fr) 1.25rem; gap:.25rem 1rem}
-  .wl-sector{grid-column:1; grid-row:2; text-align:left}
-  .wl-arrow{grid-column:2; grid-row:1 / span 2; opacity:1; transform:none}
+  .wl-arrow{opacity:1; transform:none}
   .wl-row.is-on .wl-name{transform:none; color:inherit}
   .wl-row.is-on::after{transform:scaleX(0)}
   .wl:hover .wl-row:not(.is-on),.wl:focus-within .wl-row:not(.is-on){opacity:1}
