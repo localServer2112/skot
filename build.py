@@ -133,13 +133,14 @@ def stat_cells(metrics, cols=None, stack=False):
             % (" stats--stack" if stack else "", n, cells))
 
 
-def case_card(c, i):
+def case_card(c, i, poster=False):
     chip = '<span class="chip chip--onmedia">%s</span>' % html.escape(c["discipline"])
     logo = client_logo(c["slug"])
     if logo:
-        panel = ('<div class="card-panel card-panel--logo panel-putty">%s<img class="card-logo" src="%s" alt="%s" '
+        skin = "card-panel--poster poster-%s" % ["scarlet", "teal", "ink"][i % 3] if poster else "panel-putty"
+        panel = ('<div class="card-panel card-panel--logo %s">%s<img class="card-logo" src="%s" alt="%s" '
                  'width="%d" height="%d" loading="lazy" decoding="async"></div>'
-                 % (chip, logo[0], html.escape(c["client"]), logo[1], logo[2]))
+                 % (skin, chip, logo[0], html.escape(c["client"]), logo[1], logo[2]))
     else:
         panel = ('<div class="card-panel %s">%s<span class="mark">%s</span></div>'
                  % (PANELS[i % len(PANELS)], chip, html.escape(c.get("panel_name", c["client"]))))
@@ -177,9 +178,9 @@ def home_cases():
             % ("".join(rows), "".join(panels)))
 
 
-def case_cards(cases=None):
+def case_cards(cases=None, poster=False):
     cases = cases if cases is not None else D.CASES
-    return "".join(case_card(c, i) for i, c in enumerate(cases))
+    return "".join(case_card(c, i, poster) for i, c in enumerate(cases))
 
 
 def hero_rail():
@@ -545,7 +546,7 @@ def main():
             exp_href(e), "%s — SKOT Communications" % e["title"], e["lede"],
             page_body("_expertise.html", NUM=e["num"], TITLE=html.escape(e["title"]),
                       LEDE=html.escape(e["lede"]), BODY=html.escape(e["body"]), IMAGE=e["image"],
-                      ALT=html.escape(e["alt"]), CAPS=caps_rows(e), RELATED=case_cards(rel),
+                      ALT=html.escape(e["alt"]), CAPS=caps_rows(e), RELATED=case_cards(rel, poster=True),
                       SIBLINGS=sibs, **T),
             pagekey="expertise", active="expertise.html"))
 
@@ -594,14 +595,14 @@ def main():
         page_body("programmes.html", PROGRAMME_DUOS=programme_duos(), **T),
         pagekey="programmes", active="programmes.html"))
 
-    masterclass_topics = '<div class="cells cells-3" style="border-bottom:1px solid var(--line)">' + "".join(
+    masterclass_topics = '<div class="cells cells-3 cells--grid">' + "".join(
         '<div><p class="h4">%s</p></div>' % t for t in D.MASTERCLASS["topics"]) + "</div>"
     masterclass_section = (
         '<section class="sec" id="masterclass">'
         '<div class="shell"><div class="sec-split">'
         '<div><p class="label">Under SKOT Elevate</p><h2 class="h2" style="margin-top:1rem">Masterclass.</h2></div>'
         '<div><p class="body-copy t-lead">%s</p>'
-        '<a class="alink" href="contact.html" style="margin-top:1.75rem">Register interest %s</a></div>'
+        '<a class="btn btn-solid" href="contact.html" style="margin-top:1.75rem">Register interest %s</a></div>'
         '</div></div>'
         '<div class="shell" style="padding-inline:0;margin-top:clamp(2rem,4vw,3rem)">%s</div>'
         '</section>' % (D.MASTERCLASS["body"], ARROW, masterclass_topics))

@@ -708,6 +708,19 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 }
 .card-panel--logo{align-items:center; justify-content:center}
 .card-panel .card-logo{position:static; inset:auto; object-fit:contain; width:auto; height:auto; max-height:clamp(3.5rem,8vw,6.5rem); max-width:60%; display:block}
+/* Poster panels (expertise "Related Work"): a brand-colour field, the client logo on a plate, and the same
+   half halftone sphere as the home page's client posters. */
+.card-panel--poster{color:var(--on-dark)}
+.poster-scarlet{background:var(--scarlet)}
+.poster-teal{background:var(--teal)}
+.poster-ink{background:var(--ink)}
+.card-panel--poster::before{
+  content:""; position:absolute; z-index:0; pointer-events:none; aspect-ratio:1; height:130%; top:50%; right:0;
+  transform:translate(50%,-50%); background:var(--on-dark); opacity:.09;
+  -webkit-mask:url(../img/halftone-dots.svg) center/contain no-repeat; mask:url(../img/halftone-dots.svg) center/contain no-repeat;
+}
+.card-panel--poster .card-logo{position:relative; z-index:1; background:var(--canvas); box-sizing:border-box;
+  padding:clamp(1rem,2vw,1.5rem); max-height:78%; max-width:54%; height:auto; width:auto}
 .card-panel .mark.mark--xl{font-size:var(--fs-display); line-height:var(--lh-display); letter-spacing:var(--ls-display); max-width:none; text-align:center}
 .panel-ink{background:var(--ink); color:var(--on-dark)}
 .panel-scarlet{background:var(--scarlet); color:#fff}
@@ -757,7 +770,7 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 .end::before{
   content:""; position:absolute; z-index:-1; pointer-events:none; aspect-ratio:1;
   width:min(77rem,200vw); right:0; bottom:0; transform:translate(31.5%,35%);
-  background:var(--on-dark); opacity:.06;
+  background:var(--scarlet); opacity:.16;
   -webkit-mask:url(../img/halftone-disc.svg) center/contain no-repeat; mask:url(../img/halftone-disc.svg) center/contain no-repeat;
 }
 .contact-band{color:var(--on-dark); padding-block:clamp(3.5rem,7vw,6.25rem)}
@@ -1052,7 +1065,15 @@ body[data-page="contact"] .contact-band{display:none}
 .acad-pillar .h4{max-width:24ch}
 .acad-d{margin:.6rem 0 0; color:var(--ink-56); max-width:34ch}
 
-.acad-band{background:var(--teal); color:var(--on-dark); padding-block:var(--sec-y)}
+.acad-band{background:var(--teal); color:var(--on-dark); padding-block:var(--sec-y); position:relative; overflow:hidden; isolation:isolate}
+/* A quarter of the halftone vortex in the section's bottom-left corner, behind the photo mosaic. Its dense swirl
+   sits at the corner and thins outward. */
+.acad-band::before{
+  content:""; position:absolute; z-index:-1; left:0; bottom:0; width:min(78rem,170vw); aspect-ratio:1;
+  transform:translate(-50%,50%); pointer-events:none;
+  background:var(--on-dark); opacity:.11;
+  -webkit-mask:url(../img/halftone-vortex.svg) center/contain no-repeat; mask:url(../img/halftone-vortex.svg) center/contain no-repeat;
+}
 .acad-band .label::before{border-color:var(--on-dark)}
 .acad-band .h2{color:var(--on-dark); margin-top:1rem; max-width:18ch}
 .acad-mosaic{margin-top:clamp(2rem,4vw,3.5rem); display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); grid-auto-rows:clamp(9.375rem,19vw,17.5rem); gap:clamp(.6rem,1.2vw,1rem)}
@@ -1064,9 +1085,9 @@ body[data-page="contact"] .contact-band{display:none}
 .acad-tile.a3{grid-column:span 5}
 
 .acad-cta{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); background:#012a31; color:var(--on-dark)}
-.acad-cta-ph{min-height:clamp(17.5rem,36vw,30rem)}
-.acad-cta-ph img{width:100%; height:100%; object-fit:cover; display:block}
-.acad-cta-body{display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:1.5rem; padding:clamp(2rem,6vw,5.5rem) clamp(1.5rem,5vw,5rem)}
+.acad-cta-ph{position:relative; min-height:clamp(17.5rem,28vw,26rem)}
+.acad-cta-ph img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; display:block}
+.acad-cta-body{display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:1.5rem; padding:clamp(2rem,4.5vw,4rem) clamp(1.5rem,5vw,5rem)}
 .acad-cta .label::before{border-color:var(--on-dark)}
 .acad-cta .h2{color:var(--on-dark); max-width:20ch}
 .acad-cta .acad-brand{color:#D6001C}
@@ -1102,3 +1123,7 @@ body[data-page="contact"] .contact-band{display:none}
   .contact-details a{display:inline-block; padding-block:.5rem; margin-block:-.5rem}
 }
 
+
+/* Masterclass (Elevate) sits on the putty panel tone, not the white page ground. */
+#masterclass{background:var(--panel)}
+#masterclass .cells,#masterclass .cells--grid > *{border-color:rgba(17,19,21,.16) !important}

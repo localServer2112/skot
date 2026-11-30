@@ -837,7 +837,7 @@ def footer():
             ("Programmes & training", "Programmes%20%26%20training"), ("Crisis & issues support", "Crisis%20support")]
     triggers = con([con([alink(t, "mailto:%s?subject=%s" % (D.SITE["email"], q), dark=True)],
                         border=dict(b=1, color="line_dark"), pad=(18, 0, 18, 0)) for t, q in rows], w=45)
-    top = con([con([label("Get in touch", light=True), heading("Let's define your voice.", "title", "on_dark", "h2")],
+    top = con([con([label("Get in touch", light=True), heading("Let's define<br>your voice.", "title", "on_dark", "h2")],
                    w=55, gap_=20), triggers], row=True, gap_=48)
 
     def detail(k, v):
