@@ -152,6 +152,27 @@
     sync();
   });
 
+  /* Selected work: the index drives the stage. The outgoing poster stays underneath ('was') while
+     the new one wipes in over it. */
+  var wl = one('.wl');
+  if (wl) {
+    var wrows = all('.wl-row', wl), wps = all('.wl-p', wl), wcur = 0, wtimer;
+    var wset = function (n) {
+      if (n === wcur) return;
+      wps.forEach(function (p) { p.classList.remove('was'); });
+      wps[wcur].classList.remove('is-on'); wps[wcur].classList.add('was');
+      wrows[wcur].classList.remove('is-on');
+      wcur = n;
+      wps[n].classList.add('is-on'); wrows[n].classList.add('is-on');
+      clearTimeout(wtimer);
+      wtimer = setTimeout(function () { wps.forEach(function (p) { p.classList.remove('was'); }); }, 750);
+    };
+    wrows.forEach(function (r, i) {
+      r.addEventListener('mouseenter', function () { wset(i); });
+      r.addEventListener('focus', function () { wset(i); });
+    });
+  }
+
   /* Results and stat strips: count each figure up whenever its section comes into focus, and
      again every time it comes back. It resets once fully out of view, so each return starts from
      zero. The final value is already in the markup, so no-JS and reduced-motion readers just see it. */
@@ -198,7 +219,7 @@
     '.phero .eyebrow', '.phero .lede', '.phero-side .btn',
     '.sec-head .label', '.sec-split .label', '.sec-head > .alink', '.sec-head p.lede',
     '.sec-split .body-copy', '.sec-split .alink',
-    '.xp-tab', '.res-lead', '.res-row', '.mw-card', '.trust-row',
+    '.xp-tab', '.wl-list > li', '.res-lead', '.res-row', '.mw-card', '.trust-row',
     '.card-grid > .card', '.post-grid > .post', '.ins-card',
     '.stats > div', '.cells > *', '.caps li', '.case-sections > *',
     '.pg-aside', '.pg-main .btn', '.pg-strip img', '.footer-col'

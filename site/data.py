@@ -105,7 +105,7 @@ HOME_RESULTS = [
 ]
 
 METHOD = [
-    ("listen", "Listen", "We start by understanding your organisation, your stakeholders and the environment you operate in, before we recommend anything."),
+    ("listen", "Listen", "We start with your organisation, your stakeholders and your environment, before we recommend anything."),
     ("speak-up", "Speak up", "Clear, candid advice on what to say, to whom and when, even when it isn't the easy answer."),
     ("amplify", "Amplify", "We deliver across media, digital, events and government channels, so the message lands where it counts."),
 ]
@@ -289,7 +289,6 @@ MASTERCLASS = {
 ABOUT = {
     "intro": [
         "SKOT Communications is a strategic communications and reputation management consultancy with a strong Sub-Saharan Africa focus. We work with organisations, brands and leaders to shape how they are understood, build meaningful connections with their stakeholders, and navigate the issues that matter most to their reputation and success.",
-        "Our work sits at the intersection of strategy, communications and reputation. We bring together insight, creativity and specialist expertise to define compelling narratives, strengthen positioning, manage complexity and create communications that deliver measurable impact.",
         "From shaping corporate and brand narratives to navigating public affairs, building digital influence and managing reputation through moments of change and uncertainty, we provide strategic counsel and communications solutions aligned with our clients' ambitions.",
     ],
     "vision": "To transform the communication landscape by empowering authentic voices to challenge stereotypes, spark innovation and drive sustainable growth.",

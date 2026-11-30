@@ -30,11 +30,8 @@
      customers, changelog, now, about, method and method/introduction pages at 1440, 1280,
      1024, 768 and 390px.
 
-     Faces     Instrument Sans (Google Fonts, variable 400-700) for everything; Linear sets Inter (text cut,
-               no optical-size axis). IBM Plex Mono for tags and metadata: Linear uses the
-               licensed Berkeley Mono; of seven free monos Plex came closest on x-height
-               (51.6 vs 51.8 per 100) and cap height, and all share its 0.6em advance.
-               Linear also sets a few editorial titles in Tiempos Headline. We stay sans.
+     Faces     Inter Tight (Google Fonts, variable 400-700) for everything: text, headings, and the
+               uppercase tags and metadata.
      Weights   Variable, four stops: 400 text, 510 medium, 590 semibold, 680 bold.
                510 sets display, title, h2 and every label or control; 590 sets h3 down to h5
                and bold in reading text. The odd values are Linear's own.
@@ -59,9 +56,10 @@
                 button    16 / 21                                    510     0
                 sm        15 / 22                                    400     -.013em
                 xs        14 / 21                                    400     -.01em
-                tag       13 / 18     IBM Plex Mono, uppercase       400     0                  */
-  --sans:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+                tag       13 / 18     Inter Tight, uppercase        400     0                  */
+  --sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --display:var(--sans);
+  --mono:var(--sans);
 
   --fw-text:400; --fw-med:510; --fw-semi:590; --fw-bold:680;
 
@@ -892,7 +890,7 @@ body[data-page="contact"] .contact-band{display:none}
 .featured-media img{transition:transform .6s var(--ease)}
 
 /* ───── Insights: card grid ───── */
-.post-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,1.8vw,1.85rem)}
+.post-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,1.8vw,1.85rem)}
 .post-grid:empty{display:none}
 .post{background:var(--canvas); border:1px solid var(--line); border-radius:var(--r-card); overflow:hidden; transition:border-color .25s var(--ease)}
 .post:hover{border-color:var(--ink-38)}
@@ -902,6 +900,8 @@ body[data-page="contact"] .contact-band{display:none}
 .post-media img{width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease)}
 .post:hover .post-media img{transform:scale(1.03)}
 .post-media--blank{display:flex; align-items:center; justify-content:center; background:var(--ink); color:var(--on-dark-38); aspect-ratio:16/10}
+/* As an article hero the height is set inline; without this the 16/10 ratio derives a narrow width from it. */
+.bleed .post-media--blank{width:100%; aspect-ratio:auto}
 .post-media--blank span{font-size:1.1rem; letter-spacing:.3em; font-weight:var(--fw-med)}
 .post-body{padding:1.35rem; display:flex; flex-direction:column; gap:.8rem; flex:1}
 .post-body h3{font-size:var(--fs-h5); line-height:var(--lh-h5); letter-spacing:var(--ls-h5)}
@@ -951,37 +951,57 @@ body[data-page="contact"] .contact-band{display:none}
 .prose a{word-break:break-word}
 
 
-/* ───── Home: selected work. A scarlet featured block, then a ruled index. ───── */
-.feat{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); background:var(--panel); min-height:clamp(26rem,40vw,34rem)}
-.feat-l{position:relative; overflow:hidden; background:var(--scarlet); color:var(--on-dark);
-  padding:clamp(1.75rem,3.6vw,3.5rem); display:flex; flex-direction:column; justify-content:space-between; gap:2rem; container-type:inline-size}
-.feat-tag{position:relative; font-family:var(--mono); font-size:var(--fs-tag); line-height:var(--lh-tag); letter-spacing:.08em; text-transform:uppercase; font-weight:var(--fw-text)}
-.feat-fig{position:relative; display:block; font-size:clamp(4.5rem,30cqw,12rem); line-height:.86; letter-spacing:var(--ls-display);
-  font-weight:var(--fw-med); font-variant-numeric:tabular-nums; white-space:nowrap}
-.feat-fig i{font-style:normal; opacity:.7}
-.feat-rings{position:absolute; right:-32%; bottom:-42%; width:96%; color:var(--on-dark); opacity:.32; pointer-events:none}
-.feat-rings circle{fill:none; stroke:currentColor; stroke-width:1; vector-effect:non-scaling-stroke}
-.feat-r{padding:clamp(1.75rem,3.6vw,3.5rem); display:flex; flex-direction:column; justify-content:space-between; gap:2rem}
-.feat-title{margin-top:1.1rem; max-width:20ch}
-.feat-r .body-copy{margin-top:1.25rem; max-width:42ch}
-.feat-r .alink{align-self:flex-start}
-.feat:hover .alink{color:var(--scarlet)}
-.feat:hover .alink svg{transform:translateX(0.1875rem)}
+/* ───── Home: selected work. A typographic index of clients; the stage beside it shows whichever one you are on. ───── */
+.wl{display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(2rem,5vw,5.5rem); align-items:start}
+.wl-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.wl-list li{border-bottom:1px solid var(--line)}
+.wl-row{position:relative; display:grid; grid-template-columns:minmax(0,1fr) 8.5rem 1.25rem; align-items:center; gap:1rem;
+  padding-block:clamp(.9rem,1.4vw,1.2rem); transition:opacity .35s var(--ease)}
+.wl-row::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--scarlet);
+  transform:scaleX(0); transform-origin:left; transition:transform .55s var(--ease)}
+.wl-row.is-on::after{transform:scaleX(1)}
+.wl-name{font-family:var(--display); font-size:clamp(1.5rem,2.4vw,2.25rem); line-height:1.1; letter-spacing:-.015em; font-weight:500;
+  text-wrap:balance; transition:transform .5s var(--ease), color .3s var(--ease)}
+.wl-row.is-on .wl-name{transform:translateX(.6rem); color:var(--scarlet)}
+.wl-sector{font-family:var(--mono); font-size:var(--fs-tag); line-height:var(--lh-tag); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-72); text-align:right}
+.wl-arrow{display:grid; place-items:center; color:var(--scarlet); opacity:0; transform:translateX(-.5rem); transition:opacity .3s var(--ease), transform .45s var(--ease)}
+.wl-arrow svg{width:1rem; height:1rem; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.wl-row.is-on .wl-arrow{opacity:1; transform:none}
+.wl:hover .wl-row:not(.is-on),.wl:focus-within .wl-row:not(.is-on){opacity:.5}
 
-.idx{margin-top:1rem; border-bottom:1px solid var(--line)}
-.idx-row{display:grid; grid-template-columns:3rem minmax(0,1fr) 1rem; gap:clamp(.75rem,2vw,1.5rem); align-items:baseline;
-  padding:1.5rem 0; border-top:1px solid var(--line); transition:padding .3s var(--ease), background-color .3s var(--ease)}
-.idx-row:hover{padding-inline:1rem; background:var(--panel)}
-.idx-n{font-family:var(--mono); font-size:var(--fs-tag); letter-spacing:.08em; color:var(--ink-72)}
-.idx-t{font-size:var(--fs-h4); line-height:var(--lh-h4); letter-spacing:var(--ls-h4); font-weight:var(--fw-med); text-wrap:balance}
-.idx-row > svg{width:0.875rem; height:0.875rem; align-self:center; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:transform .28s var(--ease)}
-.idx-row:hover > svg{transform:translateX(0.25rem); color:var(--scarlet)}
+.wl-stage{position:sticky; top:6rem; aspect-ratio:1/1; background:var(--ink); overflow:hidden}
+.wl-p{position:absolute; inset:0; display:flex; flex-direction:column; gap:1.25rem; padding:clamp(1.25rem,2.4vw,2.25rem);
+  color:var(--on-dark); overflow:hidden; clip-path:inset(0 0 0 100%); z-index:0; visibility:hidden;
+  transition:clip-path .7s var(--ease), visibility 0s .7s}
+.wl-p.was{clip-path:inset(0); z-index:1; visibility:visible}
+.wl-p.is-on{clip-path:inset(0); z-index:2; visibility:visible; transition:clip-path .7s var(--ease)}
+.wl-p--scarlet{background:var(--scarlet)}
+.wl-p--teal{background:var(--teal)}
+.wl-p--ink{background:var(--ink)}
+.wl-plate{position:relative; flex:1; display:grid; place-items:center; min-height:0}
+.wl-plate img{width:100%; max-width:72%; max-height:100%; padding:clamp(1rem,2.2vw,1.75rem); box-sizing:content-box;
+  background:var(--canvas); object-fit:contain; aspect-ratio:3/2}
+.wl-plate--text{font-family:var(--display); font-size:var(--fs-h2); line-height:1}
+.wl-story{position:relative; font-family:var(--display); font-size:clamp(1.3rem,2vw,1.75rem); line-height:1.15; font-weight:500; text-wrap:balance; max-width:24ch}
+.wl-go{position:relative; align-self:flex-start; display:inline-flex; align-items:center; gap:.5rem; font-size:var(--fs-btn); line-height:var(--lh-btn); letter-spacing:var(--ls-btn);
+  padding:.7rem 1.1rem; background:var(--on-dark); color:var(--ink)}
+.wl-go svg{width:.875rem; height:.875rem; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:transform .28s var(--ease)}
+.wl-p:hover .wl-go svg{transform:translateX(.1875rem)}
+.feat-rings{position:absolute; right:-35%; top:-18%; width:105%; color:var(--on-dark); opacity:.2; pointer-events:none}
+.feat-rings circle{fill:none; stroke:currentColor; stroke-width:1; vector-effect:non-scaling-stroke}
+
 @media (max-width:56.25em){
-  .feat{grid-template-columns:1fr; min-height:0}
-  .feat-l{min-height:22rem}
+  .wl{grid-template-columns:1fr}
+  .wl-stage{display:none}
+  .wl-row{grid-template-columns:minmax(0,1fr) 1.25rem; gap:.25rem 1rem}
+  .wl-sector{grid-column:1; grid-row:2; text-align:left}
+  .wl-arrow{grid-column:2; grid-row:1 / span 2; opacity:1; transform:none}
+  .wl-row.is-on .wl-name{transform:none; color:inherit}
+  .wl-row.is-on::after{transform:scaleX(0)}
+  .wl:hover .wl-row:not(.is-on),.wl:focus-within .wl-row:not(.is-on){opacity:1}
 }
-@media (max-width:37.5em){
-  .idx-row{grid-template-columns:2.2rem minmax(0,1fr) 1rem}
+@media (prefers-reduced-motion:reduce){
+  .wl-row,.wl-row::after,.wl-name,.wl-arrow,.wl-p,.wl-p.is-on{transition:none}
 }
 
 /* Programme facts: short text values ("Tuition-free", "1–2 yrs") sit at a size that fits a third of the column */
@@ -1053,3 +1073,12 @@ body[data-page="contact"] .contact-band{display:none}
   .acad-tile figcaption{font-size:0.625rem; padding:1.6rem .7rem .6rem; gap:.4rem; white-space:nowrap}
 }
 @media (max-width:40em){.acad-pillars,.acad-mods{grid-template-columns:1fr}.acad-mod{min-height:0}}
+
+/* Touch: text links are 23-26px tall, under a comfortable tap target. Padding grows the hit area
+   and an equal negative margin keeps the layout exactly where it was. */
+@media (pointer:coarse){
+  .footer-col a{padding-block:.6rem; margin-top:-.5rem}
+  .alink{padding-block:.6rem; margin-block:-.6rem}
+  .contact-details a{display:inline-block; padding-block:.5rem; margin-block:-.5rem}
+}
+

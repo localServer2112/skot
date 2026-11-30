@@ -156,23 +156,27 @@ RING_SET = ('<svg class="feat-rings" viewBox="-100 -100 200 200" aria-hidden="tr
 
 
 def home_cases():
-    """Home 'Selected work': one featured case on a scarlet block, then a ruled index of the rest.
-    Headline figures come from HOME_RESULTS where set, else the case's first metric."""
-    figs = {slug: v for slug, v, _ in D.HOME_RESULTS}
-    def fig(c):
-        return figs.get(c["slug"]) or (c["metrics"][0][0] if c["metrics"] else "")
-    lead = next(c for c in D.CASES if c["slug"] == D.HOME_RESULTS[0][0])
-    rest = [c for c in D.CASES if c is not lead]
-    featured = ('<a class="feat" href="%s"><div class="feat-l">%s<p class="feat-tag">%s &middot; %s</p>%s</div>'
-                '<div class="feat-r"><div><p class="label">Featured case study</p>'
-                '<h3 class="h3 feat-title">%s</h3><p class="body-copy">%s</p></div>'
-                '<span class="alink">Read the story %s</span></div></a>'
-                % (case_href(lead), RING_SET, html.escape(lead["discipline"]), html.escape(lead["sector"]),
-                   _figure(fig(lead), "feat-fig"), html.escape(lead["title"]), html.escape(lead["summary"]), ARROW))
-    rows = "".join('<a class="idx-row" href="%s"><span class="idx-n">%02d</span><h3 class="idx-t">%s</h3>%s</a>'
-                   % (case_href(c), i + 2, html.escape(c["title"]), ARROW)
-                   for i, c in enumerate(rest))
-    return featured + '<div class="idx">%s</div>' % rows
+    """Home 'Selected work': a typographic index of clients beside a stage. Hovering or focusing a
+    name brings that client's poster onto the stage (logo on a plate, one line of story). The rows
+    are the real links; the stage panels repeat them for pointer users and are hidden from AT."""
+    order = [next(c for c in D.CASES if c["slug"] == D.HOME_RESULTS[0][0])]
+    order += [c for c in D.CASES if c is not order[0]]
+    FIELD = ["scarlet", "teal", "ink", "teal", "scarlet", "ink"]
+    nm = lambda c: html.escape(c.get("panel_name", c["client"]))
+    rows, panels = [], []
+    for i, c in enumerate(order):
+        on = " is-on" if i == 0 else ""
+        rows.append('<li><a class="wl-row%s" href="%s"><span class="wl-name">%s</span>'
+                    '<span class="wl-sector">%s</span><span class="wl-arrow">%s</span></a></li>'
+                    % (on, case_href(c), nm(c), html.escape(c["sector"]), ARROW))
+        logo = client_logo(c["slug"])
+        plate = ('<span class="wl-plate"><img src="%s" alt="" width="%d" height="%d" loading="lazy" decoding="async"></span>'
+                 % logo if logo else '<span class="wl-plate wl-plate--text">%s</span>' % nm(c))
+        panels.append('<a class="wl-p wl-p--%s%s" href="%s" tabindex="-1" aria-hidden="true">%s%s'
+                      '<span class="wl-story">%s</span><span class="wl-go">Read the story %s</span></a>'
+                      % (FIELD[i % len(FIELD)], on, case_href(c), RING_SET, plate, html.escape(c["title"]), ARROW))
+    return ('<div class="wl"><ul class="wl-list">%s</ul><div class="wl-stage">%s</div></div>'
+            % ("".join(rows), "".join(panels)))
 
 
 def case_cards(cases=None):

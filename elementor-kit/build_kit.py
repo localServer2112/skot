@@ -60,7 +60,7 @@ COLOR = {
 }
 SYSTEM_COLOR_IDS = ("primary", "secondary", "text", "accent")
 
-SANS, MONO = "Instrument Sans", "IBM Plex Mono"
+SANS, MONO = "Inter Tight", "Inter Tight"
 # role: (kit id, title, family, weight, size px d/t/m, line-height d/t/m, letter-spacing em, transform)
 # Sizes and leading come from the --fs-* / --lh-* tokens in assets/css/styles.css; tablet is the
 # <1024 step, mobile the <768 step. Elementor weights are whole hundreds, so 510/590/680 -> 500/600/700.
