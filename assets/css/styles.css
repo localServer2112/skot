@@ -454,6 +454,26 @@ body[data-page="programmes"] .nav-desktop [data-nav="programmes"],
 .xp-go:hover svg{transform:translateX(0.25rem)}
 @keyframes xpIn{from{opacity:0} to{opacity:1}}
 
+
+/* ───── SKOT ring motif ─────
+   The logo's O and its dot, drawn thin and enormous, tone-on-tone, bleeding off the edge of the emptiest sections.
+   Behind the content (z-index -1 inside an isolated section). */
+.res + .sec,.sec--white + .sec,.sec--cap,#masterclass,.acad-band{position:relative; overflow:clip; isolation:isolate}
+.res + .sec::before,.sec--white + .sec::before,.sec--cap::before,#masterclass::before,.acad-band::after{
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  background:var(--scarlet); opacity:.11;
+  -webkit-mask:url(../img/skot-ring.svg) center/contain no-repeat; mask:url(../img/skot-ring.svg) center/contain no-repeat;
+  height:130%; aspect-ratio:1000/1200; right:0; top:-40%; transform:translateX(40%);
+}
+.res + .sec::before{right:auto; left:0; transform:translateX(-40%)}      /* Who we are: left */
+#masterclass::before{right:auto; left:-300px; top:20px; height:560px; transform:none}   /* Masterclass: the empty left, under the heading */
+.sec--cap::before{transform:translateX(62%)}                             /* capabilities list: its empty right third */
+.acad-band::after{background:var(--on-dark); opacity:.09; height:min(40rem,100vw); top:0; transform:translate(30%,-40%)}  /* Academy: top-right of the teal band */
+@media (max-width:56.25em){
+  .res + .sec::before,.sec--white + .sec::before,.sec--cap::before{opacity:.07}   /* stacked layouts put text over the rings */
+  #masterclass::before{display:none}
+}
+
 /* ───── Sections ───── */
 .sec{padding-block:var(--sec-y); border-bottom:1px solid var(--line)}
 .sec--flush{padding-bottom:0}
