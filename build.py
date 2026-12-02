@@ -672,7 +672,7 @@ def main():
             prog_href(p), "%s — SKOT Communications" % p["name"], p["lede"],
             page_body("_programme.html", SLUG=p["slug"], BADGE=html.escape(p["badge"]), NAME=html.escape(p["name"]),
                       LEDE=html.escape(p["lede"]), CTA=html.escape(p["cta"]), BODY=html.escape(p["body"]),
-                      IMAGE=p["image"], ALT=html.escape(p["alt"]), FACTS=facts,
+                      IMAGE=p["image"], FOCUS=p.get("focus","50% 50%"), ALT=html.escape(p["alt"]), FACTS=facts,
                       MASTERCLASS_SECTION=masterclass_section if p["slug"] == "elevate" else "",
                       ACADEMY_SECTION=academy_section if p["slug"] == "impact-academy" else "",
                       **T),
