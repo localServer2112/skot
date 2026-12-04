@@ -346,12 +346,12 @@ def icon_box(icon, title, desc):
     return W("icon-box", s)
 
 
-def counter(value, caption, *, role="h2", dark=False, css="skot-counter"):
+def counter(value, caption, *, role="h2", dark=False, css="skot-counter", title_role="xs"):
     num, unit, plus = re.match(r"^([\d.,]+)([A-Za-z%]*)(\+?)$", value).groups()
     s = S(starting_number=0, duration=2000, thousand_separator="", title=caption,
           ending_number=num.replace(",", ""), prefix="", suffix=unit + plus)
     s.col("number_color", "on_dark" if dark else "ink").ty("typography_number", role)
-    s.col("title_color", "on_dark64" if dark else "ink56").ty("typography_title", "xs")
+    s.col("title_color", "on_dark64" if dark else "ink56").ty("typography_title", title_role)
     s["_css_classes"] = css
     return W("counter", s)
 
@@ -411,7 +411,7 @@ def method_section(note=None):
     cards = [icon_box(i, t, b) for i, (t, b) in zip(
         ("fas fa-assistive-listening-systems", "fas fa-comment-dots", "fas fa-bullhorn"),
         ((t, b) for _, t, b in D.METHOD))]
-    head = sec_head("How we work", "Advice first.<br>Then we make it happen.")
+    head = sec_head("How we work", "Our integrated approach ensures that your message resonates globally and locally.")
     return section([head, grid([[c] for c in cards], 3, pad=(40, 32, 40, 32), bg="card")], bg="white", border=False)
 
 
@@ -435,8 +435,8 @@ def case_card(c, i=0):
 POSTER_PAD = (0, 0, 0, 0)
 
 
-def counters_row(metrics, *, dark=False, role="h2", bg=None):
-    cells = [[counter(v, l, role=role, dark=dark)] for v, l in metrics]
+def counters_row(metrics, *, dark=False, role="h2", bg=None, title_role="xs"):
+    cells = [[counter(v, l, role=role, dark=dark, title_role=title_role)] for v, l in metrics]
     return grid(cells, max(1, min(4, len(metrics))), pad=(32, 32, 32, 32),
                 color="line_dark" if dark else "line", bg=bg)
 
@@ -472,7 +472,7 @@ def home():
                      con(logos, row=True, stack=False, wrap=True, jc="center", ai="center", gap_=0)],
                     bg="canvas", gap_=32)
 
-    res = section([con([res_left(), con([counters_row([(v, w) for _, v, w in D.HOME_RESULTS], dark=True)], w=66)],
+    res = section([con([res_left(), con([counters_row([(v, w) for _, v, w in D.HOME_RESULTS], dark=True, title_role="read")], w=66)],
                        row=True, gap_=48)], bg="ink", border=False)
 
     lead, _, rest = D.ABOUT["intro"][0].partition(". ")
@@ -494,7 +494,7 @@ def home():
                  heading(c["title"], "h3", "ink", "h3", href=B.case_href(c))],
                 row=True, stack=False, ai="center", gap_=24, border=dict(b=1), pad=(24, 0, 24, 0))
             for i, c in enumerate(rest_cases)]
-    work = section([sec_head("Selected work", "Mandates that moved the conversation.",
+    work = section([sec_head("Selected work", "Learn more about the impact we make.",
                              ("All case studies", "case-studies.html")), featured, con(rows)])
 
     strip = ["full-room", "cohort-closeup", "guest-speaker", "cohort-applause", "cohort-attentive",
@@ -517,11 +517,11 @@ def home():
     ], bg="teal")
 
     blog = section([
-        sec_head("Blog &amp; insights", "See what we&rsquo;ve been up to.", ("Go to insights", "insights.html")),
+        sec_head("Blog &amp; insights", "Get the best insights.", ("Go to insights", "insights.html")),
         posts_widget(3),
     ], bg="panel", border=False)
 
-    return [hero, rail, what, trust, res, who, method_section(), work, programmes, blog]
+    return [hero, rail, who, what, trust, res, method_section(), work, programmes, blog]
 
 
 def res_left():
@@ -868,13 +868,16 @@ def footer():
         return con([text(title_, "tag", "on_dark64"), links], w=18, gap_=16)
 
     exp = [(e["short"], B.exp_href(e)) for e in D.EXPERTISE]
-    work = [("Our work", "case-studies.html")] + [(c["client"], B.case_href(c)) for c in D.CASES[:3]]
     firm = [("About us", "about.html"), ("Programmes", "programmes.html")] + \
            [(p["name"], B.prog_href(p)) for p in D.PROGRAMMES] + [("Get in touch", "contact.html")]
-    brand = con([image("assets/img/skot-logo-light.png", "SKOT Communications", w=60),
-                 text("Exclusive Nigerian partner of PROI Worldwide, the fourth largest PR network in the world.",
-                      "xs", "on_dark38", max_w=300)], w=46, gap_=18)
-    cols = con([brand, col("Expertise", exp), col("Work", work), col("Firm", firm)], row=True, gap_=32)
+    logos = con([image("assets/img/skot-logo-light.png", "SKOT Communications", w=38),
+                 image("assets/img/proi-worldwide-light.png", "PROI Worldwide", w=46, href="https://www.proi.com/")],
+                row=True, stack=False, ai="center", gap_=24)
+    brand = con([logos,
+                 text("SKOT Communications is the exclusive Nigerian partner of PROI Worldwide, the fourth largest "
+                      "and most awarded PR agency network in the world.",
+                      "xs", "on_dark38", max_w=340)], w=46, gap_=18)
+    cols = con([brand, col("Expertise", exp), col("Firm", firm)], row=True, gap_=32)
     base = con([text("© 2026 SKOT Communications. All rights reserved.", "xs", "on_dark38"),
                 text("Strategic communications &amp; reputation management · Lagos, Nigeria", "xs", "on_dark38")],
                row=True, jc="space-between", gap_=12, border=dict(t=1, color="line_dark"), pad=(24, 0, 0, 0))

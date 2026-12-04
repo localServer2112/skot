@@ -115,14 +115,11 @@ def build_nav(active):
 
 def footer_cols():
     exp = "".join('<a href="%s">%s</a>' % (exp_href(e), e["short"]) for e in D.EXPERTISE)
-    work = ('<a href="case-studies.html">Our work</a>'
-            + "".join('<a href="%s">%s</a>' % (case_href(c), c["client"]) for c in D.CASES[:3]))
     firm = ('<a href="about.html">About us</a><a href="programmes.html">Programmes</a>'
             + "".join('<a href="%s">%s</a>' % (prog_href(p), p["name"]) for p in D.PROGRAMMES)
             + '<a href="contact.html">Get in touch</a>')
     return ('<div class="footer-col"><h4>Expertise</h4>%s</div>'
-            '<div class="footer-col"><h4>Work</h4>%s</div>'
-            '<div class="footer-col"><h4>Firm</h4>%s</div>') % (exp, work, firm)
+            '<div class="footer-col"><h4>Firm</h4>%s</div>') % (exp, firm)
 
 
 def stat_cells(metrics, cols=None, stack=False):
@@ -313,9 +310,9 @@ def who_we_are():
 def method_cards():
     """How we work: three cards, bottom-aligned, each one a step taller."""
     cards = "".join(
-        '<article class="mw-card" style="--i:%d">%s<h3 class="h3">%s</h3>'
+        '<article class="mw-card" style="--i:%d;--o:%d">%s<h3 class="h3">%s</h3>'
         '<p class="body-copy">%s</p></article>'
-        % (i, METHOD_ICONS[key], html.escape(t), html.escape(b))
+        % (i, i, METHOD_ICONS[key], html.escape(t), html.escape(b))
         for i, (key, t, b) in enumerate(D.METHOD))
     return '<div class="mw">%s</div>' % cards
 

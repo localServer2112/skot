@@ -16,6 +16,19 @@
   <div class="vhero-rail">{{HERO_RAIL}}</div>
 </section>
 
+<section class="sec sec--who">
+  <div class="shell">
+    <div class="sec-split">
+      <div><p class="label">Who we are</p></div>
+      <div>
+        <h2 class="h2">{{WHO_LEAD}}</h2>
+        <p class="body-copy" style="margin-top:1.5rem;max-width:62ch">{{WHO_REST}}</p>
+        <a class="alink alink--accent" href="about.html" style="margin-top:2rem">Learn more about us {{ARROW}}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec">
   <div class="shell">
     <div class="sec-head">
@@ -47,25 +60,12 @@
   </div>
 </section>
 
-<section class="sec">
-  <div class="shell">
-    <div class="sec-split">
-      <div><p class="label">Who we are</p></div>
-      <div>
-        <h2 class="h2">{{WHO_LEAD}}</h2>
-        <p class="body-copy" style="margin-top:1.5rem;max-width:62ch">{{WHO_REST}}</p>
-        <a class="alink alink--accent" href="about.html" style="margin-top:2rem">Learn more about us {{ARROW}}</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="sec sec--white">
   <div class="shell">
     <div class="sec-head">
       <div>
         <p class="label">How we work</p>
-        <h2 class="h2" style="margin-top:1rem">Advice first.<br>Then we make it happen.</h2>
+        <h2 class="h2" style="margin-top:1rem;max-width:24ch">Our integrated approach ensures that your message resonates globally and locally.</h2>
       </div>
     </div>
     {{METHOD_CARDS}}
@@ -76,7 +76,7 @@
   <div class="shell">
     <div class="sec-head">
       <div>
-        <h2 class="h2">Where our work<br><span style="color:var(--scarlet)">moved the conversation.</span></h2>
+        <h2 class="h2">Learn more about<br><span style="color:var(--scarlet)">the impact we make.</span></h2>
       </div>
       <a class="alink alink--accent" href="case-studies.html">All case studies {{ARROW}}</a>
     </div>
@@ -102,9 +102,15 @@
     <div class="sec-head">
       <div>
         <p class="label">Blog &amp; insights</p>
-        <h2 class="h2" style="margin-top:1rem">See what we&rsquo;ve been up to.</h2>
+        <h2 class="h2" style="margin-top:1rem">Get the best insights.</h2>
       </div>
-      <a class="alink alink--accent" href="insights.html">Go to insights {{ARROW}}</a>
+      <div class="ins-ctrl">
+        <a class="alink alink--accent" href="insights.html">Go to insights {{ARROW}}</a>
+        <div class="ins-nav" aria-label="Scroll the insights">
+          <button class="ins-btn ins-btn--prev" type="button" aria-label="Previous insights" disabled>{{ARROW}}</button>
+          <button class="ins-btn ins-btn--next" type="button" aria-label="Next insights">{{ARROW}}</button>
+        </div>
+      </div>
     </div>
   </div>
   <div class="ins-rail">{{RECENT_POSTS}}</div>

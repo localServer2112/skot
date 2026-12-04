@@ -458,19 +458,21 @@ body[data-page="programmes"] .nav-desktop [data-nav="programmes"],
 /* ───── SKOT ring motif ─────
    The logo's O and its dot, drawn thin and enormous, tone-on-tone, bleeding off the edge of the emptiest sections.
    Behind the content (z-index -1 inside an isolated section). */
-.res + .sec,.sec--white + .sec,.sec--cap,#masterclass,.acad-band{position:relative; overflow:clip; isolation:isolate}
-.res + .sec::before,.sec--white + .sec::before,.sec--cap::before,#masterclass::before,.acad-band::after{
+.sec--who,.sec--white + .sec,.sec--cap,#masterclass,.acad-band{position:relative; overflow:clip; isolation:isolate}
+.sec--who::before,.sec--white + .sec::before,.sec--cap::before,#masterclass::before,.acad-band::after{
   content:""; position:absolute; z-index:-1; pointer-events:none;
   background:var(--scarlet); opacity:.11;
   -webkit-mask:url(../img/skot-ring.svg) center/contain no-repeat; mask:url(../img/skot-ring.svg) center/contain no-repeat;
   height:130%; aspect-ratio:1000/1200; right:0; top:-40%; transform:translateX(40%);
 }
-.res + .sec::before{right:auto; left:0; transform:translateX(-40%)}      /* Who we are: left */
+/* Who we are: the poster cluster (two rings, a small ring and the dot) across the empty left column */
+.sec--who::before{-webkit-mask-image:url(../img/skot-ring-cluster.svg); mask-image:url(../img/skot-ring-cluster.svg);
+  aspect-ratio:1000/800; height:115%; top:-8%; right:auto; left:0; transform:translateX(-24%)}
 #masterclass::before{right:auto; left:-300px; top:20px; height:560px; transform:none}   /* Masterclass: the empty left, under the heading */
 .sec--cap::before{transform:translateX(62%)}                             /* capabilities list: its empty right third */
 .acad-band::after{background:var(--on-dark); opacity:.09; height:min(40rem,100vw); top:0; transform:translate(30%,-40%)}  /* Academy: top-right of the teal band */
 @media (max-width:56.25em){
-  .res + .sec::before,.sec--white + .sec::before,.sec--cap::before{opacity:.07}   /* stacked layouts put text over the rings */
+  .sec--who::before,.sec--white + .sec::before,.sec--cap::before{opacity:.07}   /* stacked layouts put text over the rings */
   #masterclass::before{display:none}
 }
 
@@ -577,8 +579,6 @@ body[data-page="programmes"] .nav-desktop [data-nav="programmes"],
   background:var(--teal-light); opacity:.1;
   -webkit-mask:url(../img/halftone-vortex.svg) center/contain no-repeat; mask:url(../img/halftone-vortex.svg) center/contain no-repeat;
 }
-.pg .btn-scarlet{background:var(--teal)}
-.pg .btn-scarlet:hover{background:#012A31}
 .pg > *{position:relative; z-index:1}
 .pg-split{
   position:relative;
@@ -645,6 +645,20 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 .ins-rail::-webkit-scrollbar-thumb{background:var(--line); border-radius:62.4375rem}
 .ins-rail:hover::-webkit-scrollbar-thumb{background:var(--ink-38)}
 
+/* Prev / next for the rail: say there is more to the side and move it a card at a time */
+.ins-ctrl{display:flex; align-items:center; gap:clamp(1.25rem,2.5vw,2rem)}
+.ins-nav{display:flex; gap:.5rem}
+.ins-btn{
+  width:3rem; height:3rem; border-radius:50%; display:grid; place-items:center;
+  border:1px solid var(--ink-38); background:transparent; color:var(--ink); cursor:pointer;
+  transition:background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), opacity .25s var(--ease);
+}
+.ins-btn svg{width:1.1rem; height:1.1rem; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.ins-btn--prev svg{transform:rotate(180deg)}
+.ins-btn:hover:not(:disabled){background:var(--scarlet); border-color:var(--scarlet); color:#fff}
+.ins-btn:focus-visible{outline:2px solid var(--scarlet); outline-offset:3px}
+.ins-btn:disabled{opacity:.3; cursor:default}
+
 .ins-card{
   flex:none; width:clamp(15.625rem,25vw,24rem); scroll-snap-align:start;
   display:flex; flex-direction:column; overflow:hidden;
@@ -684,7 +698,7 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 .res-n{display:block; font-variant-numeric:tabular-nums; font-weight:var(--fw-med); line-height:.92;
   font-size:clamp(2.6rem,4.8vw,4.8rem); letter-spacing:var(--ls-display)}
 .res-n i{font-style:normal; color:var(--scarlet)}
-.res-l{font-size:var(--fs-body); letter-spacing:var(--ls-body); line-height:var(--lh-body); color:var(--on-dark-64); max-width:12ch; text-align:right}
+.res-l{font-size:1.125rem; letter-spacing:var(--ls-body); line-height:var(--lh-body); color:var(--on-dark-64); max-width:12ch; text-align:right}
 .res-list{border-top:1px solid var(--line-dark)}
 .res-row{
   display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:1rem;
@@ -808,9 +822,13 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 
 /* ───── Footer ───── */
 .site-footer{color:var(--on-dark); padding-bottom:clamp(1.5rem,3vw,2.25rem)}
-.footer-grid{display:grid; grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)); gap:clamp(2rem,4vw,3rem); padding-top:clamp(2rem,4vw,3.25rem)}
+.footer-grid{display:grid; grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)); gap:clamp(2rem,4vw,3rem); padding-top:clamp(2rem,4vw,3.25rem)}
+.footer-logos{display:flex; align-items:center; gap:clamp(1.25rem,2.2vw,1.75rem)}
 .footer-mark{height:2.875rem; width:auto}
-.footer-brand p{margin-top:1.1rem; font-size:var(--fs-xs); letter-spacing:var(--ls-xs); line-height:var(--lh-xs); color:var(--on-dark-38); max-width:34ch}
+/* PROI sits behind a hairline, a little shorter than the SKOT mark so the two read as one lock-up */
+.footer-partner{display:block; padding-left:clamp(1.25rem,2.2vw,1.75rem); border-left:1px solid var(--line-dark)}
+.footer-partner img{height:2.25rem; width:auto; display:block}
+.footer-brand p{margin-top:1.1rem; font-size:var(--fs-xs); letter-spacing:var(--ls-xs); line-height:var(--lh-xs); color:var(--on-dark-38); max-width:40ch}
 .footer-col h4{color:var(--on-dark-64)}
 .footer-col a{display:block; margin-top:.7rem; font-size:var(--fs-sm); letter-spacing:var(--ls-sm); line-height:var(--lh-sm); color:var(--on-dark-64); transition:color .2s var(--ease)}
 .footer-col a:hover{color:var(--on-dark)}
@@ -823,6 +841,12 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 .reveal{opacity:0; translate:0 1.5rem}
 .reveal.in{animation:revealIn .75s var(--ease) both; animation-delay:calc(var(--base,0ms) + var(--d,0ms))}
 @keyframes revealIn{from{opacity:0; translate:0 1.5rem} to{opacity:1; translate:0 0}}
+
+/* How we work: the three steps shift in from the left, one after the other, when the row enters view.
+   main.js tags .mw with .mw-anim (so no-JS shows the cards) and adds .in once it is on screen. */
+.mw-anim .mw-card{opacity:0; translate:-3rem 0}
+.mw-anim.in .mw-card{animation:mwIn .9s var(--ease) both; animation-delay:calc(var(--o,0) * 260ms)}
+@keyframes mwIn{from{opacity:0; translate:-3rem 0} to{opacity:1; translate:0 0}}
 
 /* Headline words rise out of a mask, one after another. */
 .split .w{display:inline-block; overflow:hidden; vertical-align:top; padding:0 .04em .22em; margin:0 -.04em -.22em}
@@ -850,6 +874,7 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
   .cells-4 > *:nth-child(2){border-right:0}
   .cells-4 > *:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-brand{grid-column:1 / -1}
   .mw{width:100%}
 }
 @media (max-width:56.25em){
@@ -902,6 +927,7 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important}
   .reveal{opacity:1; translate:none}
+  .mw-anim .mw-card{opacity:1; translate:none}
   .vhero-video{display:none}
   .vhero-marquee{animation:none}
   .trust-marquee{animation:none}
@@ -1019,8 +1045,8 @@ body[data-page="contact"] .contact-band{display:none}
 .wl-row.is-on .wl-arrow{opacity:1; transform:none}
 .wl:hover .wl-row:not(.is-on),.wl:focus-within .wl-row:not(.is-on){opacity:.5}
 
-.wl-stage{position:sticky; top:6rem; aspect-ratio:1/1; background:var(--ink); overflow:hidden}
-.wl-p{position:absolute; inset:0; display:flex; flex-direction:column; gap:1.25rem; padding:clamp(1.25rem,2.4vw,2.25rem);
+.wl-stage{position:sticky; top:6rem; aspect-ratio:1/1; background:var(--ink); overflow:hidden; box-shadow:0 0 0 1px var(--line)}
+.wl-p{--wl-pad:clamp(1.25rem,2.4vw,2.25rem); position:absolute; inset:0; display:flex; flex-direction:column; gap:1.25rem; padding:var(--wl-pad);
   color:var(--on-dark); overflow:hidden; clip-path:inset(0 0 0 100%); z-index:0; visibility:hidden;
   transition:clip-path .7s var(--ease), visibility 0s .7s}
 .wl-p.was{clip-path:inset(0); z-index:1; visibility:visible}
@@ -1028,9 +1054,11 @@ body[data-page="contact"] .contact-band{display:none}
 .wl-p--scarlet{background:var(--scarlet)}
 .wl-p--teal{background:var(--teal)}
 .wl-p--ink{background:var(--ink)}
-.wl-plate{position:relative; flex:1 1 0; display:grid; place-items:center; min-height:0}
-.wl-plate img{width:100%; max-width:72%; max-height:100%; padding:clamp(1rem,2.2vw,1.75rem); box-sizing:border-box;
-  background:var(--canvas); object-fit:contain; aspect-ratio:3/2}
+/* The logo sits on a white band that runs to the panel's top and side edges, so it reads as part
+   of the poster rather than a card floating in the colour. */
+.wl-plate{position:relative; z-index:1; flex:1 1 0; display:grid; place-items:center; min-height:0;
+  margin:calc(var(--wl-pad) * -1) calc(var(--wl-pad) * -1) 0; padding:clamp(1.25rem,2.6vw,2.25rem); background:#fff}
+.wl-plate img{width:100%; max-width:62%; max-height:100%; object-fit:contain; min-height:0}
 .wl-plate--text{font-family:var(--display); font-size:var(--fs-h2); line-height:1}
 .wl-copy{display:flex; flex-direction:column; gap:.6rem}
 .wl-eyebrow{position:relative; font-family:var(--mono); font-size:var(--fs-tag); line-height:var(--lh-tag); letter-spacing:.08em; text-transform:uppercase; opacity:.72}

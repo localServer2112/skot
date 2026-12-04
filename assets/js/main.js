@@ -219,7 +219,7 @@
     '.phero .eyebrow', '.phero .lede', '.phero-side .btn',
     '.sec-head .label', '.sec-split .label', '.sec-head > .alink', '.sec-head p.lede',
     '.sec-split .body-copy', '.sec-split .alink',
-    '.xp-tab', '.wl-list > li', '.res-lead', '.res-row', '.mw-card', '.trust-row',
+    '.xp-tab', '.wl-list > li', '.res-lead', '.res-row', '.trust-row',
     '.card-grid > .card', '.post-grid > .post', '.ins-card',
     '.stats > div', '.cells > *', '.caps li', '.case-sections > *',
     '.pg-aside', '.pg-main .btn', '.pg-strip img', '.footer-col'
@@ -277,7 +277,36 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     heads.concat(revealEls).forEach(function (el) { mio.observe(el); });
+
+    /* How we work: one trigger for the row so the cards always play in order, left to right. */
+    all('.mw').forEach(function (row) {
+      row.classList.add('mw-anim');
+      var rio = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { row.classList.add('in'); rio.disconnect(); }
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
+      rio.observe(row);
+    });
   }
+
+  /* Insights rail: prev / next move it by one card; each button greys out at its end. */
+  all('.ins-rail').forEach(function (rail) {
+    var sec = rail.closest('section');
+    var prev = one('.ins-btn--prev', sec), next = one('.ins-btn--next', sec);
+    if (!prev || !next) return;
+    var step = function () {
+      var card = one('.ins-card', rail);
+      return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 0) : rail.clientWidth * 0.8;
+    };
+    var sync = function () {
+      prev.disabled = rail.scrollLeft <= 2;
+      next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+    };
+    prev.addEventListener('click', function () { rail.scrollBy({ left: -step(), behavior: reduced ? 'auto' : 'smooth' }); });
+    next.addEventListener('click', function () { rail.scrollBy({ left: step(), behavior: reduced ? 'auto' : 'smooth' }); });
+    rail.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
 
   var yr = one('#yr');
   if (yr) yr.textContent = new Date().getFullYear();
