@@ -476,6 +476,25 @@ body[data-page="programmes"] .nav-desktop [data-nav="programmes"],
   #masterclass::before{display:none}
 }
 
+/* ───── Vision & mission (About) ─────
+   Two poster cards in the brand colours, each with the logo's ring and dot bleeding off a corner. */
+.vm-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(.75rem,1.6vw,1.5rem)}
+.vm-card{position:relative; overflow:hidden; isolation:isolate; color:var(--on-dark);
+  min-height:clamp(17rem,26vw,22rem); padding:clamp(1.75rem,3.4vw,3.25rem);
+  display:flex; flex-direction:column; justify-content:space-between; gap:2.5rem}
+.vm-card--scarlet{background:var(--scarlet)}
+.vm-card--teal{background:var(--teal)}
+.vm-card::after{
+  content:""; position:absolute; z-index:-1; pointer-events:none; aspect-ratio:1000/1200; height:115%; top:-30%; right:0;
+  transform:translateX(42%); background:var(--on-dark); opacity:.14;
+  -webkit-mask:url(../img/skot-ring.svg) center/contain no-repeat; mask:url(../img/skot-ring.svg) center/contain no-repeat;
+}
+.vm-k{display:flex; align-items:center; gap:.6rem; font-family:var(--mono); font-size:var(--fs-tag); line-height:var(--lh-tag);
+  letter-spacing:.08em; text-transform:uppercase}
+.vm-k::before{content:""; width:.55rem; height:.55rem; border-radius:50%; border:2px solid currentColor}
+.vm-t{font-size:clamp(1.5rem,2.4vw,2.125rem); line-height:1.18; letter-spacing:-.02em; font-weight:500; text-wrap:pretty}
+@media (max-width:56.25em){ .vm-grid{grid-template-columns:1fr} .vm-card{min-height:0} }
+
 /* ───── Sections ───── */
 .sec{padding-block:var(--sec-y); border-bottom:1px solid var(--line)}
 .sec--flush{padding-bottom:0}

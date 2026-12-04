@@ -550,8 +550,11 @@ def posts_widget(n, exclude_current=False):
 
 def about():
     intro = paras(D.ABOUT["intro"], role="lead", color="ink72")
-    vm = grid([[label("Vision"), heading(D.ABOUT["vision"], "h4", "ink", "p")],
-               [label("Mission"), heading(D.ABOUT["mission"], "h4", "ink", "p")]], 2, pad=(40, 40, 40, 40))
+    def vm_card(k, t, bg):
+        return con([label(k, light=True), heading(t, "h3", "on_dark", "p")], w=50, bg=bg, jc="space-between",
+                   gap_=40, pad=(48, 48, 48, 48), min_h=320, css="skot-vm")
+    vm = con([vm_card("Our vision", D.ABOUT["vision"], "scarlet"), vm_card("Our mission", D.ABOUT["mission"], "teal")],
+             row=True, gap_=20)
     duo = con([
         con([image("assets/img/exp-public.jpg", D.EXPERTISE[1]["alt"], h=540)], w=50),
         con([text("Our work sits at the intersection of strategy, communications and reputation — across "
@@ -560,12 +563,6 @@ def about():
                   "pressure.", "lead", "ink72"), alink("See our expertise", "expertise.html")],
             w=50, jc="flex-end", gap_=20, pad=(48, 48, 48, 48)),
     ], row=True, boxed=True, gap_=0, border=dict(t=1, b=1))
-    clients = []
-    for c in D.CASES:
-        logo = B.client_logo(c["slug"])
-        clients.append([image(logo[0], c["client"], h=72, fit="contain") if logo else heading(c["client"], "h4"),
-                        label(c["sector"]), heading(c["client"], "h4", "ink", "h3", href=B.case_href(c)),
-                        alink("Read the story", B.case_href(c), small=True)])
     return [
         page_hero("About", "Shaping how organisations are understood.",
                   "A strategic communications and reputation management consultancy with a strong "
@@ -574,8 +571,6 @@ def about():
         section([split([label("Who we are")], [intro], wl=30)], border=False),
         con([vm], boxed=True, pad=pads((0, 0, 0), (48, 32, 18)), bg="canvas"),
         duo,
-        section([sec_head("Who we work with", "Organisations with<br>something at stake.",
-                          ("Read the case studies", "case-studies.html")), grid(clients, 3)]),
         method_section(),
     ]
 
