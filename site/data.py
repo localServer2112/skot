@@ -275,11 +275,11 @@ PROGRAMMES = [
         "name": "SKOT Impact Academy",
         "badge": "Free six-week PR Foundation Course",
         "lede": "Build a strong foundation in PR and communications.",
-        "body": "SKOT Impact Academy is SKOT Communications’ CSR initiative, created to nurture the next generation of storytellers. We invest in people with the passion and potential to make a difference through communications.",
+        "body": "SKOT Impact Academy is SKOT Communications’ social impact initiative, created to nurture the next generation of storytellers. We invest in people with the passion and potential to make a difference through communications.",
         "image": "assets/img/academy/classroom-hero.jpg",
         "alt": "A full cohort of early-career communications professionals in the SKOT Impact Academy classroom",
         "cta": "Apply for the next cohort",
-        "facts": [("6 weeks", "Duration"), ("In-person", "Format"), ("Free", "Based on eligibility"), ("Certificate", "Of participation on completion")],
+        "facts": [("6 weeks", "Duration"), ("In-person & virtual", "Format"), ("Free", "Based on eligibility"), ("Certificate", "Of participation on completion")],
     },
     {
         "slug": "elevate",
@@ -313,7 +313,7 @@ ACADEMY_COURSE = ("Tailored for early-career professionals (1–2 years’ exper
 
 MASTERCLASS = {
     "name": "Masterclass",
-    "body": "Masterclass sits under SKOT Elevate as a focused learning experience for junior, mid-level and senior communications professionals who want to refine their strategic communication capabilities and master modern public relations practice. Delivered as a quarterly deep dive, it explores contemporary PR, advanced media relations, digital PR, content creation, leadership communication and strategic influence.",
+    "body": "Masterclass sits under SKOT Elevate as a focused learning experience for mid-level and senior communications professionals who want to refine their strategic communication capabilities and master modern public relations practice. Delivered as a quarterly deep dive, it explores contemporary PR, advanced media relations, digital PR, content creation, leadership communication and strategic influence.",
     "topics": ["Contemporary PR practice", "Advanced media relations", "Digital PR", "Content creation",
                "Leadership communication", "Strategic influence"],
 }

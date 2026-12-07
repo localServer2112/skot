@@ -496,7 +496,7 @@ def programme_duos(limit=None):
     progs = D.PROGRAMMES if limit is None else D.PROGRAMMES[:limit]
     for i, p in enumerate(progs):
         facts = "".join('<div><div class="stat-n">%s</div>'
-                        '<div class="stat-l">%s</div></div>' % (v, l) for v, l in p["facts"])
+                        '<div class="stat-l">%s</div></div>' % (html.escape(v), html.escape(l)) for v, l in p["facts"])
         flip = " duo--flip" if i % 2 else ""
         out.append(
             '<div class="duo%s" style="border-bottom:1px solid var(--line)">'

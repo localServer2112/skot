@@ -360,7 +360,7 @@ def counter(value, caption, *, role="h2", dark=False, css="skot-counter", title_
 
 def fact(value, caption, *, dark=False, role="h3"):
     """A figure that is a word, not a number ("Free", "6 weeks"): Heading + Text Editor."""
-    return [heading(value, role, "on_dark" if dark else "ink", "p"),
+    return [heading(escape(value), role, "on_dark" if dark else "ink", "p"),
             text(escape(caption), "xs", "on_dark64" if dark else "ink56")]
 
 

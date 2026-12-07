@@ -1195,7 +1195,7 @@ body[data-page="contact"] .contact-band{display:none}
 .prog--impact-academy .facts .stats{background:var(--teal); border:0; margin-top:.5rem}
 .prog--impact-academy .facts .stats > div{border-right-color:rgba(251,251,249,.2)}
 .prog--impact-academy .facts .stats > div:first-child{padding-left:clamp(1.5rem,2.6vw,2.25rem)}
-.prog--impact-academy .facts .stat-n{color:var(--on-dark); font-size:var(--fs-h3); letter-spacing:var(--ls-h3); line-height:var(--lh-h3)}
+.prog--impact-academy .facts .stat-n{color:var(--on-dark); font-size:var(--fs-h3); letter-spacing:var(--ls-h3); line-height:var(--lh-h3); white-space:normal; text-wrap:balance}
 .prog--impact-academy .facts .stat-l{color:var(--on-dark-64)}
 .prog--impact-academy .facts .stats > div:nth-child(2n){border-right:0}
 .prog--impact-academy .facts .stats > div:nth-child(-n+2){border-bottom:1px solid rgba(251,251,249,.2)}
