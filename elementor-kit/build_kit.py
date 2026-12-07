@@ -462,7 +462,7 @@ def home():
                  ("See our work", "case-studies.html")),
         grid([[image_box(e["image"], e["title"], e["lede"], B.exp_href(e), alt=e["alt"], h=220)]
               for e in D.EXPERTISE], 4, pad=(24, 24, 32, 24)),
-    ])
+    ], css="skot-motif skot-motif--high-right")
 
     logos = [con([image(B.client_logo(c["slug"])[0], c["client"], href=B.case_href(c), h=72, fit="contain")],
                  w=100 / 6, pad=(24, 16, 24, 16), ai="center", jc="center")
@@ -477,7 +477,7 @@ def home():
     lead, _, rest = D.ABOUT["intro"][0].partition(". ")
     who = section([split([label("Who we are")],
                          [heading(lead + ".", "h2", "ink"), text(escape(rest), "body", "ink72", max_w=620),
-                          alink("Learn more about us", "about.html")], wl=30)])
+                          alink("Learn more about us", "about.html")], wl=30)], css="skot-motif skot-motif--left")
 
     first = next(c for c in D.CASES if c["slug"] == D.HOME_RESULTS[0][0])
     rest_cases = [c for c in D.CASES if c is not first]
@@ -567,7 +567,7 @@ def about():
                   "A strategic communications and reputation management consultancy with a strong "
                   "Sub-Saharan Africa focus.", ("Talk to our team", "contact.html")),
         bleed("assets/img/exp-corporate.jpg", D.EXPERTISE[0]["alt"]),
-        section([split([label("Who we are")], [intro], wl=30)], border=False),
+        section([split([label("Who we are")], [intro], wl=30)], border=False, css="skot-motif skot-motif--left"),
         con([vm], boxed=True, pad=pads((0, 0, 0), (48, 32, 18)), bg="canvas"),
         duo,
         method_section(),
@@ -598,7 +598,7 @@ def expertise_page(e):
     return [
         page_hero("Expertise", e["title"], e["lede"], ("Talk to our team", "contact.html")),
         bleed(e["image"], e["alt"]),
-        section([sec_head("Capabilities", e.get("caps_title", "What this covers.")), con(caps, border=dict(t=1))]),
+        section([sec_head("Capabilities", e.get("caps_title", "What this covers.")), con(caps, border=dict(t=1))], css="skot-motif skot-motif--cap"),
         section([sec_head(None, "Related Work", ("All case studies", "case-studies.html")),
                  grid([case_card(c, i) for i, c in enumerate(rel)], 2, pad=POSTER_PAD),
                  split([label("More expertise")], [con(sibs, row=True, stack=False, wrap=True, gap_=8)], wl=30)],
@@ -642,7 +642,7 @@ def case_page(c):
             block("The impact", [text(c["impact"], "body", "ink72")]),
             block("The SKOT contribution", [con([text(c["contribution"], "h4", "ink")],
                                                border=dict(l=3, color="scarlet"), pad=(4, 0, 4, 24))]),
-        ], border=False, gap_=0),
+        ], border=False, gap_=0, css="skot-motif skot-motif--margin"),
         section([sec_head("Next", "More selected work.", ("All case studies", "case-studies.html")),
                  grid([case_card(o, i) for i, o in enumerate(nxt)], 2, pad=POSTER_PAD)], border=False),
     ]
@@ -677,7 +677,7 @@ def single_post():
     content = W("theme-post-content", S().col("text_color", "ink").ty("typography", "read"))
     return [
         con([label("Insights"), title, excerpt], boxed=True, gap_=24, border=dict(b=1), bg="canvas",
-            pad=pads((96, 64, 48))),
+            pad=pads((96, 64, 48)), css="skot-motif skot-motif--high-right"),
         con([featured, spectrum()], gap_=0),
         section([con([con([label("Share"), share, meta], w=26, gap_=20),
                       con([content], w=74)], row=True, gap_=64)], border=False),
@@ -804,7 +804,7 @@ def contact():
                              "the right desk will come back to you directly.", "body", "ink72", max_w=420),
                         alink("%s" % D.SITE["email"], "mailto:" + D.SITE["email"]),
                         alink(D.SITE["phone"], "tel:" + D.SITE["phone_href"])],
-                       [W("form", form)], wl=40)], border=False),
+                       [W("form", form)], wl=40)], border=False, css="skot-motif skot-motif--low-left"),
         con([con([label("Headquarters"), heading("Victoria Island, Lagos.", "h2"),
                   text("<br>".join(D.SITE["address"]) + "<br>Nigeria", "body", "ink72"),
                   alink("Get directions", "https://maps.google.com/?q=NIJ+House,20+Adeyemo+Alakija,Victoria+Island,Lagos,Nigeria")],
@@ -899,7 +899,20 @@ KIT_CSS = """/* SKOT kit: section label ring, hairlines and small interactions (
 .skot-footer-links .elementor-icon-list-icon{display:none}
 .skot-form .elementor-field-group .elementor-field{padding:12px 14px}
 @media (max-width:1024px){.skot-phero>.e-con-inner>.e-con:last-child{border-left:0;border-top:1px solid var(--e-global-color-line)}}
-"""
+/* SKOT ring motif: the logo's O and dot, tone-on-tone scarlet, in the emptiest areas (behind content) */
+.skot-motif,.skot-phero{overflow:clip}
+.skot-motif,.skot-phero>.e-con-inner>.e-con:first-child{position:relative;isolation:isolate}
+.skot-motif::before,.skot-phero>.e-con-inner>.e-con:first-child::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:var(--e-global-color-primary);opacity:.11;aspect-ratio:1000/1200;-webkit-mask:RING center/contain no-repeat;mask:RING center/contain no-repeat}
+.skot-phero>.e-con-inner>.e-con:first-child::before{height:clamp(14rem,24vw,21rem);top:clamp(-8rem,-9vw,-4rem);right:clamp(1.5rem,3vw,3rem)}
+.skot-motif--high-right::before{height:min(34rem,62vw);top:-16rem;right:0;transform:translateX(30%)}
+.skot-motif--low-left::before{height:min(30rem,70vw);bottom:-14rem;left:0;transform:translateX(-38%)}
+.skot-motif--left::before{height:115%;top:-8%;left:0;transform:translateX(-45%)}
+.skot-motif--cap::before{height:130%;top:-40%;right:0;transform:translateX(62%)}
+.skot-motif--margin::before{height:min(48rem,60vw);top:clamp(2rem,6vw,5rem);right:0;transform:translateX(52%)}
+@media (max-width:1280px){.skot-motif--margin::before{display:none}}
+@media (max-width:900px){.skot-motif::before{opacity:.07}.skot-motif--low-left::before{display:none}
+.skot-phero>.e-con-inner>.e-con:first-child::before{aspect-ratio:1;height:min(11rem,44vw);top:-6rem;right:18px;opacity:.09;-webkit-mask-size:100% auto;mask-size:100% auto;-webkit-mask-position:top;mask-position:top}}
+""".replace("RING", 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1000 1200\'%3E%3Ccircle cx=\'500\' cy=\'500\' r=\'478\' fill=\'none\' stroke=\'%23000\' stroke-width=\'44\'/%3E%3Ccircle cx=\'500\' cy=\'1120\' r=\'62\'/%3E%3C/svg%3E")')
 
 
 def site_settings():

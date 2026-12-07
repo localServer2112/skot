@@ -214,7 +214,7 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
 }
 .header-inner{display:flex; align-items:stretch; gap:0; height:3.75rem; padding-inline:0}
 .brand{display:flex; align-items:center; padding-inline:var(--gutter); flex:none; border-right:1px solid var(--line)}
-.brand img{height:1.375rem; width:auto}
+.brand img{height:1.875rem; width:auto}
 
 .nav-desktop{display:flex; align-items:stretch}
 .nav-desktop > a,.nav-desktop > .navitem > button{
@@ -475,6 +475,36 @@ body[data-page="programmes"] .nav-desktop [data-nav="programmes"],
   .sec--who::before,.sec--white + .sec::before,.sec--cap::before{opacity:.07}   /* stacked layouts put text over the rings */
   #masterclass::before{display:none}
 }
+
+/* The same ring on every page hero: the logo's O and dot, in the open space right of the headline,
+   rising out of the top edge. */
+.phero{overflow:clip}
+.phero-main{position:relative; isolation:isolate}
+.phero-main::before{
+  content:""; position:absolute; z-index:-1; pointer-events:none; background:var(--scarlet); opacity:.11;
+  -webkit-mask:url(../img/skot-ring.svg) center/contain no-repeat; mask:url(../img/skot-ring.svg) center/contain no-repeat;
+  aspect-ratio:1000/1200; height:clamp(14rem,24vw,21rem); top:clamp(-8rem,-9vw,-4rem); right:clamp(1.5rem,3vw,3rem);
+}
+@media (max-width:56.25em){   /* one column: the headline runs full width, so crop the dot away and keep just the arc */
+  .phero-main::before{aspect-ratio:1; height:min(11rem,44vw); top:-6rem; right:var(--gutter); opacity:.09;
+    -webkit-mask-size:100% auto; mask-size:100% auto; -webkit-mask-position:top; mask-position:top}
+}
+
+/* Opt-in placements for other empty areas: add .motif plus one modifier to the section. */
+.motif{position:relative; overflow:clip; isolation:isolate}
+.motif::before{
+  content:""; position:absolute; z-index:-1; pointer-events:none; background:var(--scarlet); opacity:.11;
+  -webkit-mask:url(../img/skot-ring.svg) center/contain no-repeat; mask:url(../img/skot-ring.svg) center/contain no-repeat;
+  aspect-ratio:1000/1200;
+}
+/* Long reading columns (case narrative, articles): the right margin beside the 43rem measure */
+.motif--margin::before{height:min(48rem,60vw); top:clamp(2rem,6vw,5rem); right:0; transform:translateX(52%)}
+@media (max-width:80em){ .motif--margin::before{display:none} }   /* the margin closes up; keep text clean */
+/* Contact: under the email and phone, in the empty lower left */
+.motif--low-left::before{height:min(30rem,70vw); bottom:-14rem; left:0; transform:translateX(-38%)}
+/* Home "What we do": the open space right of the heading */
+.motif--high-right::before{height:min(34rem,62vw); top:-16rem; right:0; transform:translateX(30%)}
+@media (max-width:56.25em){ .motif::before{opacity:.07} .motif--low-left::before{display:none} }
 
 /* ───── Vision & mission (About) ─────
    Two poster cards in the brand colours, each with the logo's ring and dot bleeding off a corner. */
@@ -847,10 +877,10 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 .site-footer{color:var(--on-dark); padding-bottom:clamp(1.5rem,3vw,2.25rem)}
 .footer-grid{display:grid; grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)); gap:clamp(2rem,4vw,3rem); padding-top:clamp(2rem,4vw,3.25rem)}
 .footer-logos{display:flex; align-items:center; gap:clamp(1.25rem,2.2vw,1.75rem)}
-.footer-mark{height:2.875rem; width:auto}
+.footer-mark{height:3.5rem; width:auto}
 /* PROI sits behind a hairline, a little shorter than the SKOT mark so the two read as one lock-up */
 .footer-partner{display:block; padding-left:clamp(1.25rem,2.2vw,1.75rem); border-left:1px solid var(--line-dark)}
-.footer-partner img{height:2.25rem; width:auto; display:block}
+.footer-partner img{height:2.75rem; width:auto; display:block}
 .footer-brand p{margin-top:1.1rem; font-size:var(--fs-xs); letter-spacing:var(--ls-xs); line-height:var(--lh-xs); color:var(--on-dark-38); max-width:40ch}
 .footer-col h4{color:var(--on-dark-64)}
 .footer-col a{display:block; margin-top:.7rem; font-size:var(--fs-sm); letter-spacing:var(--ls-sm); line-height:var(--lh-sm); color:var(--on-dark-64); transition:color .2s var(--ease)}
