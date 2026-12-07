@@ -50,6 +50,7 @@
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       panel.hidden = !open;
+      document.documentElement.classList.toggle('menu-open', open); // page stays put under the menu
     };
     toggle.addEventListener('click', function () {
       setMenu(toggle.getAttribute('aria-expanded') !== 'true');

@@ -65,12 +65,12 @@ SANS, MONO = "Inter Tight", "Inter Tight"
 # Sizes and leading come from the --fs-* / --lh-* tokens in assets/css/styles.css; tablet is the
 # <1024 step, mobile the <768 step. Elementor weights are whole hundreds, so 510/590/680 -> 500/600/700.
 TYPE = {
-    "title":   ("title", "Title", SANS, "500", (72, 56, 38), (1, 1.1, 1.1), -.022, ""),
+    "title":   ("title", "Title", SANS, "500", (72, 56, 40), (1, 1.1, 1.1), -.022, ""),
     "display": ("display", "Display", SANS, "500", (64, 56, 38), (1, 1.1, 1.1), -.022, ""),
-    "h2":      ("primary", "Heading 2 (primary)", SANS, "500", (48, 32, 24), (1, 1.12, 1.33), -.022, ""),
-    "h3":      ("h3", "Heading 3", SANS, "600", (32, 24, 24), (1.125, 1.33, 1.33), -.022, ""),
-    "h4":      ("h4", "Heading 4", SANS, "600", (24, 24, 20), (1.33, 1.33, 1.35), -.012, ""),
-    "h5":      ("h5", "Heading 5", SANS, "600", (20, 20, 20), (1.33, 1.33, 1.33), -.012, ""),
+    "h2":      ("primary", "Heading 2 (primary)", SANS, "500", (48, 32, 30), (1, 1.125, 1.15), -.022, ""),
+    "h3":      ("h3", "Heading 3", SANS, "600", (32, 28, 24), (1.125, 1.2, 1.25), -.022, ""),
+    "h4":      ("h4", "Heading 4", SANS, "600", (24, 22, 20), (1.33, 1.3, 1.33), -.012, ""),
+    "h5":      ("h5", "Heading 5", SANS, "600", (20, 20, 18), (1.33, 1.33, 1.4), -.012, ""),
     "lead":    ("lead", "Lead", SANS, "400", (20, 20, 18), (1.6, 1.6, 1.6), -.01, ""),
     "read":    ("read", "Article text", SANS, "400", (18, 18, 17), (1.6, 1.6, 1.6), 0, ""),
     "body":    ("text", "Body (text)", SANS, "400", (17, 17, 16), (1.6, 1.6, 1.6), -.011, ""),
