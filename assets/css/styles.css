@@ -184,6 +184,12 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
 .btn-sm{padding:.55rem 1rem; font-size:var(--fs-xs); letter-spacing:var(--ls-btn); line-height:var(--lh-xs)}
 .btn-solid{background:var(--ink); color:var(--canvas)}
 .btn-solid:hover{background:#000}
+/* Header CTA: on hover scarlet sweeps in from the left over the ink, and slides back out on leave.
+   Both states set the whole background, so the plain .btn-solid:hover shorthand can't drop the scarlet layer. */
+.btn-solid.btn-fill{background:var(--ink) linear-gradient(var(--scarlet),var(--scarlet)) left center / 0% 100% no-repeat;
+  transition:background-size .45s var(--ease), color .22s var(--ease), border-color .22s var(--ease)}
+.btn-solid.btn-fill:hover,.btn-solid.btn-fill:focus-visible{background:var(--ink) linear-gradient(var(--scarlet),var(--scarlet)) left center / 100% 100% no-repeat}
+@media (prefers-reduced-motion:reduce){.btn-solid.btn-fill{transition:none}}
 /* Page-hero calls to action carry the SKOT red, as on the home hero. */
 .phero .btn-solid{background:var(--scarlet)}
 .phero .btn-solid:hover{background:#B30018}

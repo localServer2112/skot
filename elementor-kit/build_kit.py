@@ -834,6 +834,9 @@ def header():
             .col("color_menu_item", "ink72").col("color_menu_item_hover", "ink").col("pointer_color_hover", "scarlet")
             .ty("menu_typography", "ui"))
     cta = button("Talk to our team", "contact.html", "solid", arrow=False, small=True)
+    cta["settings"]["_css_classes"] = "skot-btn skot-btn-fill"
+    cta["settings"]["button_background_hover_color"] = COLOR["ink"][2]  # stays ink; the CSS sweep supplies the scarlet
+    cta["settings"]["__globals__"]["button_background_hover_color"] = "globals/colors?id=%s" % COLOR["ink"][0]
     bar = con([con([logo], w=15, ai="flex-start", jc="center"), con([nav], w=65, jc="center"),
                con([cta], w=20, ai="flex-end", jc="center")],
               row=True, stack=False, ai="center", jc="space-between", gap_=16, boxed=True, bg="canvas",
@@ -909,6 +912,10 @@ KIT_CSS = """/* SKOT kit: section label ring, hairlines and small interactions (
 .skot-footer-links .elementor-icon-list-icon{display:none}
 .skot-form .elementor-field-group .elementor-field{padding:12px 14px}
 @media (max-width:1024px){.skot-phero>.e-con-inner>.e-con:last-child{border-left:0;border-top:1px solid var(--e-global-color-line)}}
+/* Header CTA: scarlet sweeps in from the left on hover */
+.skot-btn-fill .elementor-button{background-image:linear-gradient(var(--e-global-color-primary),var(--e-global-color-primary));background-repeat:no-repeat;background-position:left center;background-size:0% 100%;transition:background-size .45s cubic-bezier(.22,.61,.36,1)}
+.skot-btn-fill .elementor-button:hover,.skot-btn-fill .elementor-button:focus-visible{background-size:100% 100%}
+@media (prefers-reduced-motion:reduce){.skot-btn-fill .elementor-button{transition:none}}
 /* SKOT ring motif: the logo's O and dot, tone-on-tone scarlet, in the emptiest areas (behind content) */
 .skot-motif,.skot-phero{overflow:clip}
 .skot-motif,.skot-phero>.e-con-inner>.e-con:first-child{position:relative;isolation:isolate}
