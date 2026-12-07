@@ -27,12 +27,13 @@ EXPERTISE = [
         "slug": "corporate-brand",
         "num": "01",
         "title": "Corporate & Brand Communications",
+        "title_lines": ('Corporate & Brand', 'Communications'),  # hero h1, always set as these two lines
         "short": "Corporate & Brand",
         "lede": "Reputations are built through what organisations say, how they act, and how consistently they show up. We help businesses shape clear positioning, compelling narratives, and credible stakeholder communications that build trust, strengthen brands, and support long-term growth.",
         "body": "We bring these together across corporate, brand, investor, consumer and internal communications to align narratives with business ambition.",
         "image": "assets/img/exp-corporate.jpg",
         "alt": "A full boardroom in session around a long table",
-        "caps_title": "How we help organisations build trust, influence and reputation.",
+        "caps_title": ("How we help organisations", "build trust, influence and reputation"),
         "capabilities": [
             ("Strategic Communications", "Communication strategies, messaging frameworks and stakeholder engagement plans designed to support business priorities, navigate complexity and strengthen organisational reputation."),
             ("Investor Relations", "Investor communications that translate performance into confidence through clear equity stories, credible disclosures and meaningful stakeholder engagement."),
@@ -46,12 +47,13 @@ EXPERTISE = [
         "slug": "public-affairs",
         "num": "02",
         "title": "Public Affairs & Advocacy",
+        "title_lines": ('Public Affairs &', 'Advocacy'),  # hero h1, always set as these two lines
         "short": "Public Affairs",
         "lede": "Policy, regulation and public opinion can shape an organisation's ability to operate and grow. We help organisations engage stakeholders, navigate complex environments and build the credibility needed to influence conversations that matter.",
         "body": "Our public affairs approach combines stakeholder intelligence, government relations, policy engagement and strategic communications to build credibility and influence where decisions are actually made.",
         "image": "assets/img/exp-public.jpg",
         "alt": "A stakeholder briefing in progress, participants in active discussion",
-        "caps_title": "How we help organisations build influence and navigate complexity.",
+        "caps_title": ("How we help organisations", "build influence and navigate complexity"),
         "capabilities": [
             ("Government Relations", "Strategic engagement with government institutions to build credibility, strengthen relationships and navigate policy environments that shape business outcomes."),
             ("Stakeholder Mapping & Engagement", "Identifying key stakeholders, understanding their priorities and developing engagement strategies that build trust, alignment and influence."),
@@ -63,12 +65,13 @@ EXPERTISE = [
         "slug": "digital-creative",
         "num": "03",
         "title": "Digital & Creative Strategy",
+        "title_lines": ('Digital & Creative', 'Strategy'),  # hero h1, always set as these two lines
         "short": "Digital & Creative",
         "lede": "Digital channels should do more than generate visibility. We help organisations build relevance, strengthen reputation and create meaningful engagement through insight-led digital and creative strategies aligned with business objectives.",
         "body": "We connect strategy, creativity, content and digital channels to strengthen brands and create experiences that move audiences to action.",
         "image": "assets/img/exp-digital.jpg",
         "alt": "A creative strategy session, colleagues contributing ideas",
-        "caps_title": "How we build meaningful digital influence.",
+        "caps_title": ("How we help organisations", "build meaningful digital influence"),
         "capabilities": [
             ("Digital Strategy", "Data-driven digital strategies that align channels, content and audience engagement with measurable business and communications objectives."),
             ("Digital Marketing", "Integrated paid, owned and earned media programmes designed to increase visibility, drive engagement and deliver measurable outcomes."),
@@ -82,12 +85,13 @@ EXPERTISE = [
         "slug": "crisis-reputation",
         "num": "04",
         "title": "Crisis & Reputation Management",
+        "title_lines": ('Crisis & Reputation', 'Management'),  # hero h1, always set as these two lines
         "short": "Crisis & Reputation",
         "lede": "Reputations are built over time and tested in moments of uncertainty. We help organisations anticipate risks, respond with confidence and protect stakeholder trust when it matters most.",
         "body": "We bring strategic counsel, issues management, crisis preparedness and response expertise to help organisations anticipate risk, navigate complexity and protect trust.",
         "image": "assets/img/exp-crisis.jpg",
         "alt": "A delegate listening closely during a press briefing",
-        "caps_title": "How we protect and strengthen reputation.",
+        "caps_title": ("How we help organisations", "protect and strengthen reputation"),
         "capabilities": [
             ("Crisis Communications Strategy", "Developing crisis response frameworks, messaging protocols and decision-making processes that enable organisations to respond quickly, consistently and with confidence."),
             ("Issues Management", "Identifying and addressing emerging risks before they escalate, helping organisations protect trust, credibility and stakeholder confidence."),

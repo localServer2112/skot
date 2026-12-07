@@ -76,6 +76,7 @@ TYPE = {
     "body":    ("text", "Body (text)", SANS, "400", (17, 17, 16), (1.6, 1.6, 1.6), -.011, ""),
     "ui":      ("secondary", "UI (secondary)", SANS, "500", (16, 16, 16), (1.6, 1.6, 1.6), -.011, ""),
     "button":  ("accent", "Button (accent)", SANS, "500", (16, 16, 16), (1.33, 1.33, 1.33), 0, ""),
+    "intro":   ("intro", "Page intro", SANS, "400", (18, 18, 18), (1.6, 1.6, 1.6), -.011, ""),
     "small":   ("small", "Small", SANS, "400", (15, 15, 15), (1.5, 1.5, 1.5), -.013, ""),
     "xs":      ("xs", "Extra small", SANS, "400", (14, 14, 14), (1.5, 1.5, 1.5), -.01, ""),
     "tag":     ("tag", "Tag (mono)", MONO, "400", (13, 13, 13), (1.4, 1.4, 1.4), 0, "uppercase"),
@@ -374,6 +375,13 @@ def bleed(path, alt, h=540):
 
 
 # ── Layout patterns ───────────────────────────────────────────────────────────────────────────
+def caps_title(e):
+    t = e.get("caps_title", "What this covers.")
+    if isinstance(t, str):
+        return escape(t)
+    return '%s<br><span style="color:var(--e-global-color-primary)">%s</span>.' % (escape(t[0]), escape(t[1]))
+
+
 def sec_head(lbl, title_html, link_=None, *, light=False):
     left = con(([label(lbl, light=light)] if lbl else []) + [heading(title_html, "h2", "on_dark" if light else "ink")], gap_=16, w=68)
     kids = [left]
@@ -399,7 +407,7 @@ def grid(cells, cols, *, pad=(32, 32, 32, 32), color="line", bg=None):
 def page_hero(eyebrow, title, lede, cta=None, extra=None):
     left = con([label(eyebrow), heading(title, "title", "ink", "h1")], w=62, jc="flex-end", gap_=28,
                pad={"d": (96, 48, 56, 48), "t": (72, 32, 40, 32), "m": (48, 18, 32, 18)}, min_h=380)
-    side = [text(lede, "lead", "ink72")]
+    side = [text(lede, "intro", "ink72")]
     if cta:
         side.append(button(cta[0], cta[1], cta[2] if len(cta) > 2 else "scarlet"))
     side += extra or []
@@ -595,14 +603,14 @@ def expertise_page(e):
     rel = [c for c in D.CASES if c["discipline"].split()[0].lower() in e["title"].lower()][:2]
     if len(rel) < 2:
         rel = (rel + [c for c in D.CASES if c not in rel])[:2]
-    caps = [con([con([heading(n, "h4", "ink", "h3")], w=35), con([text(d, "body", "ink72")], w=65)],
+    caps = [con([con([heading(n, "h5", "ink", "h3")], w=35), con([text(d, "body", "ink72")], w=65)],
                 row=True, gap_=48, border=dict(b=1), pad=(28, 0, 28, 0)) for n, d in e["capabilities"]]
     sibs = [button(o["short"], B.exp_href(o), "ghost", arrow=True, small=True) for o in D.EXPERTISE
             if o["slug"] != e["slug"]]
     return [
-        page_hero("Expertise", e["title"], e["lede"], ("Talk to our team", "contact.html")),
+        page_hero("Expertise", "<br>".join(escape(l) for l in e["title_lines"]), e["lede"], ("Talk to our team", "contact.html")),
         bleed(e["image"], e["alt"]),
-        section([sec_head("Capabilities", e.get("caps_title", "What this covers.")), con(caps, border=dict(t=1))], css="skot-motif skot-motif--cap"),
+        section([sec_head("Capabilities", caps_title(e)), con(caps, border=dict(t=1))], css="skot-motif skot-motif--cap"),
         section([sec_head(None, "Related Work", ("All case studies", "case-studies.html")),
                  grid([case_card(c, i) for i, c in enumerate(rel)], 2, pad=POSTER_PAD),
                  split([label("More expertise")], [con(sibs, row=True, stack=False, wrap=True, gap_=8)], wl=30)],
@@ -801,15 +809,13 @@ def contact():
     maps = W("google_maps", S(address="NIJ House, 20 Adeyemo Alakija, Victoria Island, Lagos, Nigeria",
                               zoom=px(15), height=px(460), _css_classes="skot-map"))
     return [
-        page_hero("Get in touch", "Let's define your voice.",
-                  "Tell us what you are facing. We will tell you plainly whether we are the right firm for it."),
-        section([split([label("Send a message"), heading("Tell us about the mandate.", "h2"),
-                        text("Give us the shape of it — the situation, the stakeholder and the timeline — and "
-                             "the right desk will come back to you directly.", "body", "ink72", max_w=420),
-                        alink("%s" % D.SITE["email"], "mailto:" + D.SITE["email"]),
-                        alink(D.SITE["phone"], "tel:" + D.SITE["phone_href"])],
-                       [W("form", form)], wl=40)], border=False, css="skot-motif skot-motif--low-left"),
-        con([con([label("Headquarters"), heading("Victoria Island, Lagos.", "h2"),
+        page_hero("Get in touch", 'Let\'s define <span style="color:var(--e-global-color-primary)">your voice</span>.',
+                  "Contact our team of highly-driven experts to help amplify your brand’s voice."),
+        section([split([image("assets/img/contact-team.jpg", "A member of the SKOT Communications team", h=680)],
+                       [heading("Send a message", "h2"), W("form", form)], wl=40)], border=False, css="skot-motif skot-motif--low-left"),
+        con([con([label("Headquarters"),
+                  alink(D.SITE["email"], "mailto:" + D.SITE["email"]),
+                  alink(D.SITE["phone"], "tel:" + D.SITE["phone_href"]),
                   text("<br>".join(D.SITE["address"]) + "<br>Nigeria", "body", "ink72"),
                   alink("Get directions", "https://maps.google.com/?q=NIJ+House,20+Adeyemo+Alakija,Victoria+Island,Lagos,Nigeria")],
                  w=50, jc="center", gap_=20, pad=(56, 48, 56, 48)),

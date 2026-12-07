@@ -317,7 +317,8 @@ html.menu-open{overflow:hidden}
 .phero-main{display:flex; flex-direction:column; justify-content:flex-end}
 .phero-main .eyebrow{display:block; margin-bottom:clamp(1.25rem,3vw,2.5rem)}
 .phero-side{padding:clamp(1.5rem,3vw,3rem) var(--gutter) clamp(2rem,4vw,3.25rem) clamp(1.5rem,3vw,3rem); display:flex; flex-direction:column; gap:1.5rem; align-items:flex-start; justify-content:flex-end}
-.phero-side .lede{max-width:34ch}
+/* Page-hero intro: a fixed 18px at every size, set wider so it fills the side column */
+.phero-side .lede{font-size:1.125rem; line-height:1.6; letter-spacing:-.011em; max-width:44ch}
 
 /* ───── Home video hero ───── */
 .vhero{
@@ -581,7 +582,20 @@ html.menu-open{overflow:hidden}
 /* This block is full-bleed, so its text column is half the viewport. Cap the measure so the
    headline and copy keep a readable line length instead of running to the screen edge. */
 .duo-copy .h2{max-width:20ch}
+/* On screens wider than the shell, start the text where the shell's content starts, not at the screen edge.
+   Padding % resolves against the grid area (half the row), so 100% - max/2 is the shell's outer margin. */
+.duo > .duo-copy{padding-left:max(clamp(2rem,4vw,3.5rem), calc(100% - var(--max)/2 + var(--gutter)))}
+.duo--flip > .duo-copy{padding-left:clamp(2rem,4vw,3.5rem); padding-right:max(clamp(2rem,4vw,3.5rem), calc(100% - var(--max)/2 + var(--gutter)))}
 .duo-copy p{max-width:54ch}
+.hq-contact{display:flex; flex-direction:column; gap:.5rem}
+.tint{color:var(--scarlet)}
+/* Headline set as fixed lines: each .ln starts a line, and stays on one line wherever it fits */
+.ln{display:block}
+@media (min-width:48em){.ln{white-space:nowrap}}
+/* Contact: the photo fills its column to the height of the heading + form beside it */
+.contact-media{position:relative; min-height:24rem}
+.contact-photo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%}
+.contact-form{display:flex; flex-direction:column; gap:clamp(1.5rem,3vw,2.25rem)}
 .duo > .duo-media{min-height:clamp(15rem,30vw,26.25rem)}
 .duo > .duo-media img{width:100%; height:100%; object-fit:cover}
 .duo--end > .duo-copy{justify-content:flex-end}
@@ -886,8 +900,8 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 
 /* ───── Expertise capability rows ───── */
 .caps{border-top:1px solid var(--line)}
-.caps li{display:grid; grid-template-columns:minmax(0,.34fr) minmax(0,1fr); gap:clamp(1rem,3vw,3rem); padding:clamp(1.15rem,2vw,1.6rem) 0; border-bottom:1px solid var(--line-soft)}
-.caps .cap-n{font-size:var(--fs-ui); line-height:var(--lh-ui); font-weight:var(--fw-med); letter-spacing:var(--ls-ui)}
+.caps li{display:grid; grid-template-columns:minmax(0,.34fr) minmax(0,1fr); align-items:baseline; gap:clamp(1rem,3vw,3rem); padding:clamp(1.15rem,2vw,1.6rem) 0; border-bottom:1px solid var(--line-soft)}
+.caps .cap-n{font-size:var(--fs-h5); line-height:var(--lh-h5); font-weight:var(--fw-med); letter-spacing:var(--ls-h5)}
 .caps .cap-d{font-size:var(--fs-body); letter-spacing:var(--ls-body); line-height:var(--lh-body); color:var(--ink-56); max-width:60ch}
 
 /* ───── Contact band ───── */
@@ -944,6 +958,8 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 /* Headline words rise out of a mask, one after another. */
 .split .w{display:inline-block; overflow:hidden; vertical-align:top; padding:0 .04em .22em; margin:0 -.04em -.22em}
 .split .w > i{display:inline-block; font-style:normal; translate:0 130%}
+/* A fixed line (.ln) is one mask, so it keeps its own line and rises as a unit */
+.split .w:has(> i > .ln), .split .w > i:has(> .ln){display:block}
 .split.in .w > i{animation:wordUp .85s var(--ease) both; animation-delay:calc(var(--i) * 55ms)}
 @keyframes wordUp{from{translate:0 130%} to{translate:0 0}}
 
@@ -979,10 +995,12 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
   .phero-main{border-right:0; padding:clamp(2rem,7vw,3rem) var(--gutter) 1.5rem}
   .phero-side{padding:0 var(--gutter) clamp(2rem,6vw,3rem)}
   .duo{grid-template-columns:1fr}
-  .duo > .duo-copy{border-right:0; border-bottom:1px solid var(--line)}
+  .duo > .duo-copy{border-right:0; border-bottom:1px solid var(--line); padding-inline:clamp(2rem,4vw,3.5rem)}
   .duo--flip > .duo-copy{order:1; border-left:0}
   .duo--flip > .duo-media{order:2}
   .sec-split{grid-template-columns:1fr; gap:1.5rem}
+  .contact-media{min-height:0}
+  .contact-photo{position:static; height:auto; aspect-ratio:4/3; object-position:50% 35%}
   .sec-head{grid-template-columns:1fr; align-items:start}
   .case-sections{grid-template-columns:1fr; gap:1rem}
   /* Stacked, the section name sits above its copy, so it must outrank the pull-quote under it. */

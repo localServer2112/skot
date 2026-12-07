@@ -304,6 +304,15 @@ def expertise_cards():
     return "".join(out)
 
 
+def caps_title(e):
+    """A (lead, accent) pair renders as two lines, the accent in scarlet; a plain string renders as is."""
+    t = e.get("caps_title", "What this covers.")
+    if isinstance(t, str):
+        return html.escape(t)
+    return ('<span class="ln">%s</span> <span class="ln"><span class="tint">%s</span>.</span>'
+            % (html.escape(t[0]), html.escape(t[1])))
+
+
 def caps_rows(e):
     return "".join('<li><div class="cap-n">%s</div><div class="cap-d">%s</div></li>' % (n, d)
                    for n, d in e["capabilities"])
@@ -563,9 +572,9 @@ def main():
                        for o in D.EXPERTISE if o["slug"] != e["slug"])
         built.append(render(
             exp_href(e), "%s — SKOT Communications" % e["title"], e["lede"],
-            page_body("_expertise.html", NUM=e["num"], TITLE=html.escape(e["title"]),
+            page_body("_expertise.html", NUM=e["num"], TITLE=" ".join('<span class="ln">%s</span>' % html.escape(l) for l in e["title_lines"]),
                       LEDE=html.escape(e["lede"]), IMAGE=e["image"],
-                      ALT=html.escape(e["alt"]), CAPS=caps_rows(e), CAPS_TITLE=html.escape(e.get("caps_title", "What this covers.")), RELATED=case_cards(rel, poster=True),
+                      ALT=html.escape(e["alt"]), CAPS=caps_rows(e), CAPS_TITLE=caps_title(e), RELATED=case_cards(rel, poster=True),
                       SIBLINGS=sibs, **T),
             pagekey="expertise", active="expertise.html"))
 
