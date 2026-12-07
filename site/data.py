@@ -114,6 +114,16 @@ METHOD = [
     ("amplify", "Amplify", "We deliver across media, digital, events and government channels, so the message lands where it counts."),
 ]
 
+# ── Home hero reel ──────────────────────────────────────────────────────────
+# One short silent clip per event, played in turn behind the home hero. Each slug expects
+# assets/video/event-<slug>.mp4 (+ .webm) and the poster assets/img/event-<slug>.jpg;
+# see assets/video/README.md for how to cut them.
+HERO_REELS = [
+    {"slug": "visa", "event": "Visa Sales Marathon"},
+    {"slug": "norfund", "event": "Norfund"},
+    {"slug": "sygen", "event": "Sygen Brand Launch"},
+]
+
 # ── Clients ─────────────────────────────────────────────────────────────────
 # (name, logo slug in assets/img/clients/). Order follows SKOT's client slide, then
 # the case-study clients that are not on it. A client whose slug matches a case study

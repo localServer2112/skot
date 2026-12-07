@@ -1,12 +1,9 @@
 <section class="vhero">
-  <div class="vhero-card">
-    <video class="vhero-video" autoplay muted loop playsinline preload="metadata"
-           poster="assets/img/hero-voice.jpg" aria-hidden="true" tabindex="-1">
-      <source src="assets/video/hero.mp4" type="video/mp4">
-    </video>
+  <div class="vhero-card" data-reel style="background-image:url({{HERO_POSTER}})">
+    {{HERO_REEL}}
     <div class="vhero-scrim" aria-hidden="true"></div>
     <div class="vhero-body">
-      <h1 class="h1">Find your voice.<br>Speak to your people<span class="dots">&hellip;</span></h1>
+      <h1 class="h1">Find your voice.<br>Speak to your people.</h1>
       <div class="vhero-cta">
         <a class="btn btn-scarlet" href="contact.html">Speak with our advisory team {{ARROW}}</a>
         <a class="btn btn-onmedia" href="expertise.html">Explore our expertise</a>

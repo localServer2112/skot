@@ -180,6 +180,31 @@ def case_cards(cases=None, poster=False):
     return "".join(case_card(c, i, poster) for i, c in enumerate(cases))
 
 
+def hero_reel():
+    """Home hero: one muted clip per event. Only the first loads with the page; main.js loads
+    each next clip while the current one plays and crossfades on 'ended'; a dot per event jumps to it.
+    With a single event the clip just loops and no dots are drawn."""
+    reels = D.HERO_REELS
+    vids = []
+    for i, r in enumerate(reels):
+        base = "assets/video/event-%s" % r["slug"]
+        webm = '<source src="%s.webm" type="video/webm">' % base if os.path.exists(os.path.join(ROOT, base + ".webm")) else ""
+        vids.append('<video class="vhero-video%s" muted playsinline%s preload="%s" poster="assets/img/event-%s.jpg" '
+                    'aria-hidden="true" tabindex="-1">%s<source src="%s.mp4" type="video/mp4"></video>'
+                    % (" is-on" if i == 0 else "", " autoplay" if i == 0 else "",
+                       "auto" if i == 0 else "none", r["slug"], webm, base))
+    if len(reels) < 2:
+        return vids[0].replace(" muted ", " muted loop ")
+    # The ring (track + scarlet fill drawn with pathLength=1) shows on the active dot; main.js
+    # sets the fill's dash offset from the clip's playhead every frame.
+    ring = ('<svg class="reel-ring" viewBox="0 0 16 16" aria-hidden="true">'
+            '<circle class="reel-track" cx="8" cy="8" r="7"/>'
+            '<circle class="reel-fill" cx="8" cy="8" r="7" pathLength="1"/></svg>')
+    dots = "".join('<button class="reel-dot" type="button" aria-pressed="%s" aria-label="%s">%s</button>'
+                   % ("true" if i == 0 else "false", html.escape(r["event"]), ring) for i, r in enumerate(reels))
+    return '%s<div class="reel-nav" role="group" aria-label="Event footage">%s</div>' % ("".join(vids), dots)
+
+
 def hero_rail():
     """Home hero: our areas of expertise, as a looping marquee.
 
@@ -511,7 +536,7 @@ def main():
         "SKOT Communications — Find your voice. Speak to your people.",
         "Strategic communications and reputation management consultancy with a Sub-Saharan Africa focus.",
         page_body("index.html", WHO_LEAD=who_we_are()[0], WHO_REST=who_we_are()[1],
-                  HERO_RAIL=hero_rail(), CLIENT_RAIL=client_rail(), RESULTS_BOARD=results_board(), EXPERTISE_TABS=expertise_tabs(), METHOD_CARDS=method_cards(),
+                  HERO_RAIL=hero_rail(), HERO_REEL=hero_reel(), HERO_POSTER='assets/img/event-%s.jpg' % D.HERO_REELS[0]['slug'], CLIENT_RAIL=client_rail(), RESULTS_BOARD=results_board(), EXPERTISE_TABS=expertise_tabs(), METHOD_CARDS=method_cards(),
                   FEATURED_CASES=home_cases(), PROGRAMME_STRIP=programme_strip(),
                   RECENT_POSTS=post_slides(POSTS[:8]), **T)))
 

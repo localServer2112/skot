@@ -209,6 +209,44 @@
     counters.forEach(function (el) { cio.observe(el); });
   }
 
+  /* Home hero reel: one clip per event, played in turn. Only the first clip loads with the page;
+     each next one is fetched while the current plays, then crossfaded in on 'ended'. A dot per event
+     jumps to it. Reduced motion never starts it (CSS shows the poster). */
+  var reel = one('[data-reel]');
+  var vids = reel ? [].slice.call(reel.querySelectorAll('.vhero-video')) : [];
+  if (vids.length > 1 && !reduced) {
+    var dots = [].slice.call(reel.querySelectorAll('.reel-dot'));
+    var fills = dots.map(function (d) { return d.querySelector('.reel-fill'); });
+    var cur = 0, ticking = false;
+    var fill = function (i, p) { fills[i].style.strokeDashoffset = 1 - p; };
+    // One rAF loop while a clip plays: the ring follows the playhead, so it stays true through
+    // buffering stalls and never drifts the way a CSS timer would.
+    var tick = function () {
+      var v = vids[cur];
+      if (v.duration) fill(cur, Math.min(v.currentTime / v.duration, 1));
+      if (!v.paused && !v.ended) requestAnimationFrame(tick); else ticking = false;
+    };
+    var run = function () { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
+    var warm = function (i) { var v = vids[i]; if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); } };
+    var show = function (i) {
+      var was = vids[cur];
+      cur = (i + vids.length) % vids.length;
+      var v = vids[cur];
+      if (v !== was) { was.pause(); was.classList.remove('is-on'); }
+      warm(cur);
+      v.currentTime = 0;
+      v.classList.add('is-on');
+      dots.forEach(function (d, k) { d.setAttribute('aria-pressed', k === cur ? 'true' : 'false'); });
+      fill(cur, 0);
+      v.play().catch(function () {});
+    };
+    vids.forEach(function (v, i) {
+      v.addEventListener('ended', function () { if (i === cur) show(cur + 1); });
+      v.addEventListener('playing', function () { if (i === cur) { warm((cur + 1) % vids.length); run(); } });
+    });
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { show(i); }); });
+  }
+
   /* Motion. Entrance animation is added here, never in the markup, so a page with no JS or
      with reduced motion simply shows its content. Two things animate:
        .reveal  - fades and rises; siblings that arrive together are staggered

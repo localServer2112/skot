@@ -319,7 +319,33 @@ body[data-page="programmes"] .nav-desktop [data-nav="programmes"],
   display:flex; align-items:flex-end;
   background:var(--ink) url("../img/hero-voice.jpg") center/cover no-repeat;
 }
-.vhero-video{position:absolute; inset:0; z-index:0; width:100%; height:100%; object-fit:cover}
+.vhero-video{position:absolute; inset:0; z-index:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .9s var(--ease)}
+.vhero-video.is-on{opacity:1}
+/* Event reel: a dot per event. The active one gains a thin ring that fills in scarlet as its
+   clip plays; the fill is a stroke dash on a pathLength=1 circle, offset by main.js each frame. */
+.reel-nav{
+  position:absolute; z-index:3; right:calc(var(--gutter) - var(--pad)); bottom:clamp(2.25rem,6vw,6rem);
+  display:flex; align-items:center; gap:0;
+}
+.reel-dot{position:relative; width:1.5rem; height:1.5rem; display:grid; place-items:center; border-radius:50%}
+.reel-dot::before{
+  content:""; width:.375rem; height:.375rem; border-radius:50%;
+  background:rgba(251,251,249,.42); transition:background-color .3s var(--ease);
+}
+.reel-dot:hover::before{background:rgba(251,251,249,.8)}
+.reel-dot[aria-pressed="true"]::before{background:var(--on-dark)}
+.reel-dot:focus-visible{outline:2px solid var(--on-dark); outline-offset:1px}
+.reel-ring{
+  /* Hugs the 6px dot (about 3px clear) inside its 24px hit area; dots sit 24px apart. */
+  position:absolute; left:50%; top:50%; width:1rem; height:1rem; translate:-50% -50%; rotate:-90deg; fill:none; stroke-width:1.25;
+  opacity:0; scale:.6; transition:opacity .35s var(--ease), scale .45s var(--ease);
+}
+.reel-dot[aria-pressed="true"] .reel-ring{opacity:1; scale:1}
+.reel-track{stroke:rgba(251,251,249,.22)}
+.reel-fill{stroke:var(--scarlet); stroke-dasharray:1 1; stroke-dashoffset:1}
+@media (max-width:56.25em){
+  .reel-nav{top:clamp(.75rem,3vw,1.25rem); bottom:auto; right:clamp(.75rem,3vw,1.25rem)}
+}
 .vhero-scrim{
   position:absolute; inset:0; z-index:1; pointer-events:none;
   background:
@@ -333,7 +359,6 @@ body[data-page="programmes"] .nav-desktop [data-nav="programmes"],
   padding:0 calc(var(--gutter) - var(--pad)) clamp(2.25rem,6vw,6rem);
 }
 .vhero .h1{color:var(--on-dark); max-width:20ch}
-.vhero .h1 .dots{color:var(--scarlet)}
 .vhero-cta{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:clamp(1.4rem,2.6vw,2.25rem)}
 .vhero-rail{
   overflow:hidden; padding-block:clamp(1.4rem,2.4vw,2rem);
@@ -982,7 +1007,7 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
   *,*::before,*::after{animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important}
   .reveal{opacity:1; translate:none}
   .mw-anim .mw-card{opacity:1; translate:none}
-  .vhero-video{display:none}
+  .vhero-video,.reel-nav{display:none}
   .vhero-marquee{animation:none}
   .trust-marquee{animation:none}
   .trust-row{overflow-x:auto}
