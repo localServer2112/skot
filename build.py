@@ -217,21 +217,27 @@ def case_mark(c):
 
 
 def client_rail():
-    """Home: clients who trust us, as a logo (or wordmark until one exists) linking to the case study."""
-    def item(c):
-        name = html.escape(c.get("panel_name") or c["client"])
-        logo = client_logo(c["slug"])
-        if logo:
-            return ('<a class="trust-logo" href="%s" aria-label="%s"><img src="%s" alt="%s" width="%d" height="%d" '
-                    'loading="lazy" decoding="async"></a>' % ((case_href(c), name) + (logo[0], name, logo[1], logo[2])))
-        return '<a href="%s">%s</a>' % (case_href(c), name)
-    def links(dupe):
-        out = "".join(item(c) for c in D.CASES)
-        return out.replace("<a ", '<a tabindex="-1" ') if dupe else out
-    # Set emitted twice so the track can translate by exactly -50% and wrap seamlessly; the copy is
-    # hidden from assistive tech and the tab order so each client is only announced once.
-    return ('<div class="trust-marquee"><div class="trust-set">%s</div>'
-            '<div class="trust-set" aria-hidden="true">%s</div></div>' % (links(False), links(True)))
+    """Home: clients who trust us, as two logo marquees running in opposite directions. A client
+    with a case study links to it."""
+    cases = {c["slug"]: c for c in D.CASES}
+    def item(name, slug):
+        name = html.escape(name)
+        logo = client_logo(slug)
+        if not logo:
+            return '<span>%s</span>' % name
+        img = '<img src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async">' % (logo[0], name, logo[1], logo[2])
+        if slug in cases:
+            return '<a class="trust-logo" href="%s" aria-label="%s case study">%s</a>' % (case_href(cases[slug]), name, img)
+        return '<span class="trust-logo">%s</span>' % img
+    def row(clients, cls):
+        out = "".join(item(*c) for c in clients)
+        # Set emitted twice so the track can translate by exactly -50% and wrap seamlessly; the copy is
+        # hidden from assistive tech and the tab order so each client is only announced once.
+        dupe = out.replace("<a ", '<a tabindex="-1" ')
+        return ('<div class="trust-marquee%s"><div class="trust-set">%s</div>'
+                '<div class="trust-set" aria-hidden="true">%s</div></div>' % (cls, out, dupe))
+    half = (len(D.CLIENTS) + 1) // 2
+    return row(D.CLIENTS[:half], "") + row(D.CLIENTS[half:], " trust-marquee--rev")
 
 
 def expertise_tabs():

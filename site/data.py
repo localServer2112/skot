@@ -114,6 +114,24 @@ METHOD = [
     ("amplify", "Amplify", "We deliver across media, digital, events and government channels, so the message lands where it counts."),
 ]
 
+# ── Clients ─────────────────────────────────────────────────────────────────
+# (name, logo slug in assets/img/clients/). Order follows SKOT's client slide, then
+# the case-study clients that are not on it. A client whose slug matches a case study
+# links to it from the home rail.
+CLIENTS = [
+    ("ARM", "arm"), ("Visa", "visa"), ("Netflix", "netflix"), ("Sunbeth Global Concepts", "sunbeth"),
+    ("FBN Holdings", "fbn-holdings"), ("Gates Foundation", "gates-foundation"), ("Norfund", "norfund"),
+    ("Canon", "canon"), ("Aradel Holdings", "aradel"), ("Agusto & Co.", "agusto"),
+    ("Standard Chartered", "standard-chartered"), ("Arla Foods", "arla-foods"), ("GITEX Nigeria", "gitex-nigeria"),
+    ("Presco PLC", "presco"), ("P&G", "pg"), ("Dow", "dow"), ("Genesis Energy", "genesis-energy"),
+    ("Nigerian Exchange Group", "ngx"), ("GE Vernova", "ge-vernova"), ("NNPC", "nnpc"),
+    ("Nigeria Sovereign Investment Authority", "nsia"), ("Bolt", "bolt"), ("FBNQuest", "fbnquest"),
+    ("GE HealthCare", "ge-healthcare"), ("Family Homes Funds Limited", "family-homes"), ("IHS", "ihs"),
+    ("Informa Markets", "informa-markets"), ("FMN", "fmn"), ("Hogan Lovells", "hogan-lovells"),
+    ("GB Foods Africa", "gb-foods"), ("Tamrose Limited", "tamrose"),
+    ("Africa Leadership Initiative West Africa", "aliwa"), ("E1 Series", "e1-lagos"),
+]
+
 # ── Case studies ────────────────────────────────────────────────────────────
 # Copy drawn from the client-supplied case study document. Metrics are as
 # supplied; the document's internal evidence checklist is deliberately excluded.

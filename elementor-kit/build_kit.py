@@ -314,8 +314,10 @@ def image(path, alt="", *, h=None, w=None, href=None, fit="cover", css=""):
     s = S(image={"url": img_url(path), "id": "", "alt": alt, "source": "library"}, image_size="full")
     if h:
         s["height"] = px(h)
-        s["height_tablet"] = px(max(160, int(h * .8)))
-        s["height_mobile"] = px(max(140, int(h * .6)))
+        # Photos keep a floor so they don't collapse into slivers; logos (contain) just scale down.
+        lo_t, lo_m = (0, 0) if fit == "contain" else (160, 140)
+        s["height_tablet"] = px(max(lo_t, int(h * .8)))
+        s["height_mobile"] = px(max(lo_m, int(h * .6)))
         s["object-fit"] = fit
     if w:
         s["width"] = px(w, "%")
@@ -464,9 +466,11 @@ def home():
               for e in D.EXPERTISE], 4, pad=(24, 24, 32, 24)),
     ], css="skot-motif skot-motif--high-right")
 
-    logos = [con([image(B.client_logo(c["slug"])[0], c["client"], href=B.case_href(c), h=72, fit="contain")],
-                 w=100 / 6, pad=(24, 16, 24, 16), ai="center", jc="center")
-             for c in D.CASES if B.client_logo(c["slug"])]
+    cases = {c["slug"]: c for c in D.CASES}
+    logos = [con([image(B.client_logo(slug)[0], name, href=B.case_href(cases[slug]) if slug in cases else None,
+                        h=56, fit="contain")],
+                 w=100 / 6, pad=(20, 16, 20, 16), ai="center", jc="center")
+             for name, slug in D.CLIENTS if B.client_logo(slug)]
     trust = section([con([label("Clients who trust us")], ai="center"),
                      con(logos, row=True, stack=False, wrap=True, jc="center", ai="center", gap_=0)],
                     bg="canvas", gap_=32)
