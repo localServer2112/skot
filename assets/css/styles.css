@@ -732,7 +732,7 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 .stats > div{padding:clamp(1.5rem,2.6vw,2.25rem); border-right:1px solid var(--line)}
 .stats > div:last-child{border-right:0}
 /* A ledger row hung directly off a page hero: shares its hairlines and its left edge. */
-.stats-band{border-bottom:1px solid var(--line)}
+.stats-band{border-block:1px solid var(--line)}
 .stats-band .stats{border:0}
 .stats-band .stats > div:first-child{padding-left:var(--gutter)}
 .stats-band .stats > div{padding-block:clamp(1.75rem,3vw,2.75rem)}
@@ -740,6 +740,9 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 .stat-n{font-variant-numeric:tabular-nums; font-size:var(--fs-h2); letter-spacing:var(--ls-h2); line-height:1; font-weight:var(--fw-med)}
 .duo-copy .stat-n{font-size:var(--fs-h4); letter-spacing:var(--ls-h4)}
 .stat-l{margin-top:.6rem; font-size:var(--fs-xs); letter-spacing:var(--ls-xs); line-height:var(--lh-xs); color:var(--ink-56)}
+
+/* Visually hidden, still read by assistive tech */
+.vh{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
 
 /* ───── Story cards ───── */
 .card-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid var(--line); border-left:1px solid var(--line)}
@@ -763,7 +766,7 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 .card-panel .card-logo{position:static; inset:auto; object-fit:contain; width:auto; height:auto; max-height:clamp(3.5rem,8vw,6.5rem); max-width:60%; display:block}
 /* Poster panels (expertise "Related Work"): a brand-colour field, the client logo on a plate, and the same
    half halftone sphere as the home page's client posters. */
-.card-panel--poster{color:var(--on-dark); padding-top:3.25rem}
+.card-panel--poster{color:var(--on-dark); padding-inline:0}
 .poster-scarlet{background:var(--scarlet)}
 .poster-teal{background:var(--teal)}
 .poster-ink{background:var(--ink)}
@@ -772,8 +775,9 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
   transform:translate(50%,-50%); background:var(--on-dark); opacity:.09;
   -webkit-mask:url(../img/halftone-dots.svg) center/contain no-repeat; mask:url(../img/halftone-dots.svg) center/contain no-repeat;
 }
-.card-panel--poster .card-logo{position:relative; z-index:1; background:var(--canvas); box-sizing:border-box;
-  padding:clamp(1rem,2vw,1.5rem); max-height:78%; max-width:54%; height:auto; width:auto}
+/* The logo sits on a white band that runs the full width of the poster, with the same padding on every side. */
+.card-panel--poster .card-logo{position:relative; z-index:1; background:#fff; box-sizing:border-box;
+  width:100%; max-width:none; height:56%; max-height:none; object-fit:contain; padding:clamp(1.25rem,2.4vw,2rem)}
 .card-panel .mark.mark--xl{font-size:var(--fs-display); line-height:var(--lh-display); letter-spacing:var(--ls-display); max-width:none; text-align:center}
 .panel-ink{background:var(--ink); color:var(--on-dark)}
 .panel-scarlet{background:var(--scarlet); color:#fff}

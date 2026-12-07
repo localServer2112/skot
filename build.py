@@ -137,7 +137,7 @@ def case_card(c, i, poster=False):
         skin = "card-panel--poster poster-%s" % ["scarlet", "teal", "ink"][i % 3] if poster else "panel-putty"
         panel = ('<div class="card-panel card-panel--logo %s">%s<img class="card-logo" src="%s" alt="%s" '
                  'width="%d" height="%d" loading="lazy" decoding="async"></div>'
-                 % (skin, chip, logo[0], html.escape(c["client"]), logo[1], logo[2]))
+                 % (skin, "" if poster else chip, logo[0], html.escape(c["client"]), logo[1], logo[2]))
     else:
         panel = ('<div class="card-panel %s">%s<span class="mark">%s</span></div>'
                  % (PANELS[i % len(PANELS)], chip, html.escape(c.get("panel_name", c["client"]))))
@@ -533,8 +533,8 @@ def main():
         built.append(render(
             exp_href(e), "%s — SKOT Communications" % e["title"], e["lede"],
             page_body("_expertise.html", NUM=e["num"], TITLE=html.escape(e["title"]),
-                      LEDE=html.escape(e["lede"]), BODY=html.escape(e["body"]), IMAGE=e["image"],
-                      ALT=html.escape(e["alt"]), CAPS=caps_rows(e), RELATED=case_cards(rel, poster=True),
+                      LEDE=html.escape(e["lede"]), IMAGE=e["image"],
+                      ALT=html.escape(e["alt"]), CAPS=caps_rows(e), CAPS_TITLE=html.escape(e.get("caps_title", "What this covers.")), RELATED=case_cards(rel, poster=True),
                       SIBLINGS=sibs, **T),
             pagekey="expertise", active="expertise.html"))
 
