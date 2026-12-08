@@ -253,7 +253,7 @@ def paras(items, **kw):
     return text("".join("<p>%s</p>" % p for p in items), **kw)
 
 
-BTN = {  # style: (background, text, label colour once filled, border). The hover fill colour is CSS (BTN_CSS).
+BTN = {  # style: (background, text, label colour once filled, border). The hover fill colour is set in the kit CSS.
     "solid": ("ink", "canvas", "canvas", None),
     "scarlet": ("scarlet", "white", "white", None),
     "teal": ("teal", "white", "white", None),
@@ -376,6 +376,11 @@ def bleed(path, alt, h=540):
 
 
 # ── Layout patterns ───────────────────────────────────────────────────────────────────────────
+def as_paras(v):
+    """Case copy: one paragraph (a string) or several (a list)."""
+    return paras([v] if isinstance(v, str) else v, role="body", color="ink72")
+
+
 def caps_title(e):
     t = e.get("caps_title", "What this covers.")
     if isinstance(t, str):
@@ -427,13 +432,13 @@ def method_section(note=None):
 
 
 def case_card(c, i=0):
-    """Poster-style card: a brand-colour field with the client logo on a white plate, then the copy.
-    The cell it goes in has no padding (see POSTER_PAD) so the field runs edge to edge."""
+    """Case card: the client logo on a plain white panel (the same on every card), then the copy.
+    The cell it goes in has no padding (see POSTER_PAD) so the panel runs edge to edge."""
     logo = B.client_logo(c["slug"])
-    field = ("scarlet", "teal", "ink")[i % 3]
-    plate = (con([image(logo[0], c["client"], h=96, fit="contain")], w=100, bg="white", pad=(28, 28, 28, 28),
-                 ai="center", jc="center") if logo else heading(c["client"], "h3", "on_dark", "h3"))
-    poster = con([plate], bg=field, jc="center", ai="center", min_h=240, pad=(48, 0, 48, 0), css="skot-poster")
+    mark = (image(logo[0], c["client"], h=96, fit="contain") if logo
+            else heading(c["client"], "h3", "ink", "h3"))
+    poster = con([mark], bg="white", jc="center", ai="center", min_h=240, pad=(48, 28, 48, 28),
+                 border=dict(b=1))
     body = con([
         heading(c["title"], "h4", "ink", "h3", href=B.case_href(c)),
         text(escape(c["summary"]), "small", "ink72"),
@@ -601,9 +606,7 @@ def expertise_index():
 
 
 def expertise_page(e):
-    rel = [c for c in D.CASES if c["discipline"].split()[0].lower() in e["title"].lower()][:2]
-    if len(rel) < 2:
-        rel = (rel + [c for c in D.CASES if c not in rel])[:2]
+    rel = [next(c for c in D.CASES if c["slug"] == k) for k in e["cases"]]
     caps = [con([con([heading(n, "h5", "ink", "h3")], w=35), con([text(d, "body", "ink72")], w=65)],
                 row=True, gap_=48, border=dict(b=1), pad=(28, 0, 28, 0)) for n, d in e["capabilities"]]
     sibs = [button(o["short"], B.exp_href(o), "ghost", arrow=True, small=True) for o in D.EXPERTISE
@@ -650,9 +653,9 @@ def case_page(c):
             pad={"d": (64, 32, 0, 32), "m": (40, 18, 0, 18)}, boxed=False),
         con([metrics], boxed=True, border=dict(b=1)),
         section([
-            block("The challenge", [text(c["challenge"], "body", "ink72")]),
-            block("Our approach", [paras(c["approach"], role="body", color="ink72")]),
-            block("The impact", [text(c["impact"], "body", "ink72")]),
+            block("The challenge", [as_paras(c["challenge"])]),
+            block("Our approach", [as_paras(c["approach"])]),
+            block("The impact", [as_paras(c["impact"])]),
             block("The SKOT contribution", [con([text(c["contribution"], "h4", "ink")],
                                                border=dict(l=3, color="scarlet"), pad=(4, 0, 4, 24))]),
         ], border=False, gap_=0, css="skot-motif skot-motif--margin"),

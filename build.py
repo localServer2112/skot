@@ -130,15 +130,14 @@ def stat_cells(metrics, cols=None, stack=False):
             % (" stats--stack" if stack else "", n, cells))
 
 
-def case_card(c, i, poster=False):
-    chip = '<span class="chip chip--onmedia">%s</span>' % html.escape(c["discipline"])
+def case_card(c, i):
     logo = client_logo(c["slug"])
     if logo:
-        skin = "card-panel--poster poster-%s" % ["scarlet", "teal", "ink"][i % 3] if poster else "panel-putty"
-        panel = ('<div class="card-panel card-panel--logo %s">%s<img class="card-logo" src="%s" alt="%s" '
+        panel = ('<div class="card-panel card-panel--logo"><img class="card-logo" src="%s" alt="%s" '
                  'width="%d" height="%d" loading="lazy" decoding="async"></div>'
-                 % (skin, "" if poster else chip, logo[0], html.escape(c["client"]), logo[1], logo[2]))
+                 % (logo[0], html.escape(c["client"]), logo[1], logo[2]))
     else:
+        chip = '<span class="chip chip--onmedia">%s</span>' % html.escape(c["discipline"])
         panel = ('<div class="card-panel %s">%s<span class="mark">%s</span></div>'
                  % (PANELS[i % len(PANELS)], chip, html.escape(c.get("panel_name", c["client"]))))
     return ('<article class="card" data-discipline="%s" data-search="%s">%s'
@@ -175,9 +174,9 @@ def home_cases():
             % ("".join(rows), "".join(panels)))
 
 
-def case_cards(cases=None, poster=False):
+def case_cards(cases=None):
     cases = cases if cases is not None else D.CASES
-    return "".join(case_card(c, i, poster) for i, c in enumerate(cases))
+    return "".join(case_card(c, i) for i, c in enumerate(cases))
 
 
 def hero_reel():
@@ -302,6 +301,14 @@ def expertise_cards():
             % (exp_href(e), e["image"], html.escape(e["alt"]), e["num"],
                html.escape(e["title"]), html.escape(e["lede"]), ARROW))
     return "".join(out)
+
+
+CASE_BY_SLUG = {c["slug"]: c for c in D.CASES}
+
+
+def body_paras(v):
+    """Case copy is one paragraph (a string) or several (a list); each is trusted HTML from data.py."""
+    return "".join('<p class="body-copy">%s</p>' % p for p in ([v] if isinstance(v, str) else v))
 
 
 def caps_title(e):
@@ -565,16 +572,14 @@ def main():
         pagekey="expertise", active="expertise.html"))
 
     for e in D.EXPERTISE:
-        rel = [c for c in D.CASES if c["discipline"].split()[0].lower() in e["title"].lower()][:2]
-        if len(rel) < 2:
-            rel = (rel + [c for c in D.CASES if c not in rel])[:2]
+        rel = [CASE_BY_SLUG[k] for k in e["cases"]]
         sibs = "".join('<a class="btn btn-ghost btn-sm" href="%s">%s</a>' % (exp_href(o), o["short"])
                        for o in D.EXPERTISE if o["slug"] != e["slug"])
         built.append(render(
             exp_href(e), "%s — SKOT Communications" % e["title"], e["lede"],
             page_body("_expertise.html", NUM=e["num"], TITLE=" ".join('<span class="ln">%s</span>' % html.escape(l) for l in e["title_lines"]),
                       LEDE=html.escape(e["lede"]), IMAGE=e["image"],
-                      ALT=html.escape(e["alt"]), CAPS=caps_rows(e), CAPS_TITLE=caps_title(e), RELATED=case_cards(rel, poster=True),
+                      ALT=html.escape(e["alt"]), CAPS=caps_rows(e), CAPS_TITLE=caps_title(e), RELATED=case_cards(rel),
                       SIBLINGS=sibs, **T),
             pagekey="expertise", active="expertise.html"))
 
@@ -586,7 +591,7 @@ def main():
     built.append(render(
         "case-studies.html", "Our work and case studies — SKOT Communications",
         "Strategic discipline applied to corporate milestones, public affairs mandates and reputation-critical moments: selected mandates across technology, energy, leadership, agriculture, financial services and live experience.",
-        page_body("case-studies.html", FILTERS=filters, ALL_CASES=case_cards(poster=True),
+        page_body("case-studies.html", FILTERS=filters, ALL_CASES=case_cards(),
                   RESULT_STATS=stat_cells(
                       [("526M+", "Estimated reach"), ("105", "Media mentions"),
                        ("21.87M", "Impressions"), ("100%", "Positive sentiment")]),
@@ -603,7 +608,6 @@ def main():
                        '<div class="shell" style="padding-inline:0"><div class="stats"><div '
                        'class="cell-accent"><p class="label">Impact</p><p class="body-copy" '
                        'style="margin-top:.75rem">%s</p></div></div></div></section>' % c["qualitative"])
-        approach = "".join('<p class="body-copy">%s</p>' % p for p in c["approach"])
         nxt = [o for o in D.CASES if o["slug"] != c["slug"]][:2]
         built.append(render(
             case_href(c), "%s — Case study — SKOT Communications" % c["client"], c["summary"],
@@ -611,9 +615,9 @@ def main():
                       SUMMARY=html.escape(c["summary"]), CLIENT=html.escape(c["client"]),
                       PANEL="panel-putty" if client_logo(c["slug"]) else PANELS[i % len(PANELS)],
                       CASE_MARK=case_mark(c), METRICS=metrics, PANEL_NAME=html.escape(c.get("panel_name", c["client"])),
-                      CHALLENGE='<p class="body-copy">%s</p>' % c["challenge"], APPROACH=approach,
-                      IMPACT='<p class="body-copy">%s</p>' % c["impact"],
-                      CONTRIBUTION=c["contribution"], NEXT_CASES=case_cards(nxt, poster=True), **T),
+                      CHALLENGE=body_paras(c["challenge"]), APPROACH=body_paras(c["approach"]),
+                      IMPACT=body_paras(c["impact"]),
+                      CONTRIBUTION=c["contribution"], NEXT_CASES=case_cards(nxt), **T),
             active="case-studies.html"))
 
     # ── Programmes index + two dedicated pages ──────────────────────────────

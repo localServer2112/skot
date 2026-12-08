@@ -25,6 +25,7 @@ NAV = [
 EXPERTISE = [
     {
         "slug": "corporate-brand",
+        "cases": ['arla-foods', 'tamrose'],  # related work shown on this page
         "num": "01",
         "title": "Corporate & Brand Communications",
         "title_lines": ('Corporate & Brand', 'Communications'),  # hero h1, always set as these two lines
@@ -45,6 +46,7 @@ EXPERTISE = [
     },
     {
         "slug": "public-affairs",
+        "cases": ['aliwa', 'agusto'],  # related work shown on this page
         "num": "02",
         "title": "Public Affairs & Advocacy",
         "title_lines": ('Public Affairs &', 'Advocacy'),  # hero h1, always set as these two lines
@@ -63,6 +65,7 @@ EXPERTISE = [
     },
     {
         "slug": "digital-creative",
+        "cases": ['gitex-nigeria', 'tamrose'],  # related work shown on this page
         "num": "03",
         "title": "Digital & Creative Strategy",
         "title_lines": ('Digital & Creative', 'Strategy'),  # hero h1, always set as these two lines
@@ -83,6 +86,7 @@ EXPERTISE = [
     },
     {
         "slug": "crisis-reputation",
+        "cases": ['tamrose', 'agusto'],  # related work shown on this page
         "num": "04",
         "title": "Crisis & Reputation Management",
         "title_lines": ('Crisis & Reputation', 'Management'),  # hero h1, always set as these two lines
@@ -155,18 +159,24 @@ CASES = [
         "client": "GITEX Nigeria",
         "discipline": "Digital Communications",
         "sector": "Technology",
-        "title": "Driving digital engagement for a multi-city technology platform",
+        "title": "Building digital momentum, driving participation and amplifying Africa's technology platform",
         "summary": "A two-month, two-city digital campaign that sustained visibility across five programmes and carried the conversation beyond the event floor.",
         "image": "assets/img/case-gitex.jpg",
         "alt": "A technology conference audience watching a keynote presentation",
         "metrics": [("4.34M", "Reach"), ("21.87M", "Impressions"), ("790.6K", "Clicks"), ("3.62%", "Click-through rate")],
-        "challenge": "Following its inaugural edition in 2025, GITEX Nigeria expanded in 2026 across Abuja and Lagos, bringing together government leaders, technology companies, investors, start-ups and innovators across multiple programmes. The communications challenge was to sustain visibility across a two-month pre-event period, make each programme relevant to its audience, drive registrations and ticket sales, and maintain momentum throughout the live event.",
-        "approach": [
-            "SKOT led an integrated digital campaign across Instagram, Facebook and LinkedIn, supported by paid media on Meta, LinkedIn and Google. The campaign combined programme and speaker storytelling, promotional and sponsor content, targeted advertising and high-volume content production.",
-            "During the event, dedicated production teams captured key conversations, speakers, sponsor moments and attendee experiences across the Government Leadership &amp; AI Summit, GITEX Tech Expo, Startup Festival, Future Economy Conference and FDX by GITEX.",
-            "Paid campaigns were monitored and optimised throughout to reach relevant audiences and support registrations and ticket sales.",
+        "challenge": [
+            "GITEX Nigeria is a major technology and innovation platform connecting governments, start-ups, investors, technology companies and innovators to shape the future of Africa's digital economy. Following its inaugural edition in 2025, the 2026 programme expanded across Abuja and Lagos, bringing together government leaders, technology companies, investors, start-ups and innovators across multiple programmes.",
+            "The scale of the programme created a complex communications challenge: sustain visibility across a two-month pre-event window, communicate the distinct value of each programme, drive ticket sales and registrations, and maintain momentum through live event coverage. SKOT Communications was engaged to lead the digital campaign across organic social and paid media.",
         ],
-        "impact": "The campaign extended GITEX Nigeria's visibility beyond the physical event, connecting online audiences to the different programmes and experiences. Digital coverage brought policy and technology conversations from the Government Leadership &amp; AI Summit to wider audiences, spotlighted exhibitors and start-ups at the GITEX Tech Expo and Startup Festival, and extended discussions around technology, investment and the future economy beyond the event floor.",
+        "approach": [
+            "SKOT developed an integrated digital campaign spanning Instagram, Facebook and LinkedIn, supported by paid media across Meta, LinkedIn and Google. The strategy combined high-volume content production, programme and speaker storytelling, promotional and sponsor content, targeted advertising and real-time event coverage across Abuja and Lagos.",
+            "During the event, dedicated production teams captured key conversations, speakers, sponsor moments and attendee experiences across the Government Leadership &amp; AI Summit, GITEX Tech Expo, Startup Festival, Future Economy Conference and FDX by GITEX.",
+            "Paid campaigns were continuously monitored and optimised to reach relevant audiences and support ticket sales and registrations.",
+        ],
+        "impact": [
+            "The campaign extended GITEX Nigeria's visibility beyond the physical event, creating a digital platform through which the different programmes, participating brands, sponsors, speakers and emerging start-ups could reach wider audiences. Across the campaign, content generated 4.34M reach, 21.87M impressions and 790.6K clicks, with a 3.62% click-through rate, demonstrating the role of digital in sustaining attention and driving audiences towards the GITEX experience.",
+            "Digital coverage also created visibility across the distinct shows and experiences within the wider programme. The Government Leadership &amp; AI Summit brought policy and technology conversations to online audiences, while the GITEX Tech Expo and Startup Festival provided a platform to spotlight exhibitors, start-ups and competition winners. The Future Economy Conference and FDX by GITEX extended conversations around technology, investment and the future economy beyond the event floor.",
+        ],
         "contribution": "SKOT connected a multi-city technology programme to wider digital audiences through sustained content, targeted amplification and live event storytelling.",
     },
     {
