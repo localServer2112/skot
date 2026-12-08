@@ -182,24 +182,23 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
 .btn svg{width:0.875rem; height:0.875rem; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:transform .28s var(--ease)}
 .btn:hover svg{transform:translateX(0.1875rem)}
 .btn-sm{padding:.55rem 1rem; font-size:var(--fs-xs); letter-spacing:var(--ls-btn); line-height:var(--lh-xs)}
+/* Hover: every button fills with its --fill colour, sweeping in from the left and back out on leave.
+   The fill is a layer behind the label (isolation keeps it above the button's own background), so each
+   variant only picks its resting colours, its --fill and the label colour on top of it (--fill-fg). */
+.btn{position:relative; isolation:isolate; --fill:var(--scarlet); --fill-fg:#fff}
+.btn::before{content:""; position:absolute; inset:-1px; z-index:-1; background:var(--fill); transform:scaleX(0); transform-origin:left center; transition:transform .45s var(--ease)}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleX(1)}
+.btn:hover,.btn:focus-visible{color:var(--fill-fg)}
+@media (prefers-reduced-motion:reduce){.btn::before{transition:none}}
 .btn-solid{background:var(--ink); color:var(--canvas)}
-.btn-solid:hover{background:#000}
-/* Header CTA: on hover scarlet sweeps in from the left over the ink, and slides back out on leave.
-   Both states set the whole background, so the plain .btn-solid:hover shorthand can't drop the scarlet layer. */
-.btn-solid.btn-fill{background:var(--ink) linear-gradient(var(--scarlet),var(--scarlet)) left center / 0% 100% no-repeat;
-  transition:background-size .45s var(--ease), color .22s var(--ease), border-color .22s var(--ease)}
-.btn-solid.btn-fill:hover,.btn-solid.btn-fill:focus-visible{background:var(--ink) linear-gradient(var(--scarlet),var(--scarlet)) left center / 100% 100% no-repeat}
-@media (prefers-reduced-motion:reduce){.btn-solid.btn-fill{transition:none}}
-/* Page-hero calls to action carry the SKOT red, as on the home hero. */
-.phero .btn-solid{background:var(--scarlet)}
-.phero .btn-solid:hover{background:#B30018}
-.btn-ghost{border-color:var(--line); background:var(--canvas); color:var(--ink)}
-.btn-ghost:hover{border-color:var(--ink-38)}
+/* Page-hero calls to action carry the SKOT red, as on the home hero, so they fill with ink. */
+.phero .btn-solid{background:var(--scarlet); --fill:var(--ink)}
+.btn-ghost{border-color:var(--line); background:var(--canvas); color:var(--ink); --fill:var(--ink); --fill-fg:var(--canvas)}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--ink)}
 .btn-light{background:var(--canvas); color:var(--ink)}
-.btn-scarlet{background:var(--scarlet); color:#fff}
-.btn-scarlet:hover{background:#B30018}
+.btn-scarlet{background:var(--scarlet); color:#fff; --fill:var(--ink)}
 .btn-onmedia{background:rgba(17,19,21,.58); color:var(--on-dark); border-color:var(--line-dark); backdrop-filter:blur(0.5rem)}
-.btn-onmedia:hover{background:rgba(17,19,21,.85)}
+.btn-onmedia:hover,.btn-onmedia:focus-visible{border-color:var(--scarlet)}
 
 .chip{
   display:inline-flex; align-items:center;
@@ -1214,8 +1213,7 @@ body[data-page="contact"] .contact-band{display:none}
 
 /* SKOT Impact Academy carries the brand teal as its accent: ring, button, figures and rules */
 .prog--impact-academy{--scarlet:var(--teal)}
-.prog--impact-academy .btn-solid{background:var(--teal)}
-.prog--impact-academy .btn-solid:hover{background:#012a31}
+.prog--impact-academy .btn-solid{background:var(--teal); --fill:var(--ink)}
 .prog--impact-academy .facts .stats{background:var(--teal); border:0; margin-top:.5rem}
 .prog--impact-academy .facts .stats > div{border-right-color:rgba(251,251,249,.2)}
 .prog--impact-academy .facts .stats > div:first-child{padding-left:clamp(1.5rem,2.6vw,2.25rem)}

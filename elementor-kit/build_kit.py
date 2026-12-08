@@ -253,18 +253,18 @@ def paras(items, **kw):
     return text("".join("<p>%s</p>" % p for p in items), **kw)
 
 
-BTN = {  # style: (background, text, hover background, border)
-    "solid": ("ink", "canvas", "#000000", None),
-    "scarlet": ("scarlet", "white", "scarlet_hover", None),
-    "teal": ("teal", "white", "teal_deep", None),
+BTN = {  # style: (background, text, label colour once filled, border). The hover fill colour is CSS (BTN_CSS).
+    "solid": ("ink", "canvas", "canvas", None),
+    "scarlet": ("scarlet", "white", "white", None),
+    "teal": ("teal", "white", "white", None),
     "ghost": ("canvas", "ink", "canvas", "line"),
     "light": ("canvas", "ink", "white", None),
-    "onmedia": ("#111315", "on_dark", "#111315", "line_dark"),
+    "onmedia": ("#111315", "on_dark", "on_dark", "line_dark"),
 }
 
 
 def button(text_, href, style="solid", arrow=True, small=False):
-    bg, fg, hov, bd = BTN[style]
+    bg, fg, hfg, bd = BTN[style]
     s = S(text=text_, link=link(href), size="sm" if small else "md", button_type="")
     s.ty("typography", "xs" if small else "button")
     if bg.startswith("#"):
@@ -272,11 +272,12 @@ def button(text_, href, style="solid", arrow=True, small=False):
     else:
         s.col("background_color", bg)
     s.col("button_text_color", fg)
-    if hov.startswith("#"):
-        s["button_background_hover_color"] = hov
+    # Hover keeps the resting background: the colour change is the CSS sweep layered over it.
+    if bg.startswith("#"):
+        s["button_background_hover_color"] = s["background_color"]
     else:
-        s.col("button_background_hover_color", hov)
-    s.col("hover_color", fg)
+        s.col("button_background_hover_color", bg)
+    s.col("hover_color", hfg)
     s["border_radius"] = dim(0)
     s["text_padding"] = dim(11, 20) if small else dim(14, 24)
     if bd:
@@ -287,7 +288,7 @@ def button(text_, href, style="solid", arrow=True, small=False):
         s["selected_icon"] = {"value": "fas fa-arrow-right", "library": "fa-solid"}
         s["icon_align"] = "row-reverse"
         s["icon_indent"] = px(10)
-    s["_css_classes"] = "skot-btn"
+    s["_css_classes"] = "skot-btn skot-btn--%s" % style
     return W("button", s)
 
 
@@ -834,9 +835,6 @@ def header():
             .col("color_menu_item", "ink72").col("color_menu_item_hover", "ink").col("pointer_color_hover", "scarlet")
             .ty("menu_typography", "ui"))
     cta = button("Talk to our team", "contact.html", "solid", arrow=False, small=True)
-    cta["settings"]["_css_classes"] = "skot-btn skot-btn-fill"
-    cta["settings"]["button_background_hover_color"] = COLOR["ink"][2]  # stays ink; the CSS sweep supplies the scarlet
-    cta["settings"]["__globals__"]["button_background_hover_color"] = "globals/colors?id=%s" % COLOR["ink"][0]
     bar = con([con([logo], w=15, ai="flex-start", jc="center"), con([nav], w=65, jc="center"),
                con([cta], w=20, ai="flex-end", jc="center")],
               row=True, stack=False, ai="center", jc="space-between", gap_=16, boxed=True, bg="canvas",
@@ -912,10 +910,16 @@ KIT_CSS = """/* SKOT kit: section label ring, hairlines and small interactions (
 .skot-footer-links .elementor-icon-list-icon{display:none}
 .skot-form .elementor-field-group .elementor-field{padding:12px 14px}
 @media (max-width:1024px){.skot-phero>.e-con-inner>.e-con:last-child{border-left:0;border-top:1px solid var(--e-global-color-line)}}
-/* Header CTA: scarlet sweeps in from the left on hover */
-.skot-btn-fill .elementor-button{background-image:linear-gradient(var(--e-global-color-primary),var(--e-global-color-primary));background-repeat:no-repeat;background-position:left center;background-size:0% 100%;transition:background-size .45s cubic-bezier(.22,.61,.36,1)}
-.skot-btn-fill .elementor-button:hover,.skot-btn-fill .elementor-button:focus-visible{background-size:100% 100%}
-@media (prefers-reduced-motion:reduce){.skot-btn-fill .elementor-button{transition:none}}
+/* Buttons: on hover a fill sweeps in from the left (and back out on leave); scarlet by default, ink on red buttons */
+.skot-btn .elementor-button{position:relative;isolation:isolate}
+.skot-btn .elementor-button::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--skot-fill,var(--e-global-color-primary));transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.skot-btn .elementor-button:hover::before,.skot-btn .elementor-button:focus-visible::before{transform:scaleX(1)}
+.skot-btn--scarlet,.skot-phero .skot-btn{--skot-fill:var(--e-global-color-secondary)}
+.skot-btn--ghost{--skot-fill:var(--e-global-color-secondary)}
+.skot-btn--teal{--skot-fill:var(--e-global-color-secondary)}
+.skot-btn--ghost .elementor-button:hover{border-color:var(--e-global-color-secondary)}
+.skot-btn--onmedia .elementor-button:hover{border-color:var(--e-global-color-primary)}
+@media (prefers-reduced-motion:reduce){.skot-btn .elementor-button::before{transition:none}}
 /* SKOT ring motif: the logo's O and dot, tone-on-tone scarlet, in the emptiest areas (behind content) */
 .skot-motif,.skot-phero{overflow:clip}
 .skot-motif,.skot-phero>.e-con-inner>.e-con:first-child{position:relative;isolation:isolate}
