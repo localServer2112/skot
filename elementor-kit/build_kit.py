@@ -661,9 +661,9 @@ def case_page(c):
             block("The challenge", [as_paras(c["challenge"])]),
             block("Our approach", [as_paras(c["approach"])]),
             block("The impact", [as_paras(c["impact"])]),
-            block("The SKOT contribution", [con([text(c["contribution"], "h4", "ink")],
-                                               border=dict(l=3, color="scarlet"), pad=(4, 0, 4, 24))]),
-        ], border=False, gap_=0, css="skot-motif skot-motif--margin"),
+        ] + ([block("The SKOT contribution", [con([text(c["contribution"], "h4", "ink")],
+                                                  border=dict(l=3, color="scarlet"), pad=(4, 0, 4, 24))])]
+             if c.get("contribution") else []), border=False, gap_=0, css="skot-motif skot-motif--margin"),
         section([sec_head("Next", "More selected work.", ("All case studies", "case-studies.html")),
                  grid([case_card(o, i) for i, o in enumerate(nxt)], 2, pad=POSTER_PAD)], border=False),
     ]

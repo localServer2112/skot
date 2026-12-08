@@ -33,8 +33,8 @@ EXPERTISE = [
         "lede": "Reputations are built through what organisations say, how they act, and how consistently they show up. We help businesses shape clear positioning, compelling narratives, and credible stakeholder communications that build trust, strengthen brands, and support long-term growth.",
         "body": "We bring these together across corporate, brand, investor, consumer and internal communications to align narratives with business ambition.",
         "image": "assets/img/exp-corporate.jpg",
-        "focus": "50% 20%",
-        "alt": "Three colleagues in a working session around a meeting table, laptops open",
+        "focus": "50% 30%",
+        "alt": "An executive leads a team meeting around a boardroom table in a Lagos office",
         "caps_title": ("How we help organisations", "build trust, influence and reputation"),
         "capabilities": [
             ("Strategic Communications", "Communication strategies, messaging frameworks and stakeholder engagement plans designed to support business priorities, navigate complexity and strengthen organisational reputation."),
@@ -55,8 +55,8 @@ EXPERTISE = [
         "lede": "Policy, regulation and public opinion can shape an organisation's ability to operate and grow. We help organisations engage stakeholders, navigate complex environments and build the credibility needed to influence conversations that matter.",
         "body": "Our public affairs approach combines stakeholder intelligence, government relations, policy engagement and strategic communications to build credibility and influence where decisions are actually made.",
         "image": "assets/img/exp-public.jpg",
-        "focus": "50% 22%",
-        "alt": "Two executives in suits in conversation",
+        "focus": "50% 35%",
+        "alt": "Stakeholders in discussion at a business meeting in Kaduna",
         "caps_title": ("How we help organisations", "build influence and navigate complexity"),
         "capabilities": [
             ("Government Relations", "Strategic engagement with government institutions to build credibility, strengthen relationships and navigate policy environments that shape business outcomes."),
@@ -75,8 +75,8 @@ EXPERTISE = [
         "lede": "Digital channels should do more than generate visibility. We help organisations build relevance, strengthen reputation and create meaningful engagement through insight-led digital and creative strategies aligned with business objectives.",
         "body": "We connect strategy, creativity, content and digital channels to strengthen brands and create experiences that move audiences to action.",
         "image": "assets/img/exp-digital.jpg",
-        "focus": "50% 40%",
-        "alt": "A professional at her desk in front of large monitors",
+        "focus": "50% 20%",
+        "alt": "Three colleagues gathered around a laptop in a Lagos office",
         "caps_title": ("How we help organisations", "build meaningful digital influence"),
         "capabilities": [
             ("Digital Strategy", "Data-driven digital strategies that align channels, content and audience engagement with measurable business and communications objectives."),
@@ -181,7 +181,7 @@ CASES = [
             "The campaign extended GITEX Nigeria's visibility beyond the physical event, creating a digital platform through which the different programmes, participating brands, sponsors, speakers and emerging start-ups could reach wider audiences. Across the campaign, content generated 4.34M reach, 21.87M impressions and 790.6K clicks, with a 3.62% click-through rate, demonstrating the role of digital in sustaining attention and driving audiences towards the GITEX experience.",
             "Digital coverage also created visibility across the distinct shows and experiences within the wider programme. The Government Leadership &amp; AI Summit brought policy and technology conversations to online audiences, while the GITEX Tech Expo and Startup Festival provided a platform to spotlight exhibitors, start-ups and competition winners. The Future Economy Conference and FDX by GITEX extended conversations around technology, investment and the future economy beyond the event floor.",
         ],
-        "contribution": "SKOT connected a multi-city technology programme to wider digital audiences through sustained content, targeted amplification and live event storytelling.",
+        "contribution": None,  # hidden until the revised contribution copy arrives
     },
     {
         "slug": "tamrose",
@@ -306,8 +306,8 @@ PROGRAMMES = [
         "lede": "Executive capability building for professionals, entrepreneurs and teams.",
         "body": "SKOT Elevate is the dedicated training arm of SKOT Communications, created to equip professionals, entrepreneurs and teams across Nigeria with the practical skills and strategic insight required to advance their careers, strengthen organisations and achieve measurable business outcomes. Organisations can access tailored workshops, virtual sessions, hybrid programmes, executive coaching, organisational training and retainer-based capacity development.",
         "image": "assets/img/elevate-training-3.jpg",
-        "focus": "50% 30%",
-        "alt": "A facilitator presenting to senior professionals around a boardroom table",
+        "focus": "50% 40%",
+        "alt": "A facilitator with a microphone takes a room through her slides",
         "cta": "Find your next step",
         "facts": [("Workshops", "tailored workshops and organisational training"), ("Hybrid", "virtual sessions and hybrid programmes"), ("Coaching", "executive coaching and retainer-based capacity development")],
     },

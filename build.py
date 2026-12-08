@@ -617,7 +617,9 @@ def main():
                       CASE_MARK=case_mark(c), METRICS=metrics, PANEL_NAME=html.escape(c.get("panel_name", c["client"])),
                       CHALLENGE=body_paras(c["challenge"]), APPROACH=body_paras(c["approach"]),
                       IMPACT=body_paras(c["impact"]),
-                      CONTRIBUTION=c["contribution"], NEXT_CASES=case_cards(nxt), **T),
+                      CONTRIBUTION=('    <div class="case-sections">\n      <h2>The SKOT contribution</h2>\n'
+                                    '      <div class="quote-accent"><p class="contrib">%s</p></div>\n    </div>\n' % c["contribution"]
+                                    if c.get("contribution") else ""), NEXT_CASES=case_cards(nxt), **T),
             active="case-studies.html"))
 
     # ── Programmes index + two dedicated pages ──────────────────────────────
