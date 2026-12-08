@@ -278,10 +278,10 @@ def expertise_tabs():
             % (tid, pid, "true" if on else "false", "0" if on else "-1", html.escape(e["title"])))
         panels.append(
             '<div class="xp-panel" role="tabpanel" id="%s" aria-labelledby="%s" tabindex="0"%s>'
-            '<img class="xp-img" src="%s" alt="%s" loading="lazy">'
+            '<img class="xp-img" src="%s" alt="%s" loading="lazy" style="object-position:%s">'
             '<div class="xp-note"><p>%s %s</p>'
             '<a class="xp-go" href="%s" aria-label="Explore %s">%s</a></div></div>'
-            % (pid, tid, "" if on else " hidden", e["image"], html.escape(e["alt"]),
+            % (pid, tid, "" if on else " hidden", e["image"], html.escape(e["alt"]), e["focus"],
                html.escape(e["lede"]), html.escape(e["body"]), exp_href(e),
                html.escape(e["title"]), ARROW))
     return ('<div class="xp" data-xp>'
@@ -295,10 +295,10 @@ def expertise_cards():
         caps = "".join("<li>%s</li>" % n for n, _ in e["capabilities"][:4])
         out.append(
             '<a class="card" href="%s"><div class="card-panel" style="aspect-ratio:16/10">'
-            '<img src="%s" alt="%s" loading="lazy"></div>'
+            '<img src="%s" alt="%s" loading="lazy" style="object-position:%s"></div>'
             '<div class="card-body"><span class="eyebrow">%s</span><h2>%s</h2><p>%s</p>'
             '<span class="alink">Explore %s</span></div></a>'
-            % (exp_href(e), e["image"], html.escape(e["alt"]), e["num"],
+            % (exp_href(e), e["image"], html.escape(e["alt"]), e["focus"], e["num"],
                html.escape(e["title"]), html.escape(e["lede"]), ARROW))
     return "".join(out)
 
@@ -578,7 +578,7 @@ def main():
         built.append(render(
             exp_href(e), "%s — SKOT Communications" % e["title"], e["lede"],
             page_body("_expertise.html", NUM=e["num"], TITLE=" ".join('<span class="ln">%s</span>' % html.escape(l) for l in e["title_lines"]),
-                      LEDE=html.escape(e["lede"]), IMAGE=e["image"],
+                      LEDE=html.escape(e["lede"]), IMAGE=e["image"], FOCUS=e["focus"],
                       ALT=html.escape(e["alt"]), CAPS=caps_rows(e), CAPS_TITLE=caps_title(e), RELATED=case_cards(rel),
                       SIBLINGS=sibs, **T),
             pagekey="expertise", active="expertise.html"))

@@ -371,8 +371,13 @@ def spectrum():
     return con(cells, row=True, stack=False, min_h=5, css="skot-spectrum")
 
 
-def bleed(path, alt, h=540):
-    return con([image(path, alt, h=h), spectrum()], gap_=0)
+def focus_class(pos):
+    """Kit class that sets a photo's focal point; KIT_CSS defines one per focus used in the data."""
+    return "skot-focus-" + pos.replace("%", "").replace(" ", "-")
+
+
+def bleed(path, alt, h=540, focus=None):
+    return con([image(path, alt, h=h, css=focus_class(focus) if focus else ""), spectrum()], gap_=0)
 
 
 # ── Layout patterns ───────────────────────────────────────────────────────────────────────────
@@ -573,7 +578,7 @@ def about():
     vm = con([vm_card("Our vision", D.ABOUT["vision"], "scarlet"), vm_card("Our mission", D.ABOUT["mission"], "teal")],
              row=True, gap_=20)
     duo = con([
-        con([image("assets/img/exp-public.jpg", D.EXPERTISE[1]["alt"], h=540)], w=50),
+        con([image("assets/img/exp-public.jpg", D.EXPERTISE[1]["alt"], h=540, css=focus_class(D.EXPERTISE[1]["focus"]))], w=50),
         con([text("Our work sits at the intersection of strategy, communications and reputation — across "
                   "regulators, government, investors, media and the communities our clients operate in. From "
                   "corporate and brand narratives to public affairs, digital influence and reputation under "
@@ -584,7 +589,7 @@ def about():
         page_hero("About", "Shaping how organisations are understood.",
                   "A strategic communications and reputation management consultancy with a strong "
                   "Sub-Saharan Africa focus.", ("Talk to our team", "contact.html")),
-        bleed("assets/img/exp-corporate.jpg", D.EXPERTISE[0]["alt"]),
+        bleed("assets/img/exp-corporate.jpg", D.EXPERTISE[0]["alt"], focus=D.EXPERTISE[0]["focus"]),
         section([split([label("Who we are")], [intro], wl=30)], border=False, css="skot-motif skot-motif--left"),
         con([vm], boxed=True, pad=pads((0, 0, 0), (48, 32, 18)), bg="canvas"),
         duo,
@@ -613,7 +618,7 @@ def expertise_page(e):
             if o["slug"] != e["slug"]]
     return [
         page_hero("Expertise", "<br>".join(escape(l) for l in e["title_lines"]), e["lede"], ("Talk to our team", "contact.html")),
-        bleed(e["image"], e["alt"]),
+        bleed(e["image"], e["alt"], focus=e["focus"]),
         section([sec_head("Capabilities", caps_title(e)), con(caps, border=dict(t=1))], css="skot-motif skot-motif--cap"),
         section([sec_head(None, "Related Work", ("All case studies", "case-studies.html")),
                  grid([case_card(c, i) for i, c in enumerate(rel)], 2, pad=POSTER_PAD),
@@ -735,7 +740,7 @@ def programme_page(p):
     return [
         page_hero("Programmes", p["name"], escape(p["lede"]),
                   (p["cta"], "contact.html", "teal" if academy else "scarlet")),
-        bleed(p["image"], p["alt"], h=520),
+        bleed(p["image"], p["alt"], h=520, focus=p.get("focus")),
         section([split([label("About the programme", teal=academy), text(escape(p["body"]), "h4", "ink")],
                        [facts], wl=48)]),
         *(academy_sections() if academy else masterclass_section()),
@@ -972,7 +977,8 @@ def site_settings():
     s.col("button_text_color", "canvas").col("button_background_color", "ink").ty("button_typography", "button")
     s["button_border_radius"] = dim(0)
     s["button_padding"] = dim(14, 24)
-    s["custom_css"] = KIT_CSS
+    foci = sorted({x["focus"] for x in D.EXPERTISE + D.PROGRAMMES if x.get("focus")})
+    s["custom_css"] = KIT_CSS + "".join("\n.%s img{object-position:%s}" % (focus_class(f), f) for f in foci)
     return {"settings": dict(s)}
 
 
