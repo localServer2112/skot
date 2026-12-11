@@ -465,6 +465,7 @@ html.menu-open{overflow:hidden}
 .xp-tab:hover{color:var(--ink-72)}
 .xp-tab[aria-selected="true"]{color:var(--scarlet)}
 .xp-name{font-size:var(--fs-h5); letter-spacing:var(--ls-h5); line-height:var(--lh-h5); font-weight:var(--fw-med); padding-right:clamp(1rem,2.2vw,2.5rem)}
+.xp-line{display:block}
 .xp-track{position:relative; display:block; height:0.25rem}
 .xp-track::before{content:""; position:absolute; inset:0 0 auto 0; height:2px; background:var(--line)}
 .xp-fill{
@@ -688,6 +689,8 @@ html.menu-open{overflow:hidden}
   -webkit-mask:url(../img/halftone-vortex.svg) center/contain no-repeat; mask:url(../img/halftone-vortex.svg) center/contain no-repeat;
 }
 .pg > *{position:relative; z-index:1}
+/* On the ink panel an ink fill would vanish, so the programmes button fills white with an ink label. */
+.pg .btn-scarlet{--fill:#fff; --fill-fg:var(--ink)}
 .pg-split{
   position:relative;
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
@@ -1028,6 +1031,7 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
   .vhero-card{min-height:clamp(25rem,112vw,32.5rem)}
   .vhero .h1{max-width:14ch}
   .xp-tabs{grid-template-columns:1fr; gap:1.1rem}
+  .xp-line{display:inline}       /* one tab per row: the name can run on one line */
   .mw-card .h3{margin-top:1.5rem}
 }
 @media (prefers-reduced-motion:reduce){

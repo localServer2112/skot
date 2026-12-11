@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iteration 1 — SKOT Communications — Find your voice. Speak to your people.</title>
+<meta name="description" content="Strategic communications and reputation management consultancy with a Sub-Saharan Africa focus.">
+<meta name="theme-color" content="#FBFBF9">
+<link rel="icon" href="assets/img/skot-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=54bb6508">
+<style>
+/* ── Iteration overrides (preview only) ── */
+/* 1. Full-screen hero, edge to edge, nav inside it, marquee part of the screen */
+.site-header{position:fixed; left:0; right:0; top:0; background:transparent; border-bottom-color:var(--line-dark);
+  transition:background-color .3s var(--ease), border-color .3s var(--ease)}
+.site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .brand{border-right-color:var(--line-dark)}
+.site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .brand img{content:url(assets/img/skot-mark-light.png)}
+.site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .nav-desktop > a,
+.site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .nav-desktop > .navitem > button{color:rgba(251,251,249,.82); border-right-color:var(--line-dark)}
+.site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .nav-desktop > a:hover,
+.site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .nav-desktop > .navitem > button:hover{background:rgba(251,251,249,.08); color:#fff}
+.site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .header-actions{border-left-color:var(--line-dark)}
+.site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .header-actions .btn-solid{background:var(--scarlet); color:#fff; --fill:#fff; --fill-fg:var(--ink)}
+.site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .nav-toggle{border-color:var(--line-dark)}
+.site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .nav-toggle span{background:var(--on-dark)}
+.site-header.is-solid,.site-header:has(.nav-toggle[aria-expanded="true"]){background:var(--canvas); border-bottom-color:var(--line)}
+
+.vhero{--pad:0px; padding:0; border-bottom:0; position:relative; height:100vh; height:100svh; min-height:36rem; background:var(--ink)}
+.vhero-card{border-radius:0; min-height:0 !important; height:100%}
+.vhero-body{padding-bottom:calc(clamp(1.4rem,2.4vw,2rem) * 2 + 2.5rem + clamp(1.5rem,3vw,2.75rem))}
+.reel-nav{bottom:calc(clamp(1.4rem,2.4vw,2rem) * 2 + 2.5rem + clamp(1.5rem,3vw,2.75rem))}
+.vhero-rail{position:absolute; left:0; right:0; bottom:0; z-index:4; border-top:1px solid var(--line-dark)}
+.vhero-rail.reveal{opacity:1; translate:none}   /* it sits on the fold, so it shows from the start */
+.vhero-set a{color:rgba(251,251,249,.72)}
+.vhero-set a:hover{color:#fff}
+@media (max-width:56.25em){
+  .vhero-card{min-height:0 !important}
+  .reel-nav{top:auto}
+}
+
+/* 2. Thicker brand rings */
+.sec--who::before{-webkit-mask-image:url(iterations/img/skot-ring-cluster-thick.svg); mask-image:url(iterations/img/skot-ring-cluster-thick.svg)}
+.sec--white + .sec::before,.motif::before{-webkit-mask-image:url(iterations/img/skot-ring-thick.svg); mask-image:url(iterations/img/skot-ring-thick.svg)}
+.label::before,.eyebrow::before{width:.6875rem; height:.6875rem; border-width:3px}
+
+/* 3. Heavier section labels */
+.label,.eyebrow{font-weight:620; color:var(--ink)}
+.trust .label{color:var(--ink)}
+
+/* 4. How we work on the dark background */
+.hw-dark{background:var(--ink); color:var(--on-dark); border-bottom:0; position:relative; overflow:hidden; isolation:isolate}
+/* The perspective halftone from the old results board, across the lower half behind the cards */
+.hw-dark::before{content:""; position:absolute; inset:45% 0 0 0; z-index:-1; pointer-events:none;
+  background:url(assets/img/halftone.svg) center bottom/cover no-repeat; opacity:.09}
+.hw-dark .label{color:var(--on-dark)}
+.hw-dark .h2{color:var(--on-dark)}
+
+/* Cards stay light so they lift off the dark section */
+.hw-dark .mw-card{background:var(--canvas); color:var(--ink)}
+.hw-dark .mw-card::before{opacity:.34}
+</style>
+</head>
+<body data-page="">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="header">
+  <div class="shell header-inner">
+    <a class="brand" href="index.html" aria-label="SKOT Communications — home">
+      <img src="assets/img/skot-mark.png" alt="SKOT Communications" width="1079" height="443">
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+<a href="about.html">About</a>
+<div class="navitem" data-nav="expertise"><button aria-expanded="false" aria-controls="mega-expertise">Expertise <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="mega" id="mega-expertise" data-open="false"><div class="mega-list"><a href="expertise-corporate-brand.html"><span class="t">Corporate & Brand</span></a><a href="expertise-public-affairs.html"><span class="t">Public Affairs</span></a><a href="expertise-digital-creative.html"><span class="t">Digital & Creative</span></a><a href="expertise-crisis-reputation.html"><span class="t">Crisis & Reputation</span></a></div></div></div>
+<a href="case-studies.html">Case studies</a>
+<a href="insights.html">Insights</a>
+<div class="navitem" data-nav="programmes"><button aria-expanded="false" aria-controls="mega-programmes">Programmes <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="mega" id="mega-programmes" data-open="false"><div class="mega-list"><a href="programmes-impact-academy.html"><span class="t">SKOT Impact Academy</span></a><a href="programmes-elevate.html"><span class="t">SKOT Elevate</span></a><a href="programmes-elevate.html#masterclass"><span class="t">Masterclass</span></a></div></div></div>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-solid btn-sm" href="contact.html">Talk to our team</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMobile" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-mobile" id="navMobile" hidden>
+    <nav aria-label="Mobile">
+<a href="about.html"><span class="idx">01</span>About</a>
+<a href="expertise.html"><span class="idx">02</span>Expertise</a>
+<a class="sub" href="expertise-corporate-brand.html">Corporate & Brand</a>
+<a class="sub" href="expertise-public-affairs.html">Public Affairs</a>
+<a class="sub" href="expertise-digital-creative.html">Digital & Creative</a>
+<a class="sub" href="expertise-crisis-reputation.html">Crisis & Reputation</a>
+<a href="case-studies.html"><span class="idx">03</span>Case studies</a>
+<a href="insights.html"><span class="idx">04</span>Insights</a>
+<a href="programmes.html"><span class="idx">05</span>Programmes</a>
+<a class="sub" href="programmes-impact-academy.html">SKOT Impact Academy</a>
+<a class="sub" href="programmes-elevate.html">SKOT Elevate</a>
+    </nav>
+    <a class="btn btn-solid" href="contact.html">Talk to our team</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="vhero">
+  <div class="vhero-card" data-reel style="background-image:url(assets/img/event-visa.jpg)">
+    <video class="vhero-video is-on" muted playsinline autoplay preload="auto" poster="assets/img/event-visa.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/event-visa.webm" type="video/webm"><source src="assets/video/event-visa.mp4" type="video/mp4"></video><video class="vhero-video" muted playsinline preload="none" poster="assets/img/event-norfund.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/event-norfund.webm" type="video/webm"><source src="assets/video/event-norfund.mp4" type="video/mp4"></video><video class="vhero-video" muted playsinline preload="none" poster="assets/img/event-sygen.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/event-sygen.webm" type="video/webm"><source src="assets/video/event-sygen.mp4" type="video/mp4"></video><div class="reel-nav" role="group" aria-label="Event footage"><button class="reel-dot" type="button" aria-pressed="true" aria-label="Visa Sales Marathon"><svg class="reel-ring" viewBox="0 0 16 16" aria-hidden="true"><circle class="reel-track" cx="8" cy="8" r="7"/><circle class="reel-fill" cx="8" cy="8" r="7" pathLength="1"/></svg></button><button class="reel-dot" type="button" aria-pressed="false" aria-label="Norfund"><svg class="reel-ring" viewBox="0 0 16 16" aria-hidden="true"><circle class="reel-track" cx="8" cy="8" r="7"/><circle class="reel-fill" cx="8" cy="8" r="7" pathLength="1"/></svg></button><button class="reel-dot" type="button" aria-pressed="false" aria-label="Sygen Brand Launch"><svg class="reel-ring" viewBox="0 0 16 16" aria-hidden="true"><circle class="reel-track" cx="8" cy="8" r="7"/><circle class="reel-fill" cx="8" cy="8" r="7" pathLength="1"/></svg></button></div>
+    <div class="vhero-scrim" aria-hidden="true"></div>
+    <div class="vhero-body">
+      <h1 class="h1">Find your voice.<br>Speak to your people.</h1>
+      <div class="vhero-cta">
+        <a class="btn btn-scarlet" href="contact.html">Speak with our advisory team <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <a class="btn btn-onmedia" href="expertise.html">Explore our expertise</a>
+      </div>
+    </div>
+  </div>
+  <div class="vhero-rail"><div class="vhero-marquee"><nav class="vhero-set" aria-label="Areas of expertise"><a href="expertise-corporate-brand.html">Corporate &amp; Brand Communications</a><a href="expertise-public-affairs.html">Public Affairs &amp; Advocacy</a><a href="expertise-digital-creative.html">Digital &amp; Creative Strategy</a><a href="expertise-crisis-reputation.html">Crisis &amp; Reputation Management</a></nav><div class="vhero-set" aria-hidden="true"><a href="expertise-corporate-brand.html" tabindex="-1">Corporate &amp; Brand Communications</a><a href="expertise-public-affairs.html" tabindex="-1">Public Affairs &amp; Advocacy</a><a href="expertise-digital-creative.html" tabindex="-1">Digital &amp; Creative Strategy</a><a href="expertise-crisis-reputation.html" tabindex="-1">Crisis &amp; Reputation Management</a></div></div></div>
+</section>
+
+<section class="sec sec--who">
+  <div class="shell">
+    <div class="sec-split">
+      <div><p class="label">Who we are</p></div>
+      <div>
+        <h2 class="h2">SKOT Communications is a strategic communications and reputation management consultancy with a strong Sub-Saharan Africa focus.</h2>
+        <p class="body-copy" style="margin-top:1.5rem;max-width:62ch">We work with organisations, brands and leaders to shape how they are understood, build meaningful connections with their stakeholders, and navigate the issues that matter most to their reputation and success.</p>
+        <a class="alink alink--accent" href="about.html" style="margin-top:2rem">Learn more about us <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec motif motif--high-right">
+  <div class="shell">
+    <div class="sec-head">
+      <div>
+        <p class="label">What we do</p>
+        <h2 class="h2" style="margin-top:1rem;max-width:38ch">We advise organisations on reputation, stakeholders and influence, then deliver the communications strategy and execution that make every message count.</h2>
+      </div>
+      <a class="alink alink--accent" href="case-studies.html">See our work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <div class="xp" data-xp><div class="xp-tabs" role="tablist" aria-label="Areas of expertise"><button class="xp-tab" type="button" role="tab" id="xp-t-corporate-brand" aria-controls="xp-p-corporate-brand" aria-selected="true" tabindex="0"><span class="xp-track" aria-hidden="true"><i class="xp-fill"></i></span><span class="xp-name"><span class="xp-line">Corporate &amp; Brand</span> <span class="xp-line">Communications</span></span></button><button class="xp-tab" type="button" role="tab" id="xp-t-public-affairs" aria-controls="xp-p-public-affairs" aria-selected="false" tabindex="-1"><span class="xp-track" aria-hidden="true"><i class="xp-fill"></i></span><span class="xp-name"><span class="xp-line">Public Affairs</span> <span class="xp-line">&amp; Advocacy</span></span></button><button class="xp-tab" type="button" role="tab" id="xp-t-digital-creative" aria-controls="xp-p-digital-creative" aria-selected="false" tabindex="-1"><span class="xp-track" aria-hidden="true"><i class="xp-fill"></i></span><span class="xp-name"><span class="xp-line">Digital &amp; Creative</span> <span class="xp-line">Strategy</span></span></button><button class="xp-tab" type="button" role="tab" id="xp-t-crisis-reputation" aria-controls="xp-p-crisis-reputation" aria-selected="false" tabindex="-1"><span class="xp-track" aria-hidden="true"><i class="xp-fill"></i></span><span class="xp-name"><span class="xp-line">Crisis &amp; Reputation</span> <span class="xp-line">Management</span></span></button></div><div class="xp-stage"><div class="xp-panel" role="tabpanel" id="xp-p-corporate-brand" aria-labelledby="xp-t-corporate-brand" tabindex="0"><img class="xp-img" src="assets/img/exp-corporate.jpg" alt="An executive leads a team meeting around a boardroom table in a Lagos office" loading="lazy" style="object-position:50% 30%"><div class="xp-note"><p>Reputations are built through what organisations say, how they act, and how consistently they show up. We help businesses shape clear positioning, compelling narratives, and credible stakeholder communications that build trust, strengthen brands, and support long-term growth. We bring these together across corporate, brand, investor, consumer and internal communications to align narratives with business ambition.</p><a class="xp-go" href="expertise-corporate-brand.html" aria-label="Explore Corporate &amp; Brand Communications"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></div><div class="xp-panel" role="tabpanel" id="xp-p-public-affairs" aria-labelledby="xp-t-public-affairs" tabindex="0" hidden><img class="xp-img" src="assets/img/exp-public.jpg" alt="Stakeholders in discussion at a business meeting in Kaduna" loading="lazy" style="object-position:50% 35%"><div class="xp-note"><p>Policy, regulation and public opinion can shape an organisation&#x27;s ability to operate and grow. We help organisations engage stakeholders, navigate complex environments and build the credibility needed to influence conversations that matter. Our public affairs approach combines stakeholder intelligence, government relations, policy engagement and strategic communications to build credibility and influence where decisions are actually made.</p><a class="xp-go" href="expertise-public-affairs.html" aria-label="Explore Public Affairs &amp; Advocacy"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></div><div class="xp-panel" role="tabpanel" id="xp-p-digital-creative" aria-labelledby="xp-t-digital-creative" tabindex="0" hidden><img class="xp-img" src="assets/img/exp-digital.jpg" alt="Three colleagues gathered around a laptop in a Lagos office" loading="lazy" style="object-position:50% 20%"><div class="xp-note"><p>Digital channels should do more than generate visibility. We help organisations build relevance, strengthen reputation and create meaningful engagement through insight-led digital and creative strategies aligned with business objectives. We connect strategy, creativity, content and digital channels to strengthen brands and create experiences that move audiences to action.</p><a class="xp-go" href="expertise-digital-creative.html" aria-label="Explore Digital &amp; Creative Strategy"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></div><div class="xp-panel" role="tabpanel" id="xp-p-crisis-reputation" aria-labelledby="xp-t-crisis-reputation" tabindex="0" hidden><img class="xp-img" src="assets/img/exp-crisis.jpg" alt="An executive takes the microphone to address a room of professionals" loading="lazy" style="object-position:50% 30%"><div class="xp-note"><p>Reputations are built over time and tested in moments of uncertainty. We help organisations anticipate risks, respond with confidence and protect stakeholder trust when it matters most. We bring strategic counsel, issues management, crisis preparedness and response expertise to help organisations anticipate risk, navigate complexity and protect trust.</p><a class="xp-go" href="expertise-crisis-reputation.html" aria-label="Explore Crisis &amp; Reputation Management"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></div></div></div>
+  </div>
+</section>
+
+<section class="sec trust">
+  <div class="shell">
+    <p class="label">Clients who trust us</p>
+    <div class="trust-row"><div class="trust-marquee"><div class="trust-set"><span class="trust-logo"><img src="assets/img/clients/arm.png" alt="ARM" width="308" height="92" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/visa.png" alt="Visa" width="272" height="90" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/netflix.png" alt="Netflix" width="322" height="90" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/sunbeth.png" alt="Sunbeth Global Concepts" width="310" height="104" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/fbn-holdings.png" alt="FBN Holdings" width="310" height="68" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/gates-foundation.png" alt="Gates Foundation" width="308" height="36" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/norfund.png" alt="Norfund" width="310" height="100" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/canon.png" alt="Canon" width="298" height="66" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/aradel.png" alt="Aradel Holdings" width="308" height="102" loading="lazy" decoding="async"></span><a class="trust-logo" href="case-agusto.html" aria-label="Agusto &amp; Co. case study"><img src="assets/img/clients/agusto.png" alt="Agusto &amp; Co." width="1957" height="423" loading="lazy" decoding="async"></a><span class="trust-logo"><img src="assets/img/clients/standard-chartered.png" alt="Standard Chartered" width="286" height="114" loading="lazy" decoding="async"></span><a class="trust-logo" href="case-arla-foods.html" aria-label="Arla Foods case study"><img src="assets/img/clients/arla-foods.png" alt="Arla Foods" width="300" height="201" loading="lazy" decoding="async"></a><a class="trust-logo" href="case-gitex-nigeria.html" aria-label="GITEX Nigeria case study"><img src="assets/img/clients/gitex-nigeria.png" alt="GITEX Nigeria" width="600" height="318" loading="lazy" decoding="async"></a><span class="trust-logo"><img src="assets/img/clients/presco.png" alt="Presco PLC" width="130" height="162" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/pg.png" alt="P&amp;G" width="276" height="132" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/dow.png" alt="Dow" width="312" height="108" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/genesis-energy.png" alt="Genesis Energy" width="116" height="180" loading="lazy" decoding="async"></span></div><div class="trust-set" aria-hidden="true"><span class="trust-logo"><img src="assets/img/clients/arm.png" alt="ARM" width="308" height="92" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/visa.png" alt="Visa" width="272" height="90" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/netflix.png" alt="Netflix" width="322" height="90" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/sunbeth.png" alt="Sunbeth Global Concepts" width="310" height="104" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/fbn-holdings.png" alt="FBN Holdings" width="310" height="68" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/gates-foundation.png" alt="Gates Foundation" width="308" height="36" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/norfund.png" alt="Norfund" width="310" height="100" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/canon.png" alt="Canon" width="298" height="66" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/aradel.png" alt="Aradel Holdings" width="308" height="102" loading="lazy" decoding="async"></span><a tabindex="-1" class="trust-logo" href="case-agusto.html" aria-label="Agusto &amp; Co. case study"><img src="assets/img/clients/agusto.png" alt="Agusto &amp; Co." width="1957" height="423" loading="lazy" decoding="async"></a><span class="trust-logo"><img src="assets/img/clients/standard-chartered.png" alt="Standard Chartered" width="286" height="114" loading="lazy" decoding="async"></span><a tabindex="-1" class="trust-logo" href="case-arla-foods.html" aria-label="Arla Foods case study"><img src="assets/img/clients/arla-foods.png" alt="Arla Foods" width="300" height="201" loading="lazy" decoding="async"></a><a tabindex="-1" class="trust-logo" href="case-gitex-nigeria.html" aria-label="GITEX Nigeria case study"><img src="assets/img/clients/gitex-nigeria.png" alt="GITEX Nigeria" width="600" height="318" loading="lazy" decoding="async"></a><span class="trust-logo"><img src="assets/img/clients/presco.png" alt="Presco PLC" width="130" height="162" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/pg.png" alt="P&amp;G" width="276" height="132" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/dow.png" alt="Dow" width="312" height="108" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/genesis-energy.png" alt="Genesis Energy" width="116" height="180" loading="lazy" decoding="async"></span></div></div><div class="trust-marquee trust-marquee--rev"><div class="trust-set"><span class="trust-logo"><img src="assets/img/clients/ngx.png" alt="Nigerian Exchange Group" width="262" height="110" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/ge-vernova.png" alt="GE Vernova" width="338" height="76" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/nnpc.png" alt="NNPC" width="274" height="160" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/nsia.png" alt="Nigeria Sovereign Investment Authority" width="264" height="144" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/bolt.png" alt="Bolt" width="264" height="156" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/fbnquest.png" alt="FBNQuest" width="278" height="98" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/ge-healthcare.png" alt="GE HealthCare" width="326" height="72" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/family-homes.png" alt="Family Homes Funds Limited" width="312" height="72" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/ihs.png" alt="IHS" width="254" height="142" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/informa-markets.png" alt="Informa Markets" width="314" height="62" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/fmn.png" alt="FMN" width="234" height="142" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/hogan-lovells.png" alt="Hogan Lovells" width="214" height="164" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/gb-foods.png" alt="GB Foods Africa" width="302" height="84" loading="lazy" decoding="async"></span><a class="trust-logo" href="case-tamrose.html" aria-label="Tamrose Limited case study"><img src="assets/img/clients/tamrose.png" alt="Tamrose Limited" width="651" height="471" loading="lazy" decoding="async"></a><a class="trust-logo" href="case-aliwa.html" aria-label="Africa Leadership Initiative West Africa case study"><img src="assets/img/clients/aliwa.png" alt="Africa Leadership Initiative West Africa" width="524" height="240" loading="lazy" decoding="async"></a><a class="trust-logo" href="case-e1-lagos.html" aria-label="E1 Series case study"><img src="assets/img/clients/e1-lagos.png" alt="E1 Series" width="213" height="213" loading="lazy" decoding="async"></a></div><div class="trust-set" aria-hidden="true"><span class="trust-logo"><img src="assets/img/clients/ngx.png" alt="Nigerian Exchange Group" width="262" height="110" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/ge-vernova.png" alt="GE Vernova" width="338" height="76" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/nnpc.png" alt="NNPC" width="274" height="160" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/nsia.png" alt="Nigeria Sovereign Investment Authority" width="264" height="144" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/bolt.png" alt="Bolt" width="264" height="156" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/fbnquest.png" alt="FBNQuest" width="278" height="98" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/ge-healthcare.png" alt="GE HealthCare" width="326" height="72" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/family-homes.png" alt="Family Homes Funds Limited" width="312" height="72" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/ihs.png" alt="IHS" width="254" height="142" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/informa-markets.png" alt="Informa Markets" width="314" height="62" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/fmn.png" alt="FMN" width="234" height="142" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/hogan-lovells.png" alt="Hogan Lovells" width="214" height="164" loading="lazy" decoding="async"></span><span class="trust-logo"><img src="assets/img/clients/gb-foods.png" alt="GB Foods Africa" width="302" height="84" loading="lazy" decoding="async"></span><a tabindex="-1" class="trust-logo" href="case-tamrose.html" aria-label="Tamrose Limited case study"><img src="assets/img/clients/tamrose.png" alt="Tamrose Limited" width="651" height="471" loading="lazy" decoding="async"></a><a tabindex="-1" class="trust-logo" href="case-aliwa.html" aria-label="Africa Leadership Initiative West Africa case study"><img src="assets/img/clients/aliwa.png" alt="Africa Leadership Initiative West Africa" width="524" height="240" loading="lazy" decoding="async"></a><a tabindex="-1" class="trust-logo" href="case-e1-lagos.html" aria-label="E1 Series case study"><img src="assets/img/clients/e1-lagos.png" alt="E1 Series" width="213" height="213" loading="lazy" decoding="async"></a></div></div></div>
+  </div>
+</section>
+
+<section class="sec sec--white hw-dark">
+  <div class="shell">
+    <div class="sec-head">
+      <div>
+        <p class="label">How we work</p>
+        <h2 class="h2" style="margin-top:1rem;max-width:24ch">Our integrated approach ensures that your message resonates globally and locally.</h2>
+      </div>
+    </div>
+    <div class="mw"><article class="mw-card" style="--i:0;--o:0"><svg class="mw-icon" viewBox="-9.2 -9.2 122.4 122.4" aria-hidden="true"><path d="M58.1271 75.6807L66.0527 67.7594L59.9211 61.6277L41.5391 80.0141L59.9211 98.4004L66.0527 92.2687L58.1271 84.3474H69.3331C75.0794 84.3474 80.5904 82.0647 84.6537 78.0014C88.717 73.9381 90.9997 68.4271 90.9997 62.6807V45.3474H82.3331V62.6807C82.3331 66.1285 80.9634 69.4351 78.5255 71.8731C76.0875 74.3111 72.7809 75.6807 69.3331 75.6807H58.1271Z" fill="currentColor"/><path d="M64 33C64 46.8071 52.8071 58 39 58C25.1929 58 14 46.8071 14 33C14 19.1929 25.1929 8 39 8C52.8071 8 64 19.1929 64 33Z" fill="none" stroke="currentColor" stroke-width="8"/></svg><h3 class="h3">Listen</h3><p class="body-copy">We start with your organisation, your stakeholders and your environment, before we recommend anything.</p></article><article class="mw-card" style="--i:1;--o:1"><svg class="mw-icon" viewBox="-2.2 -2.1 28.2 28.2" aria-hidden="true"><path d="M6.53597 13.4139L8.36397 15.2429L9.77897 13.8279L5.53597 9.58594L1.29297 13.8279L2.70797 15.2429L4.53597 13.4139L4.53597 15.9999C4.53597 17.326 5.06275 18.5978 6.00044 19.5355C6.93812 20.4732 8.20989 20.9999 9.53597 20.9999L13.536 20.9999L13.536 18.9999L9.53597 18.9999C8.74032 18.9999 7.97726 18.6839 7.41465 18.1213C6.85204 17.5586 6.53597 16.7956 6.53597 15.9999L6.53597 13.4139Z" fill="currentColor"/><path d="M16.3839 14.7701C13.1976 14.7701 10.6146 12.1872 10.6146 9.0009C10.6146 5.81464 13.1976 3.23167 16.3839 3.23167C19.5701 3.23167 22.1531 5.81464 22.1531 9.0009C22.1531 12.1872 19.5701 14.7701 16.3839 14.7701Z" fill="none" stroke="currentColor" stroke-width="1.84615"/></svg><h3 class="h3">Speak up</h3><p class="body-copy">Clear, candid advice on what to say, to whom and when, even when it isn&#x27;t the easy answer.</p></article><article class="mw-card" style="--i:2;--o:2"><svg class="mw-icon" viewBox="-9.2 -9.2 122.4 122.4" aria-hidden="true"><g transform="rotate(180 52 52)"><path d="M58.1271 75.6807L66.0527 67.7594L59.9211 61.6277L41.5391 80.0141L59.9211 98.4004L66.0527 92.2687L58.1271 84.3474H69.3331C75.0794 84.3474 80.5904 82.0647 84.6537 78.0014C88.717 73.9381 90.9997 68.4271 90.9997 62.6807V45.3474H82.3331V62.6807C82.3331 66.1285 80.9634 69.4351 78.5255 71.8731C76.0875 74.3111 72.7809 75.6807 69.3331 75.6807H58.1271Z" fill="currentColor"/><path d="M64 33C64 46.8071 52.8071 58 39 58C25.1929 58 14 46.8071 14 33C14 19.1929 25.1929 8 39 8C52.8071 8 64 19.1929 64 33Z" fill="none" stroke="currentColor" stroke-width="8"/></g></svg><h3 class="h3">Amplify</h3><p class="body-copy">We deliver across media, digital, events and government channels, so the message lands where it counts.</p></article></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="shell">
+    <div class="sec-head">
+      <div>
+        <h2 class="h2">Learn more about<br><span style="color:var(--scarlet)">the impact we make.</span></h2>
+      </div>
+      <a class="alink alink--accent" href="case-studies.html">All case studies <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <div class="wl"><ul class="wl-list"><li><a class="wl-row is-on" href="case-arla-foods.html"><span class="wl-name">Arla Foods Nigeria</span><span class="wl-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a></li><li><a class="wl-row" href="case-gitex-nigeria.html"><span class="wl-name">GITEX Nigeria</span><span class="wl-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a></li><li><a class="wl-row" href="case-tamrose.html"><span class="wl-name">Tamrose Limited</span><span class="wl-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a></li><li><a class="wl-row" href="case-aliwa.html"><span class="wl-name">Africa Leadership Initiative</span><span class="wl-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a></li><li><a class="wl-row" href="case-e1-lagos.html"><span class="wl-name">E1 Series</span><span class="wl-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a></li><li><a class="wl-row" href="case-agusto.html"><span class="wl-name">Agusto &amp; Co.</span><span class="wl-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a></li></ul><div class="wl-stage"><a class="wl-p wl-p--scarlet is-on" href="case-arla-foods.html" tabindex="-1" aria-hidden="true"><span class="wl-plate"><img src="assets/img/clients/arla-foods.png" alt="" width="300" height="201" loading="lazy" decoding="async"></span><span class="wl-copy"><span class="wl-eyebrow">Agriculture</span><span class="wl-story">Turning local dairy investment into a national conversation</span></span><span class="wl-go">Read the story <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a><a class="wl-p wl-p--teal" href="case-gitex-nigeria.html" tabindex="-1" aria-hidden="true"><span class="wl-plate"><img src="assets/img/clients/gitex-nigeria.png" alt="" width="600" height="318" loading="lazy" decoding="async"></span><span class="wl-copy"><span class="wl-eyebrow">Technology</span><span class="wl-story">Building digital momentum, driving participation and amplifying Africa&#x27;s technology platform</span></span><span class="wl-go">Read the story <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a><a class="wl-p wl-p--ink" href="case-tamrose.html" tabindex="-1" aria-hidden="true"><span class="wl-plate"><img src="assets/img/clients/tamrose.png" alt="" width="651" height="471" loading="lazy" decoding="async"></span><span class="wl-copy"><span class="wl-eyebrow">Energy</span><span class="wl-story">Turning an indigenous growth milestone into an industry story</span></span><span class="wl-go">Read the story <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a><a class="wl-p wl-p--teal" href="case-aliwa.html" tabindex="-1" aria-hidden="true"><span class="wl-plate"><img src="assets/img/clients/aliwa.png" alt="" width="524" height="240" loading="lazy" decoding="async"></span><span class="wl-copy"><span class="wl-eyebrow">Leadership Communications</span><span class="wl-story">Establishing a new voice in Nigeria&#x27;s leadership conversation</span></span><span class="wl-go">Read the story <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a><a class="wl-p wl-p--scarlet" href="case-e1-lagos.html" tabindex="-1" aria-hidden="true"><span class="wl-plate"><img src="assets/img/clients/e1-lagos.png" alt="" width="213" height="213" loading="lazy" decoding="async"></span><span class="wl-copy"><span class="wl-eyebrow">Sport &amp; Entertainment</span><span class="wl-story">Bringing E1&#x27;s global brand experience to the Lagos waterfront</span></span><span class="wl-go">Read the story <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a><a class="wl-p wl-p--ink" href="case-agusto.html" tabindex="-1" aria-hidden="true"><span class="wl-plate"><img src="assets/img/clients/agusto.png" alt="" width="1957" height="423" loading="lazy" decoding="async"></span><span class="wl-copy"><span class="wl-eyebrow">Financial Services</span><span class="wl-story">Making banking recapitalisation matter beyond the financial sector</span></span><span class="wl-go">Read the story <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a></div></div>
+  </div>
+</section>
+
+<section class="pg">
+  <div class="shell">
+    <div class="pg-split">
+      <p class="pg-aside">Through SKOT Impact Academy and SKOT Elevate, we help emerging talent, professionals, entrepreneurs and organisations build the practical skills, strategic insight and confidence they need to communicate, lead and grow with impact.</p>
+      <div class="pg-main">
+        <h2 class="h2">SKOT Programmes brings together SKOT Communications&rsquo; learning, talent development and capability-building platforms.</h2>
+        <a class="btn btn-scarlet" href="programmes.html">View our programmes</a>
+      </div>
+    </div>
+  </div>
+  <div class="pg-strip" aria-hidden="true"><img src="assets/img/academy/full-room.jpg" alt="" loading="lazy"><img src="assets/img/academy/cohort-closeup.jpg" alt="" loading="lazy"><img src="assets/img/academy/guest-speaker.jpg" alt="" loading="lazy"><img src="assets/img/academy/cohort-applause.jpg" alt="" loading="lazy"><img src="assets/img/academy/cohort-attentive.jpg" alt="" loading="lazy"><img src="assets/img/academy/cohort-kente.jpg" alt="" loading="lazy"><img src="assets/img/academy/facilitator-presenting.jpg" alt="" loading="lazy"></div>
+</section>
+
+<section class="sec sec--tint" style="border-bottom:0;padding-bottom:0">
+  <div class="shell">
+    <div class="sec-head">
+      <div>
+        <p class="label">Blog &amp; insights</p>
+        <h2 class="h2" style="margin-top:1rem">Get the best insights.</h2>
+      </div>
+      <div class="ins-ctrl">
+        <a class="alink alink--accent" href="insights.html">Go to insights <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <div class="ins-nav" aria-label="Scroll the insights">
+          <button class="ins-btn ins-btn--prev" type="button" aria-label="Previous insights" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+          <button class="ins-btn ins-btn--next" type="button" aria-label="Next insights"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ins-rail"><a class="ins-card" href="insight-purpose-led-branding-aligning-brand-values-with-stakeholde.html"><div class="ins-media"><img src="assets/img/insights/purpose-led-branding-aligning-brand-values-with-stakeholde.jpg" alt="Purpose-Led Branding: Aligning Brand Values with Stakeholder Expectations" loading="lazy"></div><div class="ins-body"><p class="ins-meta">Insight <span>&middot;</span> 26 June 2026</p><h3 class="ins-title">Purpose-Led Branding: Aligning Brand Values with Stakeholder Expectations</h3></div></a><a class="ins-card" href="insight-crisis-signals-every-business-should-watch-preparing-befor.html"><div class="ins-media"><img src="assets/img/insights/crisis-signals-every-business-should-watch-preparing-befor.jpg" alt="Crisis Signals Every Business Should Watch: Preparing Before It Hits" loading="lazy"></div><div class="ins-body"><p class="ins-meta">Insight <span>&middot;</span> 26 June 2026</p><h3 class="ins-title">Crisis Signals Every Business Should Watch: Preparing Before It Hits</h3></div></a><a class="ins-card" href="insight-finding-the-right-voice-in-a-noisy-world.html"><div class="ins-media"><img src="assets/img/insights/finding-the-right-voice-in-a-noisy-world.jpg" alt="Finding the Right Voice in a Noisy World" loading="lazy"></div><div class="ins-body"><p class="ins-meta">Insight <span>&middot;</span> 26 June 2026</p><h3 class="ins-title">Finding the Right Voice in a Noisy World</h3></div></a><a class="ins-card" href="insight-2026-glass-house-pr-report-the-state-of-pr-in-africa.html"><div class="ins-media"><img src="assets/img/insights/2026-glass-house-pr-report-the-state-of-pr-in-africa.jpg" alt="2026 Glass House PR Report – The State Of PR in Africa" loading="lazy"></div><div class="ins-body"><p class="ins-meta">Insight <span>&middot;</span> 13 May 2026</p><h3 class="ins-title">2026 Glass House PR Report – The State Of PR in Africa</h3></div></a><a class="ins-card" href="insight-pr-agency-vs-marketing-agency-nigeria.html"><div class="ins-media post-media--blank"><span>SKOT</span></div><div class="ins-body"><p class="ins-meta">Insight <span>&middot;</span> 5 February 2026</p><h3 class="ins-title">PR Agency vs Marketing Agency: What Brands Really Need</h3></div></a><a class="ins-card" href="insight-corporate-and-public-affairs-strategy-for-brands-operating.html"><div class="ins-media"><img src="assets/img/insights/corporate-and-public-affairs-strategy-for-brands-operating.jpg" alt="public affairs strategy" loading="lazy"></div><div class="ins-body"><p class="ins-meta">Insight <span>&middot;</span> 22 January 2026</p><h3 class="ins-title">Corporate and Public Affairs Strategy for Brands Operating in Nigeria</h3></div></a><a class="ins-card" href="insight-consumer-brand-communication.html"><div class="ins-media"><img src="assets/img/insights/consumer-brand-communication.jpg" alt="PR agency in Lagos" loading="lazy"></div><div class="ins-body"><p class="ins-meta">Insight <span>&middot;</span> 22 January 2026</p><h3 class="ins-title">Consumer and Brand Communication Strategies for Modern Businesses in Nigeria</h3></div></a><a class="ins-card" href="insight-consumer-brand-communication-pr-agency.html"><div class="ins-media"><img src="assets/img/insights/consumer-brand-communication-pr-agency.jpg" alt="PR agency in Lagos– SKOT Communications team" loading="lazy"></div><div class="ins-body"><p class="ins-meta">Insight <span>&middot;</span> 16 January 2026</p><h3 class="ins-title">Why Consumer and Brand Communication Matter for Business Growth</h3></div></a></div>
+</section>
+
+</main>
+
+<div class="end">
+<section class="contact-band" id="contact-band">
+  <div class="shell">
+    <div class="contact-top">
+      <div>
+        <p class="label label--light">Get in touch</p>
+        <h2 class="h1 contact-head">Let's define<br>your voice.</h2>
+      </div>
+      <ul class="triggers">
+        <li><a href="mailto:info@skotcomms.com?subject=New%20business%20enquiry">New business enquiry <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></li>
+        <li><a href="mailto:info@skotcomms.com?subject=Media%20%26%20press">Media &amp; press <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></li>
+        <li><a href="mailto:info@skotcomms.com?subject=Programmes%20%26%20training">Programmes &amp; training <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></li>
+        <li><a href="mailto:info@skotcomms.com?subject=Crisis%20support">Crisis &amp; issues support <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></li>
+      </ul>
+    </div>
+    <dl class="contact-details">
+      <div><dt>Headquarters</dt><dd>4th Floor, NIJ House<br>20 Adeyemo Alakija<br>Victoria Island, Lagos</dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:info@skotcomms.com">info@skotcomms.com</a></dd></div>
+      <div><dt>Telephone</dt><dd><a href="tel:+2349020000677">+234 902 000 0677</a></dd></div>
+      <div><dt>Follow</dt><dd>
+        <a href="https://www.linkedin.com/company/skot-communications/" target="_blank" rel="noopener">LinkedIn</a><br>
+        <a href="https://www.instagram.com/skot.comms/" target="_blank" rel="noopener">Instagram</a>
+      </dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logos">
+        <img class="footer-mark" src="assets/img/skot-logo-light.png" alt="SKOT Communications" width="1079" height="639">
+        <a class="footer-partner" href="https://www.proi.com/" target="_blank" rel="noopener"><img src="assets/img/proi-worldwide-light.png" alt="PROI Worldwide" width="839" height="272"></a>
+      </div>
+      <p>SKOT Communications is the exclusive Nigerian partner of PROI Worldwide, the fourth largest and most awarded PR agency network in the world.</p>
+    </div>
+<div class="footer-col"><h4>Expertise</h4><a href="expertise-corporate-brand.html">Corporate & Brand</a><a href="expertise-public-affairs.html">Public Affairs</a><a href="expertise-digital-creative.html">Digital & Creative</a><a href="expertise-crisis-reputation.html">Crisis & Reputation</a></div><div class="footer-col"><h4>Firm</h4><a href="about.html">About us</a><a href="programmes.html">Programmes</a><a href="programmes-impact-academy.html">SKOT Impact Academy</a><a href="programmes-elevate.html">SKOT Elevate</a><a href="contact.html">Get in touch</a></div>
+  </div>
+  <div class="shell footer-base">
+    <p>© <span id="yr">2026</span> SKOT Communications. All rights reserved.</p>
+    <p>Strategic communications &amp; reputation management · Lagos, Nigeria</p>
+  </div>
+</footer>
+</div>
+
+<script src="assets/js/main.js?v=b237b8c0" defer></script>
+
+<script>
+/* Iteration preview: the header turns solid once the hero has scrolled away */
+(function(){var h=document.getElementById('header'),v=document.querySelector('.vhero');
+function f(){h.classList.toggle('is-solid',window.scrollY>v.offsetHeight-h.offsetHeight-1)}
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
+</script>
+<div style="position:fixed;left:12px;bottom:12px;z-index:300;display:flex;gap:4px;font:600 12px/1 Inter Tight,sans-serif">
+<a href="iterations/home-1.html" style="padding:8px 12px;border-radius:999px;background:#D6001C;color:#fff">Iteration 1</a><a href="iterations/home-2.html" style="padding:8px 12px;border-radius:999px;background:rgba(17,19,21,.85);color:#fff;box-shadow:inset 0 0 0 1px rgba(251,251,249,.3)">Iteration 2 · teal section</a>
+</div>
+</body>
+</html>

@@ -270,12 +270,16 @@ def expertise_tabs():
     for i, e in enumerate(D.EXPERTISE):
         tid, pid = "xp-t-%s" % e["slug"], "xp-p-%s" % e["slug"]
         on = (i == 0)
+        # Every name sits on two lines (its short name, then the rest) so the four tabs align with each other
+        rest = e["title"][len(e["short"]):].strip() if e["title"].startswith(e["short"]) else ""
+        name = ('<span class="xp-line">%s</span> <span class="xp-line">%s</span>'
+                % (html.escape(e["short"]), html.escape(rest)) if rest else html.escape(e["title"]))
         tabs.append(
             '<button class="xp-tab" type="button" role="tab" id="%s" aria-controls="%s" '
             'aria-selected="%s" tabindex="%s">'
             '<span class="xp-track" aria-hidden="true"><i class="xp-fill"></i></span>'
             '<span class="xp-name">%s</span></button>'
-            % (tid, pid, "true" if on else "false", "0" if on else "-1", html.escape(e["title"])))
+            % (tid, pid, "true" if on else "false", "0" if on else "-1", name))
         panels.append(
             '<div class="xp-panel" role="tabpanel" id="%s" aria-labelledby="%s" tabindex="0"%s>'
             '<img class="xp-img" src="%s" alt="%s" loading="lazy" style="object-position:%s">'

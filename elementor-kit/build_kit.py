@@ -256,6 +256,7 @@ def paras(items, **kw):
 BTN = {  # style: (background, text, label colour once filled, border). The hover fill colour is set in the kit CSS.
     "solid": ("ink", "canvas", "canvas", None),
     "scarlet": ("scarlet", "white", "white", None),
+    "scarlet-white": ("scarlet", "white", "ink", None),  # on dark panels, where an ink fill would vanish
     "teal": ("teal", "white", "white", None),
     "ghost": ("canvas", "ink", "canvas", "line"),
     "light": ("canvas", "ink", "white", None),
@@ -533,7 +534,7 @@ def home():
                  w=34),
              con([heading("SKOT Programmes brings together SKOT Communications&rsquo; learning, talent "
                           "development and capability-building platforms.", "h2", "on_dark"),
-                  button("View our programmes", "programmes.html", "scarlet", arrow=False)], w=66, gap_=32)],
+                  button("View our programmes", "programmes.html", "scarlet-white", arrow=False)], w=66, gap_=32)],
             row=True, boxed=True, gap_=64, pad=pads((112, 80, 60)), bg="teal"),
         con([carousel], bg="teal"),
     ], bg="teal")
@@ -925,6 +926,7 @@ KIT_CSS = """/* SKOT kit: section label ring, hairlines and small interactions (
 .skot-btn--scarlet,.skot-phero .skot-btn{--skot-fill:var(--e-global-color-secondary)}
 .skot-btn--ghost{--skot-fill:var(--e-global-color-secondary)}
 .skot-btn--teal{--skot-fill:var(--e-global-color-secondary)}
+.skot-btn--scarlet-white{--skot-fill:#fff}
 .skot-btn--ghost .elementor-button:hover{border-color:var(--e-global-color-secondary)}
 .skot-btn--onmedia .elementor-button:hover{border-color:var(--e-global-color-primary)}
 @media (prefers-reduced-motion:reduce){.skot-btn .elementor-button::before{transition:none}}
