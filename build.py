@@ -285,7 +285,7 @@ def expertise_tabs():
             '<img class="xp-img" src="%s" alt="%s" loading="lazy" style="object-position:%s">'
             '<div class="xp-note"><p>%s %s</p>'
             '<a class="xp-go" href="%s" aria-label="Explore %s">%s</a></div></div>'
-            % (pid, tid, "" if on else " hidden", e["image"], html.escape(e["alt"]), e["focus"],
+            % (pid, tid, "" if on else " hidden", e["home_image"], html.escape(e["home_alt"]), "50% 35%",
                html.escape(e["lede"]), html.escape(e["body"]), exp_href(e),
                html.escape(e["title"]), ARROW))
     return ('<div class="xp" data-xp>'
@@ -558,7 +558,7 @@ def main():
         page_body("index.html", WHO_LEAD=who_we_are()[0], WHO_REST=who_we_are()[1],
                   HERO_RAIL=hero_rail(), HERO_REEL=hero_reel(), HERO_POSTER='assets/img/event-%s.jpg' % D.HERO_REELS[0]['slug'], CLIENT_RAIL=client_rail(), RESULTS_BOARD=results_board(), EXPERTISE_TABS=expertise_tabs(), METHOD_CARDS=method_cards(),
                   FEATURED_CASES=home_cases(), PROGRAMME_STRIP=programme_strip(),
-                  RECENT_POSTS=post_slides(POSTS[:8]), **T)))
+                  RECENT_POSTS=post_slides(POSTS[:8]), **T), pagekey="home"))
 
     # ── About ───────────────────────────────────────────────────────────────
     intro = "".join('<p class="body-copy t-lead">%s</p>' % p for p in D.ABOUT["intro"])

@@ -371,3 +371,28 @@
     });
   }
 })();
+
+/* Home: the header sits over the full-screen hero and turns solid once the hero has scrolled away */
+(function () {
+  var h = document.getElementById('header'), v = document.querySelector('.vhero');
+  if (!h || !v || document.body.dataset.page !== 'home') return;
+  function f() { h.classList.toggle('is-solid', window.scrollY > v.offsetHeight - h.offsetHeight - 1); }
+  addEventListener('scroll', f, { passive: true });
+  addEventListener('resize', f);
+  f();
+})();
+
+/* Home, What we do: keep the outgoing photo underneath for the length of the wipe */
+document.querySelectorAll('[data-xp] .xp-stage').forEach(function(stage){
+  new MutationObserver(function(ms){ms.forEach(function(m){
+    var p=m.target; if(!p.hidden||!p.classList.contains('xp-panel')) return;
+    var img=p.querySelector('.xp-img'); if(!img) return;
+    stage.querySelectorAll('.xp-under').forEach(function(x){x.remove()});
+    var u=img.cloneNode(); u.className='xp-img xp-under'; u.alt=''; u.removeAttribute('loading');
+    stage.prepend(u);
+  })}).observe(stage,{subtree:true,attributes:true,attributeFilter:['hidden']});
+  /* the new photo has fully covered it */
+  stage.addEventListener('animationend',function(e){
+    if(e.animationName==='xpWipe') stage.querySelectorAll('.xp-under').forEach(function(x){x.remove()});
+  });
+});
