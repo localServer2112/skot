@@ -509,11 +509,11 @@ html.menu-open{overflow:hidden}
 .sec--who::before,.sec--white + .sec::before,.sec--cap::before,#masterclass::before,.acad-band::after{
   content:""; position:absolute; z-index:-1; pointer-events:none;
   background:var(--scarlet); opacity:.11;
-  -webkit-mask:url(../img/skot-ring.svg) center/contain no-repeat; mask:url(../img/skot-ring.svg) center/contain no-repeat;
+  -webkit-mask:url(../img/skot-ring-thick.svg) center/contain no-repeat; mask:url(../img/skot-ring-thick.svg) center/contain no-repeat;
   height:130%; aspect-ratio:1000/1200; right:0; top:-40%; transform:translateX(40%);
 }
 /* Who we are: the poster cluster (two rings, a small ring and the dot) across the empty left column */
-.sec--who::before{-webkit-mask-image:url(../img/skot-ring-cluster.svg); mask-image:url(../img/skot-ring-cluster.svg);
+.sec--who::before{-webkit-mask-image:url(../img/skot-ring-cluster-thick.svg); mask-image:url(../img/skot-ring-cluster-thick.svg);
   aspect-ratio:1000/800; height:115%; top:-8%; right:auto; left:0; transform:translateX(-24%)}
 #masterclass::before{right:auto; left:-300px; top:20px; height:560px; transform:none}   /* Masterclass: the empty left, under the heading */
 .sec--cap::before{transform:translateX(62%)}                             /* capabilities list: its empty right third */
@@ -529,7 +529,7 @@ html.menu-open{overflow:hidden}
 .phero-main{position:relative; isolation:isolate}
 .phero-main::before{
   content:""; position:absolute; z-index:-1; pointer-events:none; background:var(--scarlet); opacity:.11;
-  -webkit-mask:url(../img/skot-ring.svg) center/contain no-repeat; mask:url(../img/skot-ring.svg) center/contain no-repeat;
+  -webkit-mask:url(../img/skot-ring-thick.svg) center/contain no-repeat; mask:url(../img/skot-ring-thick.svg) center/contain no-repeat;
   aspect-ratio:1000/1200; height:clamp(14rem,24vw,21rem); top:clamp(-8rem,-9vw,-4rem); right:clamp(1.5rem,3vw,3rem);
 }
 @media (max-width:56.25em){   /* one column: the headline runs full width, so crop the dot away and keep just the arc */
@@ -541,7 +541,7 @@ html.menu-open{overflow:hidden}
 .motif{position:relative; overflow:clip; isolation:isolate}
 .motif::before{
   content:""; position:absolute; z-index:-1; pointer-events:none; background:var(--scarlet); opacity:.11;
-  -webkit-mask:url(../img/skot-ring.svg) center/contain no-repeat; mask:url(../img/skot-ring.svg) center/contain no-repeat;
+  -webkit-mask:url(../img/skot-ring-thick.svg) center/contain no-repeat; mask:url(../img/skot-ring-thick.svg) center/contain no-repeat;
   aspect-ratio:1000/1200;
 }
 /* Long reading columns (case narrative, articles): the right margin beside the 43rem measure */
@@ -564,7 +564,7 @@ html.menu-open{overflow:hidden}
 .vm-card::after{
   content:""; position:absolute; z-index:-1; pointer-events:none; aspect-ratio:1000/1200; height:115%; top:-30%; right:0;
   transform:translateX(42%); background:var(--on-dark); opacity:.14;
-  -webkit-mask:url(../img/skot-ring.svg) center/contain no-repeat; mask:url(../img/skot-ring.svg) center/contain no-repeat;
+  -webkit-mask:url(../img/skot-ring-thick.svg) center/contain no-repeat; mask:url(../img/skot-ring-thick.svg) center/contain no-repeat;
 }
 .vm-k{display:flex; align-items:center; gap:.6rem; font-family:var(--mono); font-size:var(--fs-tag); line-height:var(--lh-tag);
   letter-spacing:.08em; text-transform:uppercase}
