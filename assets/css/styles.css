@@ -1321,13 +1321,16 @@ body[data-page="home"] .vhero-set a:hover{color:#fff}
 body[data-page="home"] .sec--who::before{-webkit-mask-image:url("../img/skot-ring-cluster-thick.svg"); mask-image:url("../img/skot-ring-cluster-thick.svg")}
 body[data-page="home"] .sec--white + .sec::before,
 body[data-page="home"] .motif::before{-webkit-mask-image:url("../img/skot-ring-thick.svg"); mask-image:url("../img/skot-ring-thick.svg")}
-body[data-page="home"] .label::before,
-body[data-page="home"] .eyebrow::before{width:.6875rem; height:.6875rem; border-width:3px}
+.label::before,
+.eyebrow::before{width:.6875rem; height:.6875rem; border-width:3px}
 
 /* 3. Heavier section labels */
-body[data-page="home"] .label,
-body[data-page="home"] .eyebrow{font-weight:620; color:var(--ink)}
-body[data-page="home"] .trust .label{color:var(--ink)}
+.label,
+.eyebrow{font-weight:620; color:var(--ink)}
+.trust .label{color:var(--ink)}
+/* labels on dark grounds keep their light colour */
+.label.label--light,.res .label{color:var(--on-dark-64)}
+.acad-band .label,.acad-cta .label{color:var(--on-dark)}
 
 /* 4. How we work on the dark background */
 body[data-page="home"] .hw-dark{background:var(--ink); color:var(--on-dark); border-bottom:0; position:relative; overflow:hidden; isolation:isolate}
