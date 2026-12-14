@@ -302,7 +302,7 @@ def expertise_cards():
             '<img src="%s" alt="%s" loading="lazy" style="object-position:%s"></div>'
             '<div class="card-body"><span class="eyebrow">%s</span><h2>%s</h2><p>%s</p>'
             '<span class="alink">Explore %s</span></div></a>'
-            % (exp_href(e), e["image"], html.escape(e["alt"]), e["focus"], e["num"],
+            % (exp_href(e), e["home_image"], html.escape(e["home_alt"]), e["focus"], e["num"],
                html.escape(e["title"]), html.escape(e["lede"]), ARROW))
     return "".join(out)
 
@@ -582,8 +582,8 @@ def main():
         built.append(render(
             exp_href(e), "%s — SKOT Communications" % e["title"], e["lede"],
             page_body("_expertise.html", NUM=e["num"], TITLE=" ".join('<span class="ln">%s</span>' % html.escape(l) for l in e["title_lines"]),
-                      LEDE=html.escape(e["lede"]), IMAGE=e["image"], FOCUS=e["focus"],
-                      ALT=html.escape(e["alt"]), CAPS=caps_rows(e), CAPS_TITLE=caps_title(e), RELATED=case_cards(rel),
+                      LEDE=html.escape(e["lede"]), IMAGE=e["home_image"], FOCUS=e["focus"],
+                      ALT=html.escape(e["home_alt"]), CAPS=caps_rows(e), CAPS_TITLE=caps_title(e), RELATED=case_cards(rel),
                       SIBLINGS=sibs, **T),
             pagekey="expertise", active="expertise.html"))
 

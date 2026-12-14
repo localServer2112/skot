@@ -505,8 +505,8 @@ html.menu-open{overflow:hidden}
 /* ───── SKOT ring motif ─────
    The logo's O and its dot, drawn thin and enormous, tone-on-tone, bleeding off the edge of the emptiest sections.
    Behind the content (z-index -1 inside an isolated section). */
-.sec--who,.sec--white + .sec,.sec--cap,#masterclass,.acad-band{position:relative; overflow:clip; isolation:isolate}
-.sec--who::before,.sec--white + .sec::before,.sec--cap::before,#masterclass::before,.acad-band::after{
+.sec--who,.sec--white + .sec:not(.trust),.hw-dark + .trust + .sec,.sec--cap,#masterclass,.acad-band{position:relative; overflow:clip; isolation:isolate}
+.sec--who::before,.sec--white + .sec:not(.trust)::before,.hw-dark + .trust + .sec::before,.sec--cap::before,#masterclass::before,.acad-band::after{
   content:""; position:absolute; z-index:-1; pointer-events:none;
   background:var(--scarlet); opacity:.11;
   -webkit-mask:url(../img/skot-ring-thick.svg) center/contain no-repeat; mask:url(../img/skot-ring-thick.svg) center/contain no-repeat;
@@ -519,7 +519,7 @@ html.menu-open{overflow:hidden}
 .sec--cap::before{transform:translateX(62%)}                             /* capabilities list: its empty right third */
 .acad-band::after{background:var(--on-dark); opacity:.09; height:min(40rem,100vw); top:0; transform:translate(30%,-40%)}  /* Academy: top-right of the teal band */
 @media (max-width:56.25em){
-  .sec--who::before,.sec--white + .sec::before,.sec--cap::before{opacity:.07}   /* stacked layouts put text over the rings */
+  .sec--who::before,.sec--white + .sec:not(.trust)::before,.hw-dark + .trust + .sec::before,.sec--cap::before{opacity:.07}   /* stacked layouts put text over the rings */
   #masterclass::before{display:none}
 }
 
@@ -545,7 +545,9 @@ html.menu-open{overflow:hidden}
   aspect-ratio:1000/1200;
 }
 /* Long reading columns (case narrative, articles): the right margin beside the 43rem measure */
-.motif--margin::before{height:min(48rem,60vw); top:clamp(2rem,6vw,5rem); right:0; transform:translateX(52%)}
+/* Pinned to the viewport so it stays in view as the page scrolls, drawn in front of the content (click-through, faint) */
+.motif--margin{clip-path:inset(0)}   /* clips the pinned ring to this section, so it starts where the section starts */
+.motif--margin::before{position:fixed; z-index:2; height:min(48rem,60vw); top:50%; right:0; transform:translate(52%,-50%)}
 @media (max-width:80em){ .motif--margin::before{display:none} }   /* the margin closes up; keep text clean */
 /* Contact: under the email and phone, in the empty lower left */
 .motif--low-left::before{height:min(30rem,70vw); bottom:-14rem; left:0; transform:translateX(-38%)}
@@ -1297,6 +1299,8 @@ body[data-page="home"] .site-header:not(.is-solid):not(:has(.nav-toggle[aria-exp
 body[data-page="home"] .site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .nav-desktop > .navitem > button:hover{background:rgba(251,251,249,.08); color:#fff}
 body[data-page="home"] .site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .header-actions{border-left-color:var(--line-dark)}
 body[data-page="home"] .site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .header-actions .btn-solid{background:var(--scarlet); color:#fff; --fill:#fff; --fill-fg:var(--ink)}
+body[data-page="home"] .site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .header-actions .btn-solid:hover,
+body[data-page="home"] .site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .header-actions .btn-solid:focus-visible{color:var(--ink)}
 body[data-page="home"] .site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .nav-toggle{border-color:var(--line-dark)}
 body[data-page="home"] .site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .nav-toggle span{background:var(--on-dark)}
 body[data-page="home"] .site-header.is-solid,
@@ -1319,7 +1323,7 @@ body[data-page="home"] .vhero-set a:hover{color:#fff}
 /* ───── Home: Iteration 2 treatments (rings, labels, teal How we work, What we do transitions, ring drift) ───── */
 /* 2. Thicker brand rings */
 body[data-page="home"] .sec--who::before{-webkit-mask-image:url("../img/skot-ring-cluster-thick.svg"); mask-image:url("../img/skot-ring-cluster-thick.svg")}
-body[data-page="home"] .sec--white + .sec::before,
+body[data-page="home"] .sec--white + .sec:not(.trust)::before,body[data-page="home"] .hw-dark + .trust + .sec::before,
 body[data-page="home"] .motif::before{-webkit-mask-image:url("../img/skot-ring-thick.svg"); mask-image:url("../img/skot-ring-thick.svg")}
 .label::before,
 .eyebrow::before{width:.6875rem; height:.6875rem; border-width:3px}
@@ -1405,11 +1409,11 @@ body[data-page="home"] .xp-under{display:none}
 body[data-page="home"] .sec--who,
 body[data-page="home"] .motif--high-right,
 body[data-page="home"] .hw-dark,
-body[data-page="home"] .sec--white + .sec{view-timeline:--ring block}
+body[data-page="home"] .sec--white + .sec:not(.trust),body[data-page="home"] .hw-dark + .trust + .sec{view-timeline:--ring block}
 body[data-page="home"] .sec--who::before,
 body[data-page="home"] .hw-dark::after{animation:ringDrift linear both; animation-timeline:--ring}
 body[data-page="home"] .motif--high-right::before,
-body[data-page="home"] .sec--white + .sec::before{transform-origin:50% 41.667%;
+body[data-page="home"] .sec--white + .sec:not(.trust)::before,body[data-page="home"] .hw-dark + .trust + .sec::before{transform-origin:50% 41.667%;
     animation:ringOrbit linear both; animation-timeline:--ring}
 
 }
