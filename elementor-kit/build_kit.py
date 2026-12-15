@@ -39,6 +39,7 @@ COLOR = {
     "teal": ("accent", "Teal (accent)", "#013D47"),
     "canvas": ("canvas", "Canvas", "#FBFBF9"),
     "panel": ("panel", "Panel", "#F4F2ED"),
+    "panel_soft": ("panel_soft", "Panel soft", "#F8F6F3"),
     "panel2": ("panel_2", "Panel 2", "#EFEDE7"),
     "card": ("card", "Card", "#F7F7F7"),
     "white": ("white", "White", "#FFFFFF"),
@@ -484,7 +485,7 @@ def home():
                  ("See our work", "case-studies.html")),
         grid([[image_box(e["image"], e["title"], e["lede"], B.exp_href(e), alt=e["alt"], h=220)]
               for e in D.EXPERTISE], 4, pad=(24, 24, 32, 24)),
-    ], css="skot-motif skot-motif--high-right")
+    ], bg="panel_soft", css="skot-motif skot-motif--high-right")
 
     cases = {c["slug"]: c for c in D.CASES}
     logos = [con([image(B.client_logo(slug)[0], name, href=B.case_href(cases[slug]) if slug in cases else None,

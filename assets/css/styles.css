@@ -6,6 +6,7 @@
 :root{
   --canvas:#FBFBF9;
   --panel:#F4F2ED;
+  --panel-soft:#F8F6F3;   /* half-way between canvas and panel: a whisper of cream */
   --panel-2:#EFEDE7;
   --card:#F7F7F7;      /* flat fill for the How we work cards */
   --ink:#111315;
@@ -578,6 +579,7 @@ html.menu-open{overflow:hidden}
 .sec{padding-block:var(--sec-y); border-bottom:1px solid var(--line)}
 .sec--flush{padding-bottom:0}
 .sec--tint{background:var(--panel)}
+.sec--tint-soft{background:var(--panel-soft)}
 .sec--white{background:#fff}
 .sec-head{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1.5rem 2rem; align-items:end; margin-bottom:clamp(2rem,4vw,3.25rem)}
 .sec-head .label{margin-bottom:1rem}
