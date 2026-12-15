@@ -493,6 +493,7 @@ html.menu-open{overflow:hidden}
   padding:clamp(1.35rem,2vw,2rem);
   display:flex; flex-direction:column; gap:clamp(1.25rem,2.6vw,2.5rem);
 }
+.xp-note--right{left:auto; right:0}
 .xp-note p{font-size:var(--fs-body); letter-spacing:var(--ls-body); line-height:var(--lh-body)}
 .xp-go{display:inline-flex; align-items:center; color:#fff}
 .xp-go svg{

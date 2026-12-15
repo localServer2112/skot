@@ -31,10 +31,13 @@ EXPERTISE = [
         "title_lines": ('Corporate & Brand', 'Communications'),  # hero h1, always set as these two lines
         "short": "Corporate & Brand",
         "lede": "Reputations are built through what organisations say, how they act, and how consistently they show up. We help businesses shape clear positioning, compelling narratives, and credible stakeholder communications that build trust, strengthen brands, and support long-term growth.",
-        "body": "We bring these together across corporate, brand, investor, consumer and internal communications to align narratives with business ambition.",
+        "body": "We combine clear positioning, compelling narratives, and corporate, brand, investor, consumer, and internal communications to build trust and drive long-term growth.",  # home What we do panel
         "image": "assets/img/exp-corporate.jpg",
         "home_image": "assets/img/home-xp-corporate.jpg",
         "home_alt": "A team laughs together around a sunlit meeting table",
+        "tab_image": "assets/img/home-tab-corporate.jpg",  # home What we do tab only
+        "tab_alt": "A notebook headed Communication Strategy, with purpose, current situation and stakeholders ticked off",
+        "tab_focus": "50% 62%",
         "focus": "50% 30%",
         "alt": "An executive leads a team meeting around a boardroom table in a Lagos office",
         "caps_title": ("How we help organisations", "build trust, influence and reputation"),
@@ -55,10 +58,13 @@ EXPERTISE = [
         "title_lines": ('Public Affairs &', 'Advocacy'),  # hero h1, always set as these two lines
         "short": "Public Affairs",
         "lede": "Policy, regulation and public opinion can shape an organisation's ability to operate and grow. We help organisations engage stakeholders, navigate complex environments and build the credibility needed to influence conversations that matter.",
-        "body": "Our public affairs approach combines stakeholder intelligence, government relations, policy engagement and strategic communications to build credibility and influence where decisions are actually made.",
+        "body": "We combine stakeholder intelligence, government relations, policy engagement, and strategic communications to help you navigate policy, build credibility, and influence key decisions.",  # home What we do panel
         "image": "assets/img/exp-public.jpg",
         "home_image": "assets/img/home-xp-public.jpg",
         "home_alt": "A speaker addresses colleagues in a boardroom",
+        "tab_image": "assets/img/home-tab-public.jpg",  # home What we do tab only
+        "tab_alt": "A speaker at a podium with arms open against an orange sun",
+        "tab_focus": "50% 40%",
         "focus": "50% 35%",
         "alt": "Stakeholders in discussion at a business meeting in Kaduna",
         "caps_title": ("How we help organisations", "build influence and navigate complexity"),
@@ -77,10 +83,13 @@ EXPERTISE = [
         "title_lines": ('Digital & Creative', 'Strategy'),  # hero h1, always set as these two lines
         "short": "Digital & Creative",
         "lede": "Digital channels should do more than generate visibility. We help organisations build relevance, strengthen reputation and create meaningful engagement through insight-led digital and creative strategies aligned with business objectives.",
-        "body": "We connect strategy, creativity, content and digital channels to strengthen brands and create experiences that move audiences to action.",
+        "body": "We connect insight-led strategy, creativity, content, and digital channels to build relevance, strengthen reputation, and move audiences to action.",  # home What we do panel
         "image": "assets/img/exp-digital.jpg",
         "home_image": "assets/img/home-xp-digital.jpg",
         "home_alt": "A creative team maps ideas on sticky notes",
+        "tab_image": "assets/img/home-tab-digital.jpg",  # home What we do tab only
+        "tab_alt": "Paper cubes printed with social media app icons",
+        "tab_focus": "50% 50%",
         "focus": "50% 20%",
         "alt": "Three colleagues gathered around a laptop in a Lagos office",
         "caps_title": ("How we help organisations", "build meaningful digital influence"),
@@ -101,10 +110,14 @@ EXPERTISE = [
         "title_lines": ('Crisis & Reputation', 'Management'),  # hero h1, always set as these two lines
         "short": "Crisis & Reputation",
         "lede": "Reputations are built over time and tested in moments of uncertainty. We help organisations anticipate risks, respond with confidence and protect stakeholder trust when it matters most.",
-        "body": "We bring strategic counsel, issues management, crisis preparedness and response expertise to help organisations anticipate risk, navigate complexity and protect trust.",
+        "body": "We combine strategic counsel, issues management, and crisis preparedness and response to help organisations anticipate risk, navigate complexity, and protect stakeholder trust.",  # home What we do panel
         "image": "assets/img/exp-crisis.jpg",
         "home_image": "assets/img/home-xp-crisis.jpg",
         "home_alt": "Colleagues in a focused discussion over documents",
+        "tab_image": "assets/img/home-tab-crisis.jpg",  # home What we do tab only
+        "tab_alt": "A Crisis Communications Plan sketched on yellow paper beside a chart and two profiles",
+        "tab_focus": "50% 70%",
+        "tab_note": "right",  # the image's heading sits top-left, so the note sits right
         "focus": "50% 30%",
         "alt": "An executive takes the microphone to address a room of professionals",
         "caps_title": ("How we help organisations", "protect and strengthen reputation"),

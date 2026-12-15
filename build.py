@@ -290,10 +290,10 @@ def expertise_tabs():
         panels.append(
             '<div class="xp-panel" role="tabpanel" id="%s" aria-labelledby="%s" tabindex="0"%s>'
             '<img class="xp-img" src="%s" alt="%s" loading="lazy" style="object-position:%s">'
-            '<div class="xp-note"><p>%s %s</p>'
+            '<div class="xp-note%s"><p>%s</p>'
             '<a class="xp-go" href="%s" aria-label="Explore %s">%s</a></div></div>'
-            % (pid, tid, "" if on else " hidden", e["home_image"], html.escape(e["home_alt"]), "50% 35%",
-               html.escape(e["lede"]), html.escape(e["body"]), exp_href(e),
+            % (pid, tid, "" if on else " hidden", e["tab_image"], html.escape(e["tab_alt"]), e["tab_focus"],
+               " xp-note--right" if e.get("tab_note") == "right" else "", html.escape(e["body"]), exp_href(e),
                html.escape(e["title"]), ARROW))
     return ('<div class="xp" data-xp>'
             '<div class="xp-tabs" role="tablist" aria-label="Areas of expertise">%s</div>'

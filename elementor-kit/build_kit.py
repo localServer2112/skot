@@ -483,7 +483,7 @@ def home():
         sec_head("What we do", "We advise organisations on reputation, stakeholders and influence, then deliver "
                  "the communications strategy and execution that make every message count.",
                  ("See our work", "case-studies.html")),
-        grid([[image_box(e["image"], e["title"], e["lede"], B.exp_href(e), alt=e["alt"], h=220)]
+        grid([[image_box(e["tab_image"], e["title"], e["body"], B.exp_href(e), alt=e["tab_alt"], h=220)]
               for e in D.EXPERTISE], 4, pad=(24, 24, 32, 24)),
     ], bg="panel_soft", css="skot-motif skot-motif--high-right")
 
