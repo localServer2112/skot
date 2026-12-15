@@ -89,11 +89,7 @@ def nav_desktop(active):
                 '<div class="mega" id="mega-expertise" data-open="false"><div class="mega-list">%s</div></div>'
                 '</div>' % (cur, CARET, sub))
         elif key == "programmes":
-            sub = "".join(
-                '<a href="%s"><span class="t">%s</span></a>' % (prog_href(p), p["name"])
-                for p in D.PROGRAMMES)
-            elevate = next(p for p in D.PROGRAMMES if p["slug"] == "elevate")
-            sub += '<a href="%s#masterclass"><span class="t">Masterclass</span></a>' % prog_href(elevate)
+            sub = "".join('<a href="%s"><span class="t">%s</span></a>' % l for l in programme_links())
             out.append(
                 '<div class="navitem" data-nav="programmes"><button aria-expanded="false" '
                 'aria-controls="mega-programmes"%s>Programmes %s</button>'
@@ -102,6 +98,13 @@ def nav_desktop(active):
         else:
             out.append('<a href="%s"%s>%s</a>' % (n["href"], cur, n["label"]))
     return out
+
+
+def programme_links():
+    """(href, name) for the Programmes menu, desktop and mobile: each programme, then Masterclass,
+    which lives on the Elevate page."""
+    elevate = next(p for p in D.PROGRAMMES if p["slug"] == "elevate")
+    return [(prog_href(p), p["name"]) for p in D.PROGRAMMES] + [(prog_href(elevate) + "#masterclass", "Masterclass")]
 
 
 def build_nav(active):
@@ -113,7 +116,7 @@ def build_nav(active):
         if n.get("key") == "expertise":
             mob += ['<a class="sub" href="%s">%s</a>' % (exp_href(e), e["short"]) for e in D.EXPERTISE]
         if n.get("key") == "programmes":
-            mob += ['<a class="sub" href="%s">%s</a>' % (prog_href(p), p["name"]) for p in D.PROGRAMMES]
+            mob += ['<a class="sub" href="%s">%s</a>' % l for l in programme_links()]
     return "\n".join(links), "\n".join(mob)
 
 
