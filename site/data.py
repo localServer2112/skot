@@ -119,14 +119,8 @@ EXPERTISE = [
 
 # ── Method ──────────────────────────────────────────────────────────────────
 # (icon key, title, body) — the icon key selects a glyph from METHOD_ICONS in build.py
-# Home "Recent results": (case slug, headline figure, what it measures).
-# The first entry is the lead number. The link comes from CASES; no client name is shown.
-HOME_RESULTS = [
-    ("arla-foods", "526M+", "Estimated reach"),
-    ("tamrose", "105", "Media mentions"),
-    ("gitex-nigeria", "21.87M", "Impressions"),
-    ("agusto", "45.8M+", "Estimated reach"),
-]
+# The case the home "Selected work" index opens on.
+HOME_LEAD = "arla-foods"
 
 METHOD = [
     ("listen", "Listen", "We start with your organisation, your stakeholders and your environment, before we recommend anything."),
@@ -165,6 +159,10 @@ CLIENTS = [
 # ── Case studies ────────────────────────────────────────────────────────────
 # Copy drawn from the client-supplied case study document. Metrics are as
 # supplied; the document's internal evidence checklist is deliberately excluded.
+# Only the cases listed here show their figures anywhere on the site: their full details are in.
+# The others keep their figures below, unpublished, until they are confirmed.
+METRICS_SHOWN = {"gitex-nigeria"}
+
 CASES = [
     {
         "slug": "gitex-nigeria",
@@ -241,7 +239,6 @@ CASES = [
         "image": "assets/img/case-e1.jpg",
         "alt": "An evening waterfront hospitality setting on the Lagos lagoon",
         "metrics": [],
-        "qualitative": "Qualitative mandate — no quantified performance figures were provided in the source material.",
         "challenge": "When Lagos hosted the inaugural African edition of the E1 Grand Prix, the Oriental Hotel served as one of the race's flagship hospitality destinations. The environment needed to reflect the energy and prestige of the global E1 property while creating a distinctive waterfront experience for guests, government representatives and international stakeholders. The task extended beyond venue branding: the physical setting and guest journey had to work as one coherent brand experience.",
         "approach": [
             "SKOT developed and executed a premium experiential environment that transformed the Oriental Hotel waterfront into a hospitality and brand destination for the E1 Lagos GP weekend.",

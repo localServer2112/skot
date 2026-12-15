@@ -466,7 +466,7 @@ def counters_row(metrics, *, dark=False, role="h2", bg=None, title_role="xs"):
 def home():
     hero = con(
         [heading("Find your voice.<br>Speak to your people.", "title", "on_dark", "h1"),
-         con([button("Speak with our advisory team", "contact.html", "scarlet"),
+         con([button("Speak with our advisory team", "contact.html", "scarlet-white"),
               button("Explore our expertise", "expertise.html", "onmedia", arrow=False)],
              row=True, stack=False, gap_=12, wrap=True)],
         boxed=True, jc="flex-end", gap_=32, min_h=720, css="skot-hero",
@@ -495,7 +495,7 @@ def home():
                      con(logos, row=True, stack=False, wrap=True, jc="center", ai="center", gap_=0)],
                     bg="canvas", gap_=32)
 
-    res = section([con([res_left(), con([counters_row([(v, w) for _, v, w in D.HOME_RESULTS], dark=True, title_role="read")], w=66)],
+    res = section([con([res_left(), con([counters_row([(v, w) for _, v, w in B.result_figures()], dark=True, title_role="read")], w=66)],
                        row=True, gap_=48)], bg="ink", border=False)
 
     lead, _, rest = D.ABOUT["intro"][0].partition(". ")
@@ -503,11 +503,13 @@ def home():
                          [heading(lead + ".", "h2", "ink"), text(escape(rest), "body", "ink72", max_w=620),
                           alink("Learn more about us", "about.html")], wl=30)], css="skot-motif skot-motif--left")
 
-    first = next(c for c in D.CASES if c["slug"] == D.HOME_RESULTS[0][0])
+    first = next(c for c in D.CASES if c["slug"] == D.HOME_LEAD)
+    figs = B.shown_metrics(first)
     rest_cases = [c for c in D.CASES if c is not first]
     featured = con([
         con([label("%s · %s" % (first["discipline"], first["sector"]), light=True),
-             counter(D.HOME_RESULTS[0][1], D.HOME_RESULTS[0][2], role="display", dark=True)],
+             counter(figs[0][0], figs[0][1], role="display", dark=True) if figs
+             else heading(escape(first.get("panel_name", first["client"])), "h2", "on_dark", "h3")],
             w=45, bg="scarlet", jc="space-between", gap_=48, pad=(40, 40, 40, 40)),
         con([label("Featured case study"), heading(first["title"], "h3", "ink", "h3"),
              text(escape(first["summary"]), "body", "ink72"), alink("Read the story", B.case_href(first))],
@@ -629,8 +631,7 @@ def expertise_page(e):
 
 
 def case_index():
-    stats = [("526M+", "Estimated reach"), ("105", "Media mentions"), ("21.87M", "Impressions"),
-             ("100%", "Positive sentiment")]
+    stats = [(v, l) for _, v, l in B.result_figures()]
     return [
         page_hero("Our work", "Strategic discipline, applied to the moments that matter.",
                   "We partner with clients to communicate with purpose, act with clarity and build stronger "
@@ -644,8 +645,7 @@ def case_index():
 def case_page(c):
     logo = B.client_logo(c["slug"])
     mark = image(logo[0], c["client"], h=220, fit="contain") if logo else heading(c["client"], "display", "ink", "h2")
-    metrics = (counters_row(c["metrics"]) if c["metrics"]
-               else grid([[label("Impact"), text(escape(c["qualitative"]), "body", "ink72")]], 1))
+    figs = B.shown_metrics(c)
 
     def block(title_, kids):
         return con([con([heading(title_, "h3", "ink", "h2")], w=30),
@@ -657,7 +657,7 @@ def case_page(c):
                   extra=[label("Client"), text(escape(c["client"]), "ui", "ink")]),
         con([mark, spectrum()], bg="panel", gap_=0, ai="stretch",
             pad={"d": (64, 32, 0, 32), "m": (40, 18, 0, 18)}, boxed=False),
-        con([metrics], boxed=True, border=dict(b=1)),
+        *([con([counters_row(figs)], boxed=True, border=dict(b=1))] if figs else []),
         section([
             block("The challenge", [as_paras(c["challenge"])]),
             block("Our approach", [as_paras(c["approach"])]),

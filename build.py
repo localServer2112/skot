@@ -65,6 +65,10 @@ PANELS = ["panel-ink", "panel-scarlet", "panel-putty", "panel-deep", "panel-ink"
 
 
 def case_href(c):   return "case-%s.html" % c["slug"]
+def shown_metrics(c): return c["metrics"] if c["slug"] in D.METRICS_SHOWN else []
+def result_figures():
+    """Up to four (case, figure, label) from the cases whose figures are published."""
+    return [(c, v, l) for c in D.CASES for v, l in shown_metrics(c)][:4]
 def exp_href(e):    return "expertise-%s.html" % e["slug"]
 def prog_href(p):   return "programmes-%s.html" % p["slug"]
 
@@ -152,7 +156,7 @@ def home_cases():
     """Home 'Selected work': a typographic index of clients beside a stage. Hovering or focusing a
     name brings that client's poster onto the stage (logo on a plate, one line of story). The rows
     are the real links; the stage panels repeat them for pointer users and are hidden from AT."""
-    order = [next(c for c in D.CASES if c["slug"] == D.HOME_RESULTS[0][0])]
+    order = [next(c for c in D.CASES if c["slug"] == D.HOME_LEAD)]
     order += [c for c in D.CASES if c is not order[0]]
     FIELD = ["scarlet", "teal", "ink", "teal", "scarlet", "ink"]
     nm = lambda c: html.escape(c.get("panel_name", c["client"]))
@@ -345,11 +349,10 @@ def _figure(value, cls="res-n"):
 
 def results_board():
     """Home: four headline figures as ruled rows, each linking to its case study."""
-    by_slug = {c["slug"]: c for c in D.CASES}
     return '<ul class="res-list">%s</ul>' % "".join(
         '<li><a class="res-row" href="%s">%s<span class="res-l">%s</span></a></li>'
-        % (case_href(by_slug[slug]), _figure(value), html.escape(what))
-        for slug, value, what in D.HOME_RESULTS)
+        % (case_href(c), _figure(value), html.escape(what))
+        for c, value, what in result_figures())
 
 
 def who_we_are():
@@ -596,22 +599,14 @@ def main():
         "case-studies.html", "Our work and case studies — SKOT Communications",
         "Strategic discipline applied to corporate milestones, public affairs mandates and reputation-critical moments: selected mandates across technology, energy, leadership, agriculture, financial services and live experience.",
         page_body("case-studies.html", FILTERS=filters, ALL_CASES=case_cards(),
-                  RESULT_STATS=stat_cells(
-                      [("526M+", "Estimated reach"), ("105", "Media mentions"),
-                       ("21.87M", "Impressions"), ("100%", "Positive sentiment")]),
+                  RESULT_STATS=stat_cells([(v, l) for _, v, l in result_figures()]),
                   **T)))
 
     # ── Case study detail pages ─────────────────────────────────────────────
     for i, c in enumerate(D.CASES):
-        if c["metrics"]:
-            metrics = ('<section class="sec sec--flush" style="border-bottom:0;padding-block:0">'
-                       '<div class="shell" style="padding-inline:0">%s</div></section>'
-                       % stat_cells(c["metrics"]))
-        else:
-            metrics = ('<section class="sec sec--flush" style="border-bottom:0;padding-block:0">'
-                       '<div class="shell" style="padding-inline:0"><div class="stats"><div '
-                       'class="cell-accent"><p class="label">Impact</p><p class="body-copy" '
-                       'style="margin-top:.75rem">%s</p></div></div></div></section>' % c["qualitative"])
+        metrics = ('<section class="sec sec--flush" style="border-bottom:0;padding-block:0">'
+                   '<div class="shell" style="padding-inline:0">%s</div></section>'
+                   % stat_cells(shown_metrics(c))) if shown_metrics(c) else ""
         nxt = [o for o in D.CASES if o["slug"] != c["slug"]][:2]
         built.append(render(
             case_href(c), "%s — Case study — SKOT Communications" % c["client"], c["summary"],

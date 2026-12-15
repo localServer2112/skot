@@ -691,8 +691,9 @@ html.menu-open{overflow:hidden}
   -webkit-mask:url(../img/halftone-vortex.svg) center/contain no-repeat; mask:url(../img/halftone-vortex.svg) center/contain no-repeat;
 }
 .pg > *{position:relative; z-index:1}
-/* On the ink panel an ink fill would vanish, so the programmes button fills white with an ink label. */
-.pg .btn-scarlet{--fill:#fff; --fill-fg:var(--ink)}
+/* On dark ground (the ink programmes panel, the video hero) an ink fill would vanish, so these red buttons
+   fill white with an ink label. */
+.pg .btn-scarlet,.vhero .btn-scarlet{--fill:#fff; --fill-fg:var(--ink)}
 .pg-split{
   position:relative;
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
@@ -1297,6 +1298,8 @@ body[data-page="home"] .site-header:not(.is-solid):not(:has(.nav-toggle[aria-exp
 body[data-page="home"] .site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .nav-desktop > .navitem > button{color:rgba(251,251,249,.82); border-right-color:var(--line-dark)}
 body[data-page="home"] .site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .nav-desktop > a:hover,
 body[data-page="home"] .site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .nav-desktop > .navitem > button:hover{background:rgba(251,251,249,.08); color:#fff}
+/* An open menu's tab joins its light panel, so its label turns ink like on every other page. */
+body[data-page="home"] .site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .nav-desktop > .navitem[data-open="true"] > button{background:var(--panel); color:var(--ink)}
 body[data-page="home"] .site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .header-actions{border-left-color:var(--line-dark)}
 body[data-page="home"] .site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .header-actions .btn-solid{background:var(--scarlet); color:#fff; --fill:#fff; --fill-fg:var(--ink)}
 body[data-page="home"] .site-header:not(.is-solid):not(:has(.nav-toggle[aria-expanded="true"])) .header-actions .btn-solid:hover,
