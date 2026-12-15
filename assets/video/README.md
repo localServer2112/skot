@@ -1,14 +1,14 @@
 # Home hero reel
 
-The home hero plays one short clip per event, in turn. The list lives in
+The home hero plays one short film per entry, in turn. The list lives in
 `HERO_REELS` in `site/data.py`; each entry's slug expects:
 
-    assets/video/event-<slug>.mp4    H.264, silent, +faststart (every browser)
-    assets/video/event-<slug>.webm   VP9, silent (served first where supported; optional)
-    assets/img/event-<slug>.jpg      poster: a frame from the clip, 1280 wide
+    assets/video/hero-<slug>.mp4    H.264, silent, +faststart (every browser)
+    assets/video/hero-<slug>.webm   VP9, silent (served first where supported; optional)
+    assets/img/hero-<slug>.jpg      poster: the clip's frame at 0.2s, so playback starts without a jump
 
 With one entry the clip just loops. With two or more, `main.js` crossfades to the
-next clip when one ends and draws a tab per event (its bar fills as the clip plays)
+next clip when one ends and draws a tab per film (its bar fills as the clip plays)
 plus a pause button. Only the first clip loads with the page; each next one is
 fetched while the current one plays. Under `prefers-reduced-motion: reduce` no
 video plays and the card shows the first poster.
@@ -22,14 +22,27 @@ Requirements
 Cutting a clip (find edit points first with the scene filter, then cut between two):
 
     ffmpeg -ss 50 -t 24 -i source.mp4 -vf "scale=320:-2,select='gt(scene,0.25)',showinfo" -an -f null - 2>&1 | grep -o "pts_time:[0-9.]*"
-    ffmpeg -ss START -to END -i source.mp4 -an -vf scale=1280:-2 -c:v libx264 -crf 26 -preset slow -profile:v high -pix_fmt yuv420p -movflags +faststart event-<slug>.mp4
-    ffmpeg -ss START -to END -i source.mp4 -an -vf scale=1280:-2 -c:v libvpx-vp9 -crf 38 -b:v 0 -row-mt 1 event-<slug>.webm
-    ffmpeg -ss START+0.2 -i source.mp4 -frames:v 1 -vf scale=1280:-2 -q:v 4 ../img/event-<slug>.jpg
+    ffmpeg -ss START -to END -i source.mp4 -an -vf scale=1280:-2 -c:v libx264 -crf 26 -preset slow -profile:v high -pix_fmt yuv420p -movflags +faststart hero-<slug>.mp4
+    ffmpeg -ss START -to END -i source.mp4 -an -vf scale=1280:-2 -c:v libvpx-vp9 -crf 38 -b:v 0 -row-mt 1 hero-<slug>.webm
+    ffmpeg -ss START+0.2 -i source.mp4 -frames:v 1 -vf scale=1280:-2 -q:v 4 ../img/hero-<slug>.jpg
 
 ## Current clips
 
-- `visa`: Visa Sales Marathon, 56.5–68.46s of the event film (12s; mp4 2.3 MB, webm 1.8 MB).
-- `norfund`: Norfund Event Recap, 150.80–164.28s (13.5s, kept at the source's 848x480; mp4 1.3 MB, webm 0.9 MB).
-- `sygen`: SYGEN 2MINS CUT, 60.48–71.24s (10.8s; mp4 1.0 MB, webm 0.6 MB).
+SKOT's three square (1080x1080) social films, in story order. Each source has a burned-in white caption
+across the middle and the SKOT watermark top right, and the hero already carries the headline and logo, so
+both are removed: the top 175px is dropped, and the caption band is cut out with the clean rows above and
+below it joined by an eased (smoothstep) cross-fade. Frames are piped through numpy between two ffmpeg
+processes, to a lossless intermediate, then encoded as below (mp4 crf 25, webm crf 37, 1080 wide).
 
-Sections were chosen to avoid the films' burned-in name captions and title cards.
+| slug    | source                                   | rows kept (top / bottom) | blend | output    | mp4 / webm      |
+|---------|------------------------------------------|--------------------------|-------|-----------|-----------------|
+| find    | This is our voice lets find yours-2.mp4  | 175–449 / 622–1080       | 120px | 1080x612  | 2.4 / 2.4 MB    |
+| define  | let us define your voice-2.mp4           | 175–505 / 570–1080       | 30px  | 1080x810  | 1.3 / 0.4 MB    |
+| amplify | amplified.mp4                            | 175–505 / 570–1080       | 30px  | 1080x810  | 2.0 / 1.6 MB    |
+
+The caption rows were measured as every row that is ever near-white (min channel > 215) across all frames,
+plus a margin. The find clip's join gets the wide blend because its word collage reads a wider double
+exposure as more overlapping letters; a narrow or hard join shows as a line.
+
+The earlier event clips (`event-visa`, `event-norfund`, `event-sygen`) are no longer in the reel; they stay
+because the shared iteration pages in `iterations/` still play them.

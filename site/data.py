@@ -135,13 +135,13 @@ METHOD = [
 ]
 
 # ── Home hero reel ──────────────────────────────────────────────────────────
-# One short silent clip per event, played in turn behind the home hero. Each slug expects
-# assets/video/event-<slug>.mp4 (+ .webm) and the poster assets/img/event-<slug>.jpg;
+# Short silent films played in turn behind the home hero. Each slug expects
+# assets/video/hero-<slug>.mp4 (+ .webm) and the poster assets/img/hero-<slug>.jpg;
 # see assets/video/README.md for how to cut them.
-HERO_REELS = [
-    {"slug": "visa", "event": "Visa Sales Marathon"},
-    {"slug": "norfund", "event": "Norfund"},
-    {"slug": "sygen", "event": "Sygen Brand Launch"},
+HERO_REELS = [   # SKOT's own voice films, in story order: find it, define it, amplify it
+    {"slug": "find", "label": "This is our voice, let's find yours"},
+    {"slug": "define", "label": "Let us define your voice"},
+    {"slug": "amplify", "label": "Your voice, amplified"},
 ]
 
 # ── Clients ─────────────────────────────────────────────────────────────────

@@ -472,7 +472,7 @@ def home():
         boxed=True, jc="flex-end", gap_=32, min_h=720, css="skot-hero",
         pad={"d": (96, 48, 72, 48), "t": (72, 32, 56, 32), "m": (56, 18, 48, 18)},
         background_background="classic", background_position="center center", background_size="cover",
-        background_image={"url": img_url("assets/img/event-%s.jpg" % D.HERO_REELS[0]["slug"]), "id": "", "source": "library"},
+        background_image={"url": img_url("assets/img/hero-%s.jpg" % D.HERO_REELS[0]["slug"]), "id": "", "source": "library"},
         background_overlay_background="classic", background_overlay_color="#111315",
         background_overlay_opacity=px(.52))
     rail = con([con([alink(e["title"], B.exp_href(e), accent=False)], w=25, pad=(20, 24, 20, 24), border=dict(r=1))
