@@ -588,8 +588,8 @@ def main():
         built.append(render(
             exp_href(e), "%s — SKOT Communications" % e["title"], e["lede"],
             page_body("_expertise.html", NUM=e["num"], TITLE=" ".join('<span class="ln">%s</span>' % html.escape(l) for l in e["title_lines"]),
-                      LEDE=html.escape(e["lede"]), IMAGE=e["home_image"], FOCUS=e["focus"],
-                      ALT=html.escape(e["home_alt"]), CAPS=caps_rows(e), CAPS_TITLE=caps_title(e), RELATED=case_cards(rel),
+                      LEDE=html.escape(e["lede"]), IMAGE=e["tab_image"], FOCUS=e["tab_focus"],
+                      ALT=html.escape(e["tab_alt"]), CAPS=caps_rows(e), CAPS_TITLE=caps_title(e), RELATED=case_cards(rel),
                       SIBLINGS=sibs, **T),
             pagekey="expertise", active="expertise.html"))
 

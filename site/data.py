@@ -35,7 +35,7 @@ EXPERTISE = [
         "image": "assets/img/exp-corporate.jpg",
         "home_image": "assets/img/home-xp-corporate.jpg",
         "home_alt": "A team laughs together around a sunlit meeting table",
-        "tab_image": "assets/img/home-tab-corporate.jpg",  # home What we do tab only
+        "tab_image": "assets/img/home-tab-corporate.jpg",  # home What we do tab and the expertise page banner
         "tab_alt": "A notebook headed Communication Strategy, with purpose, current situation and stakeholders ticked off",
         "tab_focus": "50% 62%",
         "focus": "50% 30%",
@@ -62,9 +62,9 @@ EXPERTISE = [
         "image": "assets/img/exp-public.jpg",
         "home_image": "assets/img/home-xp-public.jpg",
         "home_alt": "A speaker addresses colleagues in a boardroom",
-        "tab_image": "assets/img/home-tab-public.jpg",  # home What we do tab only
+        "tab_image": "assets/img/home-tab-public.jpg",  # home What we do tab and the expertise page banner
         "tab_alt": "Illustration of a speaker at a lectern addressing a crowd, with arrows pointing forward",
-        "tab_focus": "40% 22%",
+        "tab_focus": "40% 14%",
         "tab_note": "right",  # the speaker sits top-left, so the note sits right
         "focus": "50% 35%",
         "alt": "Stakeholders in discussion at a business meeting in Kaduna",
@@ -88,7 +88,7 @@ EXPERTISE = [
         "image": "assets/img/exp-digital.jpg",
         "home_image": "assets/img/home-xp-digital.jpg",
         "home_alt": "A creative team maps ideas on sticky notes",
-        "tab_image": "assets/img/home-tab-digital.jpg",  # home What we do tab only
+        "tab_image": "assets/img/home-tab-digital.jpg",  # home What we do tab and the expertise page banner
         "tab_alt": "Paper cubes printed with social media app icons",
         "tab_focus": "50% 50%",
         "focus": "50% 20%",
@@ -115,7 +115,7 @@ EXPERTISE = [
         "image": "assets/img/exp-crisis.jpg",
         "home_image": "assets/img/home-xp-crisis.jpg",
         "home_alt": "Colleagues in a focused discussion over documents",
-        "tab_image": "assets/img/home-tab-crisis.jpg",  # home What we do tab only
+        "tab_image": "assets/img/home-tab-crisis.jpg",  # home What we do tab and the expertise page banner
         "tab_alt": "A Crisis Communications Plan sketched on yellow paper beside a chart and two profiles",
         "tab_focus": "50% 70%",
         "tab_note": "right",  # the image's heading sits top-left, so the note sits right

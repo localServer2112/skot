@@ -622,7 +622,7 @@ def expertise_page(e):
             if o["slug"] != e["slug"]]
     return [
         page_hero("Expertise", "<br>".join(escape(l) for l in e["title_lines"]), e["lede"], ("Talk to our team", "contact.html")),
-        bleed(e["image"], e["alt"], focus=e["focus"]),
+        bleed(e["tab_image"], e["tab_alt"], focus=e["tab_focus"]),
         section([sec_head("Capabilities", caps_title(e)), con(caps, border=dict(t=1))], css="skot-motif skot-motif--cap"),
         section([sec_head(None, "Related Work", ("All case studies", "case-studies.html")),
                  grid([case_card(c, i) for i, c in enumerate(rel)], 2, pad=POSTER_PAD),
