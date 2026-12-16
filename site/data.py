@@ -58,7 +58,7 @@ EXPERTISE = [
         "title_lines": ('Public Affairs &', 'Advocacy'),  # hero h1, always set as these two lines
         "short": "Public Affairs",
         "lede": "Policy, regulation and public opinion can shape an organisation's ability to operate and grow. We help organisations engage stakeholders, navigate complex environments and build the credibility needed to influence conversations that matter.",
-        "body": "We combine stakeholder intelligence, government relations, policy engagement, and strategic communications to help you navigate policy, build credibility, and influence key decisions.",  # home What we do panel
+        "body": "We help organisations navigate policy, build credibility, and influence key decisions through stakeholder intelligence, government relations, policy engagement, and strategic communications.",  # home What we do panel
         "image": "assets/img/exp-public.jpg",
         "home_image": "assets/img/home-xp-public.jpg",
         "home_alt": "A speaker addresses colleagues in a boardroom",
@@ -110,7 +110,7 @@ EXPERTISE = [
         "title_lines": ('Crisis & Reputation', 'Management'),  # hero h1, always set as these two lines
         "short": "Crisis & Reputation",
         "lede": "Reputations are built over time and tested in moments of uncertainty. We help organisations anticipate risks, respond with confidence and protect stakeholder trust when it matters most.",
-        "body": "We combine strategic counsel, issues management, and crisis preparedness and response to help organisations anticipate risk, navigate complexity, and protect stakeholder trust.",  # home What we do panel
+        "body": "With strategic counsel, issues management, and crisis preparedness, we equip organisations to anticipate risk, navigate complexity, and protect trust.",  # home What we do panel
         "image": "assets/img/exp-crisis.jpg",
         "home_image": "assets/img/home-xp-crisis.jpg",
         "home_alt": "Colleagues in a focused discussion over documents",
