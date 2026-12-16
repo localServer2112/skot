@@ -265,7 +265,7 @@
     '.xp-tab', '.wl-list > li', '.res-lead', '.res-row', '.trust-row',
     '.card-grid > .card', '.post-grid > .post', '.ins-card',
     '.stats > div', '.cells > *', '.caps li', '.case-sections > *',
-    '.pg-aside', '.pg-main .btn', '.pg-strip img', '.footer-col'
+    '.pg-aside', '.pg-main .btn', '.pg-strip img'
   ];
 
   /* Wrap each word of a heading in a clipping mask. Inline elements (the scarlet "...") ride

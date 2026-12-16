@@ -908,7 +908,7 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 /* ───── Contact band ───── */
 /* Contact band, stripe and footer share one ink ground and one halftone disc. The disc is anchored to the
    bottom-right corner and pushed out past it, so only its upper-left arc shows; painted as a mask so its colour is ours. */
-.end{position:relative; overflow:hidden; isolation:isolate; background:var(--ink)}
+.end{position:relative; overflow:clip; isolation:isolate; background:var(--ink)} /* clip, not hidden: hidden makes .end a scroll container and stalls the scroll-driven animations inside it */
 .end::before{
   content:""; position:absolute; z-index:-1; pointer-events:none; aspect-ratio:1;
   width:min(77rem,200vw); right:0; bottom:0; transform:translate(31.5%,35%);
@@ -930,6 +930,15 @@ body[data-page="programmes"] main img:hover{filter:grayscale(0)}
 
 /* ───── Footer ───── */
 .site-footer{color:var(--on-dark); padding-bottom:clamp(1.5rem,3vw,2.25rem)}
+/* Parallax footer: as the footer scrolls in, its contents trail the page and slide out from under
+   the spectrum stripe, as if the page were lifting off them. Clipped at the footer's own top edge. */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .site-footer{overflow:clip; view-timeline:--foot block}
+    .footer-inner{animation:footRise linear both; animation-timeline:--foot; animation-range:entry 0% entry 100%}
+    @keyframes footRise{from{transform:translateY(-70%); opacity:.2} to{transform:none; opacity:1}}
+  }
+}
 .footer-grid{display:grid; grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)); gap:clamp(2rem,4vw,3rem); padding-top:clamp(2rem,4vw,3.25rem)}
 .footer-logos{display:flex; align-items:center; gap:clamp(1.25rem,2.2vw,1.75rem)}
 .footer-mark{height:3.5rem; width:auto}
