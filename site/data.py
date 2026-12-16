@@ -63,8 +63,9 @@ EXPERTISE = [
         "home_image": "assets/img/home-xp-public.jpg",
         "home_alt": "A speaker addresses colleagues in a boardroom",
         "tab_image": "assets/img/home-tab-public.jpg",  # home What we do tab only
-        "tab_alt": "A speaker at a podium with arms open against an orange sun",
-        "tab_focus": "50% 40%",
+        "tab_alt": "Illustration of a speaker at a lectern addressing a crowd, with arrows pointing forward",
+        "tab_focus": "40% 22%",
+        "tab_note": "right",  # the speaker sits top-left, so the note sits right
         "focus": "50% 35%",
         "alt": "Stakeholders in discussion at a business meeting in Kaduna",
         "caps_title": ("How we help organisations", "build influence and navigate complexity"),
