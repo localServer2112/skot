@@ -36,8 +36,8 @@ EXPERTISE = [
         "home_image": "assets/img/home-xp-corporate.jpg",
         "home_alt": "A team laughs together around a sunlit meeting table",
         "tab_image": "assets/img/home-tab-corporate.jpg",  # home What we do tab and the expertise page banner
-        "tab_alt": "A notebook headed Communication Strategy, with purpose, current situation and stakeholders ticked off",
-        "tab_focus": "50% 62%",
+        "tab_alt": "Painted illustration of a person speaking through a red megaphone to a colourful crowd, with hearts rising between them",
+        "tab_focus": "50% 55%",
         "focus": "50% 30%",
         "alt": "An executive leads a team meeting around a boardroom table in a Lagos office",
         "caps_title": ("How we help organisations", "build trust, influence and reputation"),
@@ -89,7 +89,7 @@ EXPERTISE = [
         "home_image": "assets/img/home-xp-digital.jpg",
         "home_alt": "A creative team maps ideas on sticky notes",
         "tab_image": "assets/img/home-tab-digital.jpg",  # home What we do tab and the expertise page banner
-        "tab_alt": "Paper cubes printed with social media app icons",
+        "tab_alt": "Illustration of hands reaching in from above and below with phones, tablets, laptops and a USB stick",
         "tab_focus": "50% 50%",
         "focus": "50% 20%",
         "alt": "Three colleagues gathered around a laptop in a Lagos office",
@@ -146,10 +146,12 @@ METHOD = [
 # Short silent films played in turn behind the home hero. Each slug expects
 # assets/video/hero-<slug>.mp4 (+ .webm) and the poster assets/img/hero-<slug>.jpg;
 # see assets/video/README.md for how to cut them.
+# "headline" is the hero headline shown while that film plays: always two lines, split by <br>.
+# The first is the page's <h1>, and each also names its film's dot.
 HERO_REELS = [   # SKOT's own voice films, in story order: find it, define it, amplify it
-    {"slug": "find", "label": "This is our voice, let's find yours"},
-    {"slug": "define", "label": "Let us define your voice"},
-    {"slug": "amplify", "label": "Your voice, amplified"},
+    {"slug": "find", "headline": "Find your voice.<br>Speak to your people."},
+    {"slug": "define", "headline": "Let us define<br>your voice."},
+    {"slug": "amplify", "headline": "This is our voice.<br>Let’s find yours."},
 ]
 
 # ── Clients ─────────────────────────────────────────────────────────────────

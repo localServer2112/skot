@@ -9,6 +9,7 @@
   --panel-soft:#F8F6F3;   /* half-way between canvas and panel: a whisper of cream */
   --panel-2:#EFEDE7;
   --card:#F7F7F7;      /* flat fill for the How we work cards */
+  --grey:#E8E7EC;      /* SKOT grey: the lightest grey in the brand stripe */
   --ink:#111315;
   --scarlet:#D6001C;   /* sampled from the logo mark */
   --teal:#013D47;      /* brand colour */
@@ -380,6 +381,15 @@ html.menu-open{overflow:hidden}
   padding:0 calc(var(--gutter) - var(--pad)) clamp(2.25rem,6vw,6rem);
 }
 .vhero .h1{color:var(--on-dark); max-width:20ch}
+/* One headline per hero film, stacked in one cell so the hero keeps the height of the tallest.
+   The one leaving fades out; main.js replays the word rise on the one arriving. */
+/* Always exactly two lines: lines never wrap (the <br> is the only break), and where the space is too
+   narrow for the longest line ("Speak to your people.", about 9.1em) the type scales down to fit it. */
+.vhero-heads{display:grid; align-items:end; container-type:inline-size}
+.vhero .vhero-heads > .vhero-head{grid-area:1 / 1; max-width:none; white-space:nowrap; font-size:min(var(--fs-display), 100cqi / 9.6); transition:opacity .25s var(--ease)}
+.vhero-head:not(.is-on){opacity:0; visibility:hidden; transition:opacity .25s var(--ease), visibility 0s .25s}
+/* A quicker word rise than other headlines, so each film's line lands without a wait */
+.vhero-head.split.in .w > i{animation-duration:.6s; animation-delay:calc(var(--i) * 28ms)}
 .vhero-cta{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:clamp(1.4rem,2.6vw,2.25rem)}
 .vhero-rail{
   overflow:hidden; padding-block:clamp(1.4rem,2.4vw,2rem);
@@ -420,6 +430,7 @@ html.menu-open{overflow:hidden}
 .trust-logo img{width:auto; height:auto; max-height:clamp(2.6rem,4.4vw,3.6rem); max-width:clamp(6.5rem,11vw,9rem); display:block}
 
 /* Full-bleed media + spectrum stripe */
+.sec--grey{background:var(--grey)}
 .bleed{position:relative; border-bottom:1px solid var(--line)}
 .bleed img{width:100%; height:clamp(16.25rem,42vw,35rem); object-fit:cover}
 .spectrum{display:flex; height:0.4375rem; width:100%}
@@ -562,7 +573,7 @@ html.menu-open{overflow:hidden}
 .vm-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(.75rem,1.6vw,1.5rem)}
 .vm-card{position:relative; overflow:hidden; isolation:isolate; color:var(--on-dark);
   min-height:clamp(17rem,26vw,22rem); padding:clamp(1.75rem,3.4vw,3.25rem);
-  display:flex; flex-direction:column; justify-content:space-between; gap:2.5rem}
+  display:flex; flex-direction:column; justify-content:flex-start; gap:2.5rem}
 .vm-card--scarlet{background:var(--scarlet)}
 .vm-card--teal{background:var(--teal)}
 .vm-card::after{
@@ -1338,7 +1349,7 @@ body[data-page="home"] .vhero-set a:hover{color:#fff}
 /* ───── Home: Iteration 2 treatments (rings, labels, teal How we work, What we do transitions, ring drift) ───── */
 /* 2. Thicker brand rings */
 body[data-page="home"] .sec--who::before{-webkit-mask-image:url("../img/skot-ring-cluster-thick.svg"); mask-image:url("../img/skot-ring-cluster-thick.svg")}
-body[data-page="home"] .sec--white + .sec:not(.trust)::before,body[data-page="home"] .hw-dark + .trust + .sec::before,
+body[data-page="home"] .sec--white + .sec:not(.trust)::before,body[data-page] .hw-dark + .trust + .sec::before,
 body[data-page="home"] .motif::before{-webkit-mask-image:url("../img/skot-ring-thick.svg"); mask-image:url("../img/skot-ring-thick.svg")}
 .label::before,
 .eyebrow::before{width:.6875rem; height:.6875rem; border-width:3px}
@@ -1351,36 +1362,36 @@ body[data-page="home"] .motif::before{-webkit-mask-image:url("../img/skot-ring-t
 .label.label--light,.res .label{color:var(--on-dark-64)}
 .acad-band .label,.acad-cta .label{color:var(--on-dark)}
 
-/* 4. How we work on the dark background */
-body[data-page="home"] .hw-dark{background:var(--ink); color:var(--on-dark); border-bottom:0; position:relative; overflow:hidden; isolation:isolate}
+/* 4. How we work on the dark background (home and About: any section with .hw-dark) */
+body[data-page] .hw-dark{background:var(--ink); color:var(--on-dark); border-bottom:0; position:relative; overflow:hidden; isolation:isolate}
 /* The perspective halftone from the old results board, across the lower half behind the cards */
-body[data-page="home"] .hw-dark::before{content:""; position:absolute; inset:45% 0 0 0; z-index:-1; pointer-events:none;
+body[data-page] .hw-dark::before{content:""; position:absolute; inset:45% 0 0 0; z-index:-1; pointer-events:none;
   background:url("../img/halftone.svg") center bottom/cover no-repeat; opacity:.09}
-body[data-page="home"] .hw-dark .label{color:var(--on-dark)}
-body[data-page="home"] .hw-dark .h2{color:var(--on-dark)}
+body[data-page] .hw-dark .label{color:var(--on-dark)}
+body[data-page] .hw-dark .h2{color:var(--on-dark)}
 
 /* How we work on SKOT teal, white Listen / Speak up / Amplify cards, quieter dot field */
-body[data-page="home"] .hw-dark{background:var(--teal)}
-body[data-page="home"] .hw-dark::before{opacity:.05}
-body[data-page="home"] .hw-dark .mw-card{background:var(--canvas); color:var(--ink)}
-body[data-page="home"] .hw-dark .mw-card .h3{color:var(--ink)}
-body[data-page="home"] .hw-dark .mw-card .body-copy{color:var(--ink-72)}
-body[data-page="home"] .hw-dark .mw-card .mw-icon{color:var(--scarlet)}
-body[data-page="home"] .hw-dark .mw-card::before{background:var(--teal); opacity:.3}
+body[data-page] .hw-dark{background:var(--teal)}
+body[data-page] .hw-dark::before{opacity:.05}
+body[data-page] .hw-dark .mw-card{background:var(--canvas); color:var(--ink)}
+body[data-page] .hw-dark .mw-card .h3{color:var(--ink)}
+body[data-page] .hw-dark .mw-card .body-copy{color:var(--ink-72)}
+body[data-page] .hw-dark .mw-card .mw-icon{color:var(--scarlet)}
+body[data-page] .hw-dark .mw-card::before{background:var(--teal); opacity:.3}
 /* Equal cards on one line: no climbing ladder, aligned to the heading's left edge across the full width */
-body[data-page="home"] .hw-dark .mw{width:100%; margin-left:0; align-items:stretch}
-body[data-page="home"] .hw-dark .mw-card{--i:0 !important}
+body[data-page] .hw-dark .mw{width:100%; margin-left:0; align-items:stretch}
+body[data-page] .hw-dark .mw-card{--i:0 !important}
 body[data-page="home"] .sec--who::before{-webkit-mask-image:url("../img/skot-ring-cluster-half.svg"); mask-image:url("../img/skot-ring-cluster-half.svg")}
 /* The brand ring, half cut: centred just past the section's bottom-left corner, so its arc enters from the
    left edge and drops out through the bottom behind the Listen card. Tone-on-tone, as on the Academy band. */
-body[data-page="home"] .hw-dark::after{content:""; position:absolute; z-index:-1; pointer-events:none;
+body[data-page] .hw-dark::after{content:""; position:absolute; z-index:-1; pointer-events:none;
   --w:clamp(46rem,60vw,80rem); width:var(--w); aspect-ratio:1000/1200;
   left:calc(var(--w) * -.5); bottom:calc(var(--w) * -.79);
   background:var(--on-dark); opacity:.12;
   -webkit-mask:url("../img/skot-ring-thick.svg") center/contain no-repeat;
           mask:url("../img/skot-ring-thick.svg") center/contain no-repeat}
 @media (max-width:56.25em){
-body[data-page="home"] .hw-dark::after{--w:38rem; opacity:.07}
+body[data-page] .hw-dark::after{--w:38rem; opacity:.07}
 }
 
 /* What we do: a choreographed panel change. The new photo wipes in left to right over the outgoing one
@@ -1423,12 +1434,12 @@ body[data-page="home"] .xp-under{display:none}
 @media (prefers-reduced-motion: no-preference){
 body[data-page="home"] .sec--who,
 body[data-page="home"] .motif--high-right,
-body[data-page="home"] .hw-dark,
-body[data-page="home"] .sec--white + .sec:not(.trust),body[data-page="home"] .hw-dark + .trust + .sec{view-timeline:--ring block}
+body[data-page] .hw-dark,
+body[data-page="home"] .sec--white + .sec:not(.trust),body[data-page] .hw-dark + .trust + .sec{view-timeline:--ring block}
 body[data-page="home"] .sec--who::before,
-body[data-page="home"] .hw-dark::after{animation:ringDrift linear both; animation-timeline:--ring}
+body[data-page] .hw-dark::after{animation:ringDrift linear both; animation-timeline:--ring}
 body[data-page="home"] .motif--high-right::before,
-body[data-page="home"] .sec--white + .sec:not(.trust)::before,body[data-page="home"] .hw-dark + .trust + .sec::before{transform-origin:50% 41.667%;
+body[data-page="home"] .sec--white + .sec:not(.trust)::before,body[data-page] .hw-dark + .trust + .sec::before{transform-origin:50% 41.667%;
     animation:ringOrbit linear both; animation-timeline:--ring}
 
 }

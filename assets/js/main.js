@@ -218,6 +218,7 @@
   (function () {
     var reel = one('[data-reel]');
     var vids = reel ? [].slice.call(reel.querySelectorAll('.vhero-video')) : [];
+    var hds = reel ? [].slice.call(reel.querySelectorAll('.vhero-head')) : [];
     if (vids.length > 1 && !reduced) {
       var dots = [].slice.call(reel.querySelectorAll('.reel-dot'));
       var fills = dots.map(function (d) { return d.querySelector('.reel-fill'); });
@@ -241,6 +242,10 @@
         v.currentTime = 0;
         v.classList.add('is-on');
         dots.forEach(function (d, k) { d.setAttribute('aria-pressed', k === cur ? 'true' : 'false'); });
+        // Each film has its own headline: swap to it and replay its words rising (the .split animation).
+        hds.forEach(function (h, k) { h.classList.toggle('is-on', k === cur); });
+        var h = hds[cur];
+        if (h && h.classList.contains('split')) { h.classList.remove('in'); void h.offsetWidth; h.classList.add('in'); }
         fill(cur, 0);
         v.play().catch(function () {});
       };
@@ -300,7 +305,7 @@
   };
 
   if (!reduced && 'IntersectionObserver' in window) {
-    var heads = all('h1, .h2').filter(function (h) { return h.textContent.trim() && !h.closest('.xp-panel'); });
+    var heads = all('h1, .h2, .vhero-head').filter(function (h) { return h.textContent.trim() && !h.closest('.xp-panel'); });
     heads.forEach(splitWords);
     var revealEls = all(REVEAL.join(',')).filter(function (el) { return !el.closest('.xp-panel'); });
     revealEls.forEach(function (el) { el.classList.add('reveal'); });

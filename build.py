@@ -207,8 +207,19 @@ def hero_reel():
             '<circle class="reel-track" cx="8" cy="8" r="7"/>'
             '<circle class="reel-fill" cx="8" cy="8" r="7" pathLength="1"/></svg>')
     dots = "".join('<button class="reel-dot" type="button" aria-pressed="%s" aria-label="%s">%s</button>'
-                   % ("true" if i == 0 else "false", html.escape(r["label"]), ring) for i, r in enumerate(reels))
+                   % ("true" if i == 0 else "false", html.escape(r["headline"].replace("<br>", " ")), ring)
+                   for i, r in enumerate(reels))
     return '%s<div class="reel-nav" role="group" aria-label="Hero films">%s</div>' % ("".join(vids), dots)
+
+
+def hero_heads():
+    """Home hero: one headline per film, stacked in one grid cell so the hero never changes height.
+    The first is the page's <h1>; the others are hidden from assistive tech, and main.js shows
+    each in turn with its film. Without JS or with reduced motion only the first ever shows."""
+    tags = [('<h1 class="h1 vhero-head is-on">', "</h1>")] + \
+           [('<p class="h1 vhero-head" aria-hidden="true">', "</p>")] * (len(D.HERO_REELS) - 1)
+    return '<div class="vhero-heads">%s</div>' % "".join(
+        o + r["headline"] + c for (o, c), r in zip(tags, D.HERO_REELS))
 
 
 def hero_rail():
@@ -562,7 +573,7 @@ def main():
         "SKOT Communications — Find your voice. Speak to your people.",
         "Strategic communications and reputation management consultancy with a Sub-Saharan Africa focus.",
         page_body("index.html", WHO_LEAD=who_we_are()[0], WHO_REST=who_we_are()[1],
-                  HERO_RAIL=hero_rail(), HERO_REEL=hero_reel(), HERO_POSTER='assets/img/hero-%s.jpg' % D.HERO_REELS[0]['slug'], CLIENT_RAIL=client_rail(), RESULTS_BOARD=results_board(), EXPERTISE_TABS=expertise_tabs(), METHOD_CARDS=method_cards(),
+                  HERO_RAIL=hero_rail(), HERO_REEL=hero_reel(), HERO_HEADS=hero_heads(), HERO_POSTER='assets/img/hero-%s.jpg' % D.HERO_REELS[0]['slug'], CLIENT_RAIL=client_rail(), RESULTS_BOARD=results_board(), EXPERTISE_TABS=expertise_tabs(), METHOD_CARDS=method_cards(),
                   FEATURED_CASES=home_cases(), PROGRAMME_STRIP=programme_strip(),
                   RECENT_POSTS=post_slides(POSTS[:8]), **T), pagekey="home"))
 

@@ -42,6 +42,7 @@ COLOR = {
     "panel_soft": ("panel_soft", "Panel soft", "#F8F6F3"),
     "panel2": ("panel_2", "Panel 2", "#EFEDE7"),
     "card": ("card", "Card", "#F7F7F7"),
+    "grey": ("grey", "SKOT grey", "#E8E7EC"),
     "white": ("white", "White", "#FFFFFF"),
     "ink72": ("ink_72", "Ink 72%", "#111315B8"),
     "ink56": ("ink_56", "Ink 56%", "#1113158F"),
@@ -417,7 +418,7 @@ def grid(cells, cols, *, pad=(32, 32, 32, 32), color="line", bg=None):
     return con(kids, row=True, wrap=True, border=dict(t=1, l=1, color=color), gap_=0)
 
 
-def page_hero(eyebrow, title, lede, cta=None, extra=None):
+def page_hero(eyebrow, title, lede, cta=None, extra=None, bg="canvas"):
     left = con([label(eyebrow), heading(title, "title", "ink", "h1")], w=62, jc="flex-end", gap_=28,
                pad={"d": (96, 48, 56, 48), "t": (72, 32, 40, 32), "m": (48, 18, 32, 18)}, min_h=380)
     side = [text(lede, "intro", "ink72")]
@@ -427,7 +428,7 @@ def page_hero(eyebrow, title, lede, cta=None, extra=None):
     right = con(side, w=38, jc="flex-end", gap_=28, border=dict(l=1),
                 pad={"d": (96, 48, 56, 48), "t": (40, 32, 40, 32), "m": (32, 18, 40, 18)})
     return con([left, right], row=True, border=dict(b=1), gap_=0, boxed=True, css="skot-phero",
-               bg="canvas")
+               bg=bg)
 
 
 def method_section(note=None):
@@ -577,16 +578,14 @@ def posts_widget(n, exclude_current=False):
 def about():
     intro = paras(D.ABOUT["intro"], role="lead", color="ink72")
     def vm_card(k, t, bg):
-        return con([label(k, light=True), heading(t, "h3", "on_dark", "p")], w=50, bg=bg, jc="space-between",
+        return con([label(k, light=True), heading(t, "h3", "on_dark", "p")], w=50, bg=bg, jc="flex-start",
                    gap_=40, pad=(48, 48, 48, 48), min_h=320, css="skot-vm")
     vm = con([vm_card("Our vision", D.ABOUT["vision"], "scarlet"), vm_card("Our mission", D.ABOUT["mission"], "teal")],
              row=True, gap_=20)
     duo = con([
-        con([image("assets/img/exp-public.jpg", D.EXPERTISE[1]["alt"], h=540, css=focus_class(D.EXPERTISE[1]["focus"]))], w=50),
-        con([text("Our work sits at the intersection of strategy, communications and reputation — across "
-                  "regulators, government, investors, media and the communities our clients operate in. From "
-                  "corporate and brand narratives to public affairs, digital influence and reputation under "
-                  "pressure.", "lead", "ink72"), alink("See our expertise", "expertise.html")],
+        con([image("assets/img/about-collab.jpg", "Illustration of hands bringing together a lightbulb, a star, a wrench and a pie chart over a speech bubble and a globe", h=540)], w=50),
+        con([text("Our work brings strategy, communications and reputation together — across regulators, "
+                  "government, investors, media and the communities our clients operate in.", "lead", "ink72"), alink("See our expertise", "expertise.html")],
             w=50, jc="flex-end", gap_=20, pad=(48, 48, 48, 48)),
     ], row=True, boxed=True, gap_=0, border=dict(t=1, b=1))
     return [
@@ -627,7 +626,7 @@ def expertise_page(e):
         section([sec_head(None, "Related Work", ("All case studies", "case-studies.html")),
                  grid([case_card(c, i) for i, c in enumerate(rel)], 2, pad=POSTER_PAD),
                  split([label("More expertise")], [con(sibs, row=True, stack=False, wrap=True, gap_=8)], wl=30)],
-                border=False),
+                bg="grey", border=False),
     ]
 
 
@@ -636,7 +635,7 @@ def case_index():
     return [
         page_hero("Our work", "Strategic discipline, applied to the moments that matter.",
                   "We partner with clients to communicate with purpose, act with clarity and build stronger "
-                  "relationships with the stakeholders who shape their success.", ("See how we deliver", "#cases")),
+                  "relationships with the stakeholders who shape their success.", ("See how we deliver", "#cases"), bg="grey"),
         section([heading("Browse the work.", "h3", "ink", "h2"), grid([case_card(c, i) for i, c in enumerate(D.CASES)], 3, pad=POSTER_PAD)],
                 border=False, css_id="cases"),
         con([counters_row(stats)], boxed=True, border=dict(t=1, b=1), bg="canvas"),
@@ -677,7 +676,7 @@ def insights_index():
         page_hero("Insights", "Perspectives on reputation, influence and communications in a changing world.",
                   "We examine reputation, public affairs, crisis preparedness, digital influence, leadership "
                   "communication and the evolving expectations placed on businesses and institutions across "
-                  "Sub-Saharan Africa and beyond.", ("Talk to our team", "contact.html")),
+                  "Sub-Saharan Africa and beyond.", ("Talk to our team", "contact.html"), bg="grey"),
         section([con([heading("Browse insights.", "h3", "ink", "h2"), search], row=True, jc="space-between",
                      ai="center", gap_=24), posts_widget(9)], border=False),
     ]
