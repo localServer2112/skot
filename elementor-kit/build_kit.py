@@ -334,12 +334,12 @@ def image(path, alt="", *, h=None, w=None, href=None, fit="cover", css=""):
     return W("image", s)
 
 
-def image_box(path, title, desc, href, *, role="h4", alt="", h=None):
+def image_box(path, title, desc, href, *, role="h4", alt="", h=None, light=False):
     s = S(image={"url": img_url(path), "id": "", "alt": alt, "source": "library"}, image_size="full",
           title_text=title, description_text=desc, link=link(href), title_size="h3",
           image_position="top", text_align="left", image_space=px(24))
-    s.col("title_color", "ink").ty("title_typography", role)
-    s.col("description_color", "ink72").ty("description_typography", "small")
+    s.col("title_color", "on_dark" if light else "ink").ty("title_typography", role)
+    s.col("description_color", "on_dark" if light else "ink72").ty("description_typography", "small")
     s["_css_classes"] = "skot-card"
     return W("image-box", s)
 
@@ -400,7 +400,7 @@ def sec_head(lbl, title_html, link_=None, *, light=False):
     left = con(([label(lbl, light=light)] if lbl else []) + [heading(title_html, "h2", "on_dark" if light else "ink")], gap_=16, w=68)
     kids = [left]
     if link_:
-        kids.append(con([alink(*link_)], w=32, jc="flex-end", ai="flex-end"))
+        kids.append(con([alink(*link_, dark=light)], w=32, jc="flex-end", ai="flex-end"))
     return con(kids, row=True, jc="space-between", ai="flex-end", gap_=24)
 
 
@@ -483,10 +483,10 @@ def home():
     what = section([
         sec_head("What we do", "We advise organisations on reputation, stakeholders and influence, then deliver "
                  "the communications strategy and execution that make every message count.",
-                 ("See our work", "case-studies.html")),
-        grid([[image_box(e["tab_image"], e["title"], e["body"], B.exp_href(e), alt=e["tab_alt"], h=220)]
+                 ("See our work", "case-studies.html"), light=True),
+        grid([[image_box(e["tab_image"], e["title"], e["body"], B.exp_href(e), alt=e["tab_alt"], h=220, light=True)]
               for e in D.EXPERTISE], 4, pad=(24, 24, 32, 24)),
-    ], bg="panel_soft", css="skot-motif skot-motif--high-right")
+    ], bg="scarlet", css="skot-motif skot-motif--high-right skot-motif--on-red")
 
     cases = {c["slug"]: c for c in D.CASES}
     logos = [con([image(B.client_logo(slug)[0], name, href=B.case_href(cases[slug]) if slug in cases else None,
@@ -936,6 +936,7 @@ KIT_CSS = """/* SKOT kit: section label ring, hairlines and small interactions (
 .skot-motif::before,.skot-phero>.e-con-inner>.e-con:first-child::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:var(--e-global-color-primary);opacity:.11;aspect-ratio:1000/1200;-webkit-mask:RING center/contain no-repeat;mask:RING center/contain no-repeat}
 .skot-phero>.e-con-inner>.e-con:first-child::before{height:clamp(14rem,24vw,21rem);top:clamp(-8rem,-9vw,-4rem);right:clamp(1.5rem,3vw,3rem)}
 .skot-motif--high-right::before{height:min(34rem,62vw);top:-16rem;right:0;transform:translateX(30%)}
+.skot-motif--on-red::before{background:var(--e-global-color-on_dark);opacity:.14}
 .skot-motif--low-left::before{height:min(30rem,70vw);bottom:-14rem;left:0;transform:translateX(-38%)}
 .skot-motif--left::before{height:115%;top:-8%;left:0;transform:translateX(-45%)}
 .skot-motif--cap::before{height:130%;top:-40%;right:0;transform:translateX(62%)}

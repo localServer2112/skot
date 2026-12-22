@@ -592,6 +592,19 @@ html.menu-open{overflow:hidden}
 .sec--flush{padding-bottom:0}
 .sec--tint{background:var(--panel)}
 .sec--tint-soft{background:var(--panel-soft)}
+/* SKOT red section (home What we do): white type throughout. The scarlet note card turns ink so it
+   still stands off the ground, and the brand ring is drawn in white instead of scarlet. */
+.sec--red{background:var(--scarlet); color:var(--on-dark)}
+.sec--red .label,.sec--red .h2{color:var(--on-dark)}
+.sec--red .label::before{border-color:var(--on-dark)}
+.sec--red .alink--accent{color:var(--on-dark)}
+.sec--red .alink--accent:hover{color:rgba(251,251,249,.72)}
+.sec--red .xp-tab{color:rgba(251,251,249,.72)}
+.sec--red .xp-tab:hover,.sec--red .xp-tab[aria-selected="true"]{color:var(--on-dark)}
+.sec--red .xp-track::before{background:rgba(251,251,249,.3)}
+.sec--red .xp-fill{background:var(--on-dark)}
+.sec--red .xp-note{background:var(--ink)}
+.sec--red.motif::before{background:var(--on-dark); opacity:.14}
 .sec--white{background:#fff}
 .sec-head{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1.5rem 2rem; align-items:end; margin-bottom:clamp(2rem,4vw,3.25rem)}
 .sec-head .label{margin-bottom:1rem}
